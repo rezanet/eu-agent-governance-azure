@@ -1,0 +1,43 @@
+{
+  "$schema": "./schema.json",
+  "name": "mbank",
+  "entity": "Musterbank AG",
+  "location": "germanywestcentral",
+  "allowedLocations": ["germanywestcentral"],
+  "tags": {"entity": "Musterbank AG", "workload": "agent-platform", "data-classification": "confidential"},
+  "network": {
+    "vnetAddressPrefix": "10.42.0.0/24",
+    "agentSubnetPrefix": "10.42.0.0/26",
+    "privateEndpointSubnetPrefix": "10.42.0.64/27",
+    "egressFirewallPrivateIp": "10.0.0.4"
+  },
+  "modelDeployments": [
+    {"name": "gpt-5.4-mini", "model": "gpt-5.4-mini", "version": "2026-03-17", "sku": "DataZoneStandard", "capacity": 50}
+  ],
+  "allowedDeploymentSkus": ["DataZoneStandard", "DataZoneProvisionedManaged", "DataZoneBatch"],
+  "projects": [
+    {
+      "name": "agent-c-credit",
+      "displayName": "Agent C: credit pre-screening",
+      "description": "High-risk (Annex III 5(b)). Summarises consumer credit applications for a credit officer.",
+      "riskClass": "high-risk",
+      "allowedTools": [
+        {"type": "file_search"},
+        {"type": "mcp", "serverUrl": "https://mcp-gateway.musterbank.example/credit-bureau/mcp"}
+      ]
+    }
+  ],
+  "toolPolicy": {
+    "effect": "Deny",
+    "approvedToolTypes": ["file_search"],
+    "approvedMcpEndpoints": ["https://mcp-gateway.musterbank.example/*"]
+  },
+  "modelPolicy": {
+    "effect": "Deny",
+    "allowedPublishers": [],
+    "allowedAssetIds": ["azureml://registries/azure-openai/models/gpt-5.4-mini/"],
+    "denyPreviewModels": true
+  },
+  "platformPolicyEffect": "Deny",
+  "logRetentionDays": 365
+}

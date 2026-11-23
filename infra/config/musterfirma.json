@@ -1,0 +1,53 @@
+{
+  "$schema": "./schema.json",
+  "name": "mfirma",
+  "entity": "Musterfirma AG",
+  "location": "germanywestcentral",
+  "allowedLocations": ["germanywestcentral", "swedencentral"],
+  "tags": {"entity": "Musterfirma AG", "workload": "agent-platform", "data-classification": "confidential"},
+  "network": {
+    "vnetAddressPrefix": "10.41.0.0/24",
+    "agentSubnetPrefix": "10.41.0.0/26",
+    "privateEndpointSubnetPrefix": "10.41.0.64/27",
+    "egressFirewallPrivateIp": "10.0.0.4"
+  },
+  "modelDeployments": [
+    {"name": "gpt-5.4-mini", "model": "gpt-5.4-mini", "version": "2026-03-17", "sku": "DataZoneStandard", "capacity": 50}
+  ],
+  "allowedDeploymentSkus": ["DataZoneStandard", "DataZoneProvisionedManaged", "DataZoneBatch"],
+  "projects": [
+    {
+      "name": "agent-a-triage",
+      "displayName": "Agent A: customer enquiry triage",
+      "description": "Not high-risk. Classifies and routes customer enquiries.",
+      "riskClass": "not-high-risk",
+      "allowedTools": [
+        {"type": "file_search"},
+        {"type": "mcp", "serverUrl": "https://mcp-gateway.musterfirma.example/crm/mcp"}
+      ]
+    },
+    {
+      "name": "agent-b-cv",
+      "displayName": "Agent B: CV pre-screening",
+      "description": "High-risk (Annex III 4(a)). Flags CVs against job criteria for a recruiter.",
+      "riskClass": "high-risk",
+      "allowedTools": [
+        {"type": "file_search"},
+        {"type": "mcp", "serverUrl": "https://mcp-gateway.musterfirma.example/ats/mcp"}
+      ]
+    }
+  ],
+  "toolPolicy": {
+    "effect": "Deny",
+    "approvedToolTypes": ["file_search"],
+    "approvedMcpEndpoints": ["https://mcp-gateway.musterfirma.example/*"]
+  },
+  "modelPolicy": {
+    "effect": "Deny",
+    "allowedPublishers": [],
+    "allowedAssetIds": ["azureml://registries/azure-openai/models/gpt-5.4-mini/"],
+    "denyPreviewModels": true
+  },
+  "platformPolicyEffect": "Deny",
+  "logRetentionDays": 365
+}
