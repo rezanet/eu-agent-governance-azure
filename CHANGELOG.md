@@ -11,3 +11,4 @@ Each release also states a **regulatory as-of date**: the date on which its regu
 ### Added
 
 - Repository foundations: licences, notices, contribution and security policies, issue templates and documentation CI.
+- Reference scenario (fictional Musterfirma Gruppe, three agents) and a seven-step AI Act risk-classification guide with worked examples. Regulatory as-of date: 2026-11-23.

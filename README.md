@@ -30,8 +30,8 @@ It has a **generic core** for any EU organisation and a **financial-services pro
 
 | Phase | Content | Status |
 | --- | --- | --- |
-| 1 | Repository foundations | In progress |
-| 2 | Scenario and risk classification | Planned |
+| 1 | Repository foundations | Done |
+| 2 | [Scenario](docs/01-scenario.md) and [risk classification](docs/02-risk-classification.md) | In review |
 | 3 | Architecture, threat model, decision records | Planned |
 | 4 | Control matrix and financial-services profile | Planned |
 | 5 | Azure Policy, Bicep and Terraform | Planned |
