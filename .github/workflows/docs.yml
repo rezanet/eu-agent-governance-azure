@@ -8,6 +8,9 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC: weekly external link check
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -31,9 +34,23 @@ jobs:
         with:
           config_file: .yamllint.yaml
 
-  links:
-    name: Link check
+  links-internal:
+    name: Internal links and anchors
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --config lychee.toml --offline "**/*.md"
+          fail: true
+
+  # External sites (EUR-Lex, gesetze-im-internet.de, ...) are sometimes slow
+  # or unreachable from CI. Their status is reported here but does not block
+  # merges; the weekly scheduled run catches links that have really died.
+  links-external:
+    name: External links (non-blocking)
+    runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0

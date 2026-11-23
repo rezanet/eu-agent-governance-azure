@@ -8,5 +8,7 @@ This log records where the content of each artefact comes from. Everything in th
 | --- | --- | --- |
 | `LICENSE` | Apache License 2.0, canonical text | 2026-11-23 |
 | `LICENSE-docs` | Creative Commons Attribution 4.0 International | 2026-11-23 |
+| `docs/01-scenario.md` | Fictional scenario; AI Act Art. 3(3)–(4), Annex III | 2026-11-23 |
+| `docs/02-risk-classification.md` | AI Act (Reg. 2024/1689) as amended by Reg. 2026/1744; GDPR; Directive 2023/2225; CJEU C-634/21; BetrVG §§ 87, 90, 95; AGG. Secondary commentary used only to locate Omnibus changes (White & Case, Cuatrecasas, Lewis Silkin, Cooley) | 2026-11-23 |
 
 Rows are added as each artefact is created.
