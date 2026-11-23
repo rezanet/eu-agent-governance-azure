@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Organisation file: facts about each legal entity that decide which legal bases apply.
+# This example describes the fictional Musterfirma Gruppe (docs/01-scenario.md).
+# Adopters replace it with their own and confirm each value with counsel.
+#
+# Fields per entity
+#   financial_entity      true if the entity is a "financial entity" under DORA Art. 2.
+#                         (The AI Act reliefs in Arts. 17(4), 18(3), 19(2) and 26(5)-(6) use the
+#                         related term "financial institution" under EU financial-services law.)
+#   nis2_measures_apply   true if the NIS2 risk-management measures (Art. 21) and reporting
+#                         obligations (Art. 23) apply to the entity.
+#   profiles              which control profiles apply; "core" always does.
+
+schema_version: 1
+name: Musterfirma Gruppe (fictional)
+entities:
+  - name: Musterfirma AG
+    financial_entity: false
+    # NIS2 covers medium and large entities in the sectors of its Annexes I and II
+    # (Directive (EU) 2022/2555, Arts. 2-3). Assumed here: the fictional parent's sector is not
+    # listed, so NIS2 does not apply.
+    nis2_measures_apply: false
+    profiles: [core]
+  - name: Musterbank AG
+    financial_entity: true
+    # Banking is in NIS2 Annex I, so a medium or large bank is in NIS2 scope. But DORA is a
+    # sector-specific act for the purposes of NIS2 Art. 4 (DORA Art. 1(2)), so the NIS2
+    # risk-management and reporting provisions do not apply: DORA covers them. Other national
+    # duties, such as registration with the national authority, may remain.
+    nis2_measures_apply: false
+    profiles: [core, financial-services]

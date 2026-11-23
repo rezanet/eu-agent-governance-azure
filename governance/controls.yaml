@@ -1,0 +1,374 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Core control matrix: applies to any EU organisation running AI agents on Azure.
+# Sector profiles add controls in profiles/<profile>/controls.yaml.
+#
+# Field guide
+#   applies_to.risk_class   any | high-risk          (AI Act risk class of the agent)
+#   applies_to.role         any | provider | deployer (AI Act role of the legal entity)
+#   applies_to.condition    optional extra condition, in words
+#   legal_basis[].when      always | nis2_measures_apply | profile:<name>
+#                           (when the article binds; see governance/organisation.yaml)
+#   legal_basis[].binds     optional: high-risk, where the article binds only high-risk systems
+#   good_practice           guidance and references that motivate the control but do not bind it
+#   threats                 OWASP Top 10 for Agentic Applications 2026 IDs
+#   implemented_by          where the control is designed in this repository
+#
+# Not legal advice. Regulatory as-of date below.
+
+schema_version: 1
+profile: core
+as_of: "2026-11-23"
+
+controls:
+  - id: C-ID-01
+    title: Per-agent identity and least privilege
+    statement: >-
+      Each agent has its own Microsoft Entra agent identity. Downstream access is granted
+      explicitly, at the narrowest scope, and only to tools that authenticate with the agent's
+      identity (or through a gateway that enforces per-agent authorisation). Each identity has a
+      named owner and sponsor and is subject to access reviews.
+    layer: identity
+    applies_to: {risk_class: any, role: any}
+    legal_basis:
+      - {instrument: GDPR, ref: "Art. 32", when: always, note: "Security of processing, where the agent processes personal data"}
+      - {instrument: NIS2, ref: "Art. 21(2)(i)", when: nis2_measures_apply, note: "Access control policies"}
+      - {instrument: DORA, ref: "Art. 9", when: "profile:financial-services", note: "Protection and prevention, including access management"}
+    good_practice: ["Zero-trust identity"]
+    threats: [ASI02, ASI03, ASI07]
+    evidence: ["Role assignments per agent identity", "Entra sign-in and audit logs", "Access review records"]
+    implemented_by: ["docs/03-architecture.md#layer-1-identity", "docs/adr/0002-per-agent-identity.md"]
+
+  - id: C-REG-01
+    title: Agent registry and change control
+    statement: >-
+      Every agent has a valid manifest with owner, purpose, risk class and AI Act role. Only the
+      CI deployment identity can create or change agents in governed projects. Deployed agents are
+      compared with the repository, and the Entra agent inventory is reconciled against the
+      manifests to find unregistered agents.
+    layer: registry
+    applies_to: {risk_class: any, role: any}
+    legal_basis:
+      - {instrument: NIS2, ref: "Art. 21(2)(i)", when: nis2_measures_apply, note: "Asset management"}
+      - {instrument: DORA, ref: "Art. 8(1)", when: "profile:financial-services", note: "Identify, classify and document ICT assets (see C-FS-01)"}
+    good_practice: ["OWASP ASI10 rogue agents", "Configuration management"]
+    threats: [ASI03, ASI04, ASI10]
+    evidence: ["CI check result per change", "Manifest history in Git", "Drift-check and reconciliation reports"]
+    implemented_by: ["docs/03-architecture.md#layer-2-registry-classification-and-change-control"]
+
+  - id: C-CLS-01
+    title: Risk classification and role recorded
+    statement: >-
+      Each agent's AI Act risk class and the organisation's role (provider, deployer or both) are
+      assessed per legal entity, documented with reasoning and date, and revisited when purpose,
+      tools, data or users change.
+    layer: registry
+    applies_to: {risk_class: any, role: any}
+    legal_basis:
+      - instrument: AI Act
+        ref: "Art. 6(3)–(4)"
+        when: always
+        note: "Binds a provider of an Annex III system that claims it is not high-risk: document the assessment"
+      - instrument: AI Act
+        ref: "Art. 49(2)"
+        when: always
+        note: "Same providers register the system; simplified by Reg. (EU) 2026/1744"
+    good_practice: ["Classifying every agent, including those outside Annex III"]
+    threats: []
+    evidence: ["Classification record in the manifest", "Registration reference where required"]
+    implemented_by: ["docs/02-risk-classification.md"]
+
+  - id: C-LIT-01
+    title: AI literacy measures
+    statement: >-
+      People who operate, oversee or rely on agents receive role-appropriate training on the
+      agent's capabilities, limits and risks, including automation bias.
+    layer: oversight
+    applies_to: {risk_class: any, role: any}
+    legal_basis:
+      - {instrument: AI Act, ref: "Art. 4", when: always, note: "Measures to support AI literacy (obligation of means since Reg. (EU) 2026/1744)"}
+    good_practice: ["OWASP ASI09 human-agent trust exploitation"]
+    threats: [ASI09]
+    evidence: ["Training records per role"]
+    implemented_by: ["docs/02-risk-classification.md#meaningful-human-oversight"]
+
+  - id: C-TRA-01
+    title: Transparency and marking of generated content
+    statement: >-
+      The agent is designed so that people interacting with it directly are told so unless it is
+      obvious, and so that synthetic content it generates is marked in a machine-readable way
+      unless an exception applies. Marking supplied by the model platform is verified, not assumed.
+    layer: model-access
+    applies_to: {risk_class: any, role: provider}
+    legal_basis:
+      - {instrument: AI Act, ref: "Art. 50(1)", when: always, note: "Providers: systems interacting directly with natural persons"}
+      - {instrument: AI Act, ref: "Art. 50(2)", when: always, note: "Providers: systems generating synthetic content"}
+    good_practice: ["A deployer using a vendor's agent obtains confirmation from the vendor and checks its own duties under Art. 50(3)–(4)"]
+    threats: []
+    evidence: ["Disclosure text in the client application", "Marking configuration or verification record"]
+    implemented_by: ["docs/02-risk-classification.md#step-6-transparency-duties"]
+
+  - id: C-PRV-01
+    title: Provider obligations for high-risk agents
+    statement: >-
+      For each high-risk agent it provides, the organisation maintains a risk management system,
+      data governance including bias examination, technical documentation, instructions for use,
+      a quality management system and post-market monitoring; keeps documentation and logs; takes
+      corrective action when needed; and completes conformity assessment, the EU declaration of
+      conformity, CE marking and registration before putting the agent into service.
+    layer: registry
+    applies_to: {risk_class: high-risk, role: provider}
+    legal_basis:
+      - instrument: AI Act
+        ref: "Arts. 9–11, 13, 16–18, 20, 43, 47–49, 72"
+        when: always
+        note: "Technical documentation per Annex IV. Annex III obligations apply from 2 December 2027"
+    good_practice: []
+    threats: []
+    evidence: ["Document set referenced from the manifest", "Declaration of conformity", "Registration reference"]
+    implemented_by: ["docs/adr/0003-provider-deployer-role.md"]
+
+  - id: C-DEP-01
+    title: Deployer obligations for high-risk agents
+    statement: >-
+      The deploying entity uses the agent according to its instructions for use, keeps the input
+      data it controls relevant and representative, informs workers' representatives and affected
+      workers before use at work, informs people that a high-risk system is used in decisions about
+      them, and gives affected persons an explanation on request.
+    layer: oversight
+    applies_to: {risk_class: high-risk, role: deployer}
+    legal_basis:
+      - {instrument: AI Act, ref: "Art. 26(1)", when: always, note: "Use according to the instructions for use"}
+      - {instrument: AI Act, ref: "Art. 26(4)", when: always, note: "Input data under the deployer's control"}
+      - {instrument: AI Act, ref: "Art. 26(7)", when: always, note: "Inform workers' representatives and affected workers"}
+      - {instrument: AI Act, ref: "Art. 26(11)", when: always, note: "Inform natural persons subject to decisions"}
+      - {instrument: AI Act, ref: "Art. 86", when: always, note: "Explanation of individual decisions, where other Union law gives no such right"}
+    good_practice: []
+    threats: [ASI09]
+    evidence: ["Deployment procedure", "Works-council information record", "Notice to affected persons", "Explanation process"]
+    implemented_by: ["docs/02-risk-classification.md#step-5-what-is-our-role"]
+
+  - id: C-FRA-01
+    title: Fundamental-rights impact assessment
+    statement: >-
+      Before first use, deployers in scope assess the agent's impact on fundamental rights and
+      notify the market surveillance authority of the results.
+    layer: registry
+    applies_to:
+      risk_class: high-risk
+      role: deployer
+      condition: >-
+        only bodies governed by public law, private entities providing public services,
+        or deployers of Annex III point 5(b) or 5(c) systems
+    legal_basis:
+      - {instrument: AI Act, ref: "Art. 27", when: always, note: "Applies only to the deployers listed"}
+    good_practice: []
+    threats: []
+    evidence: ["FRIA document referenced from the manifest", "Notification record"]
+    implemented_by: ["docs/02-risk-classification.md#financial-services-profile"]
+
+  - id: C-ADM-01
+    title: Automated decisions about people
+    statement: >-
+      Where an agent's output feeds decisions with legal or similarly significant effects on a
+      person, either keep the decision outside GDPR Art. 22(1) through real human review, or rely
+      on an Art. 22(2) exception with the Art. 22(3) safeguards. In both cases, tell people about
+      the logic involved and its consequences.
+    layer: oversight
+    applies_to: {risk_class: any, role: any, condition: "decisions with legal or similarly significant effects on natural persons"}
+    legal_basis:
+      - {instrument: GDPR, ref: "Art. 22", when: always, note: "Applies whatever the AI Act risk class"}
+      - {instrument: GDPR, ref: "Arts. 13(2)(f), 14(2)(g), 15(1)(h)", when: always, note: "Meaningful information about the logic involved"}
+    good_practice: ["CJEU C-634/21 (SCHUFA) and C-203/22 (Dun & Bradstreet Austria)"]
+    threats: [ASI08, ASI09]
+    evidence: ["Decision-process description", "Privacy notice", "Human-review records"]
+    implemented_by: ["docs/02-risk-classification.md#meaningful-human-oversight"]
+
+  - id: C-POL-01
+    title: Platform policy
+    statement: >-
+      Azure Policy denies public network access on AI, storage and key-management resources,
+      restricts resources to approved EU regions, restricts model deployments to the approved
+      data-zone type, and blocks tools that reach public endpoints unless approved.
+    layer: policy
+    applies_to: {risk_class: any, role: any}
+    legal_basis:
+      - {instrument: GDPR, ref: "Art. 32", when: always, note: "Security of processing, where the agent processes personal data"}
+    good_practice:
+      - "Reduces exposure under GDPR Chapter V (international transfers); it does not by itself determine lawfulness"
+    threats: [ASI04, ASI05, ASI10]
+    evidence: ["Policy assignments", "Compliance state"]
+    implemented_by: ["docs/03-architecture.md#layer-3-platform-policy", "docs/adr/0004-region-and-data-zone.md"]
+
+  - id: C-TP-01
+    title: Processor and third-party terms
+    statement: >-
+      Contracts with the cloud and model providers include data-processing terms. In financial
+      entities, the provider arrangement is assessed before contracting and the contract contains
+      the key provisions required for ICT third-party services.
+    layer: registry
+    applies_to: {risk_class: any, role: any}
+    legal_basis:
+      - {instrument: GDPR, ref: "Art. 28", when: always, note: "Processor terms, where the provider processes personal data on the organisation's behalf"}
+      - instrument: DORA
+        ref: "Arts. 28(1)–(2), 28(4)–(5), 30"
+        when: "profile:financial-services"
+        note: >-
+          ICT third-party risk: pre-contract assessment and key contractual provisions;
+          consider whether the agent supports a critical or important function
+    good_practice: []
+    threats: [ASI04]
+    evidence: ["Data-processing terms", "Pre-contract assessment", "Contract clause mapping"]
+    implemented_by: ["profiles/financial-services/README.md"]
+
+  - id: C-MOD-01
+    title: Content safety on model and tool traffic
+    statement: >-
+      Foundry guardrails with Prompt Shields for user-prompt and document attacks apply to every
+      agent. Where guardrails do not cover a tool (for example MCP servers), the gateway in front
+      of the tool applies content safety to requests and responses. Model versions are pinned and
+      quotas set.
+    layer: model-access
+    applies_to: {risk_class: any, role: any}
+    legal_basis:
+      - {instrument: AI Act, ref: "Art. 15", when: always, binds: high-risk, note: "Accuracy, robustness and cybersecurity"}
+    good_practice: ["OWASP ASI01 agent goal hijack", "OWASP ASI06 memory and context poisoning"]
+    threats: [ASI01, ASI06]
+    evidence: ["Guardrail configuration", "Gateway content-safety policy", "Guardrail annotations in traces"]
+    implemented_by: ["docs/03-architecture.md#layer-4-model-access", "docs/adr/0001-model-access-path.md"]
+
+  - id: C-TOOL-01
+    title: Tool allow-list and approval
+    statement: >-
+      Each agent can use only the tools listed in its manifest (non-empty allowed lists).
+      Consequential actions are exposed only through tools with an approval gate, and a named
+      person in the client application approves each call. Business systems are reached through
+      MCP tools behind a gateway that authorises each tool per agent.
+    layer: tools-and-egress
+    applies_to: {risk_class: any, role: any}
+    legal_basis:
+      - {instrument: AI Act, ref: "Art. 14", when: always, binds: high-risk, note: "Human oversight by design"}
+    good_practice: ["OWASP least agency", "OWASP ASI02 tool misuse"]
+    threats: [ASI01, ASI02, ASI04, ASI05]
+    evidence: ["Agent definition", "Gateway authorisation policy", "Approval log"]
+    implemented_by: ["docs/03-architecture.md#layer-5-tools-and-egress"]
+
+  - id: C-NET-01
+    title: Controlled egress
+    statement: >-
+      Agent traffic to the organisation's network leaves through the delegated subnet and an
+      egress firewall with an FQDN allow-list. Tools that bypass the firewall (Microsoft
+      backbone or public endpoints) are listed and controlled by C-TOOL-01 and C-POL-01.
+    layer: tools-and-egress
+    applies_to: {risk_class: any, role: any}
+    legal_basis:
+      - {instrument: GDPR, ref: "Art. 32", when: always, note: "Security of processing, where the agent processes personal data"}
+      - {instrument: DORA, ref: "Art. 9", when: "profile:financial-services", note: "Network security and protection"}
+    good_practice: ["Data exfiltration prevention"]
+    threats: [ASI01, ASI02, ASI04]
+    evidence: ["Firewall rules", "Firewall logs", "List of tools that bypass the firewall"]
+    implemented_by: ["docs/03-architecture.md#layer-5-tools-and-egress"]
+
+  - id: C-DP-01
+    title: Data protection by design
+    statement: >-
+      Each agent has a lawful basis and a record of processing. Logging level is set by risk class
+      (metadata only unless traceability requires content, with restricted access). Agent state
+      stores have retention and erasure rules. People are informed, and a data-protection impact
+      assessment is referenced where processing is likely to result in high risk.
+    layer: evidence
+    applies_to: {risk_class: any, role: any, condition: "the agent processes personal data"}
+    legal_basis:
+      - {instrument: GDPR, ref: "Art. 5(1)(c) and (e)", when: always, note: "Data minimisation and storage limitation"}
+      - {instrument: GDPR, ref: "Art. 6", when: always, note: "Lawful basis"}
+      - {instrument: GDPR, ref: "Arts. 13–14", when: always, note: "Information to data subjects"}
+      - {instrument: GDPR, ref: "Art. 25", when: always, note: "Data protection by design and by default"}
+      - {instrument: GDPR, ref: "Art. 30", when: always, note: "Records of processing activities"}
+      - {instrument: GDPR, ref: "Art. 35", when: always, note: "DPIA where likely high risk"}
+      - instrument: AI Act
+        ref: "Art. 26(9)"
+        when: always
+        binds: high-risk
+        note: "Deployers use the provider's information for the DPIA"
+    good_practice: []
+    threats: [ASI06]
+    evidence: ["Record of processing", "Logging configuration", "Retention settings on state stores", "DPIA reference"]
+    implemented_by: ["docs/03-architecture.md#layer-7-evidence", "docs/03-architecture.md#supporting-services"]
+
+  - id: C-TST-01
+    title: Robustness and tool-misuse testing
+    statement: >-
+      Before each release, the agent is tested against prompt injection, document attacks,
+      tool misuse and out-of-scope requests, and the results are recorded. This repository
+      states the requirement; it does not yet provide a test harness.
+    layer: model-access
+    applies_to: {risk_class: any, role: any}
+    legal_basis:
+      - {instrument: AI Act, ref: "Arts. 9 and 15", when: always, binds: high-risk, note: "Testing within risk management; robustness"}
+    good_practice: ["Good practice for every agent"]
+    threats: [ASI01, ASI02, ASI05, ASI06]
+    evidence: ["Test report per release"]
+    implemented_by: ["docs/04-threat-model.md"]
+
+  - id: C-HO-01
+    title: Meaningful human oversight
+    statement: >-
+      For high-risk agents, a named, trained person with authority to override decides before
+      any outcome takes effect, sees the source documents, and every approval and override is
+      recorded. Override rates are monitored for rubber-stamping.
+    layer: oversight
+    applies_to: {risk_class: high-risk, role: any}
+    legal_basis:
+      - {instrument: AI Act, ref: "Art. 14", when: always, note: "Provider: oversight by design, including awareness of automation bias (Art. 14(4)(b))"}
+      - {instrument: AI Act, ref: "Art. 26(2)", when: always, note: "Deployer: competent, trained, authorised overseers"}
+    good_practice: ["OWASP ASI09 human-agent trust exploitation", "Also supports GDPR Art. 22 (see C-ADM-01)"]
+    threats: [ASI01, ASI08, ASI09]
+    evidence: ["Named approval and override records", "Override-rate reports", "Reviewer training records"]
+    implemented_by: ["docs/03-architecture.md#layer-6-human-oversight", "docs/02-risk-classification.md#meaningful-human-oversight"]
+
+  - id: C-LOG-01
+    title: Record-keeping and log retention
+    statement: >-
+      High-risk agents log events automatically. Providers keep the logs under their control;
+      deployers keep logs for at least six months, unless other law requires otherwise.
+    layer: evidence
+    applies_to: {risk_class: high-risk, role: any}
+    legal_basis:
+      - {instrument: AI Act, ref: "Art. 12", when: always, note: "Provider: automatic logging capability"}
+      - instrument: AI Act
+        ref: "Art. 19"
+        when: always
+        note: "Provider: keep automatically generated logs; financial institutions within their financial-services records (Art. 19(2))"
+      - instrument: AI Act
+        ref: "Art. 26(6)"
+        when: always
+        note: "Deployer: at least six months; financial institutions within their financial-services records"
+    good_practice: ["Traceability for incident investigation"]
+    threats: [ASI08, ASI10]
+    evidence: ["Retention settings", "Sample trace"]
+    implemented_by: ["docs/03-architecture.md#layer-7-evidence"]
+
+  - id: C-INC-01
+    title: Incident management and reporting
+    statement: >-
+      An incident process covers AI-specific failures and personal-data breaches: detect, stop
+      the agent, investigate and report within the applicable deadlines.
+    layer: evidence
+    applies_to: {risk_class: any, role: any}
+    legal_basis:
+      - {instrument: GDPR, ref: "Arts. 33–34", when: always, note: "Personal-data breaches"}
+      - instrument: AI Act
+        ref: "Art. 73"
+        when: always
+        binds: high-risk
+        note: >-
+          Serious incidents, reported by providers. Providers already under equivalent reporting
+          duties (for example DORA) report under the AI Act only incidents involving fundamental
+          rights (Art. 73(9))
+      - {instrument: AI Act, ref: "Art. 26(5)", when: always, binds: high-risk, note: "Deployers inform the provider and authorities"}
+      - {instrument: NIS2, ref: "Art. 23", when: nis2_measures_apply, note: "Significant incidents"}
+      - {instrument: DORA, ref: "Arts. 17–19", when: "profile:financial-services", note: "ICT-related incidents (see C-FS-02)"}
+    good_practice: ["OWASP ASI08 cascading failures"]
+    threats: [ASI08, ASI10]
+    evidence: ["Runbook", "Exercise record", "Incident log"]
+    implemented_by: ["docs/04-threat-model.md"]

@@ -12,5 +12,6 @@ This log records where the content of each artefact comes from. Everything in th
 | `docs/02-risk-classification.md` | AI Act (Reg. 2024/1689) as amended by Reg. 2026/1744; GDPR; Directive 2023/2225; CJEU C-634/21; BetrVG §§ 87, 90, 95; AGG. Secondary commentary used only to locate Omnibus changes (White & Case, Cuatrecasas, Lewis Silkin, Cooley) | 2026-11-23 |
 | `docs/03-architecture.md`, `docs/adr/*` | Microsoft Learn: Foundry agent identity, Agent 365 integration, guardrails and intervention points, Prompt Shields, bring-your-own-model, API Management AI gateway, toolbox tool approval, Foundry networking, deployment types; AI Act | 2026-11-23 |
 | `docs/04-threat-model.md` | OWASP Top 10 for Agentic Applications 2026 (OWASP GenAI Security Project) | 2026-11-23 |
+| `governance/controls.yaml`, `profiles/financial-services/*`, `docs/05-control-matrix.md` | AI Act (as amended); GDPR; NIS2 (Dir. 2022/2555) Arts. 2-4, 21, 23; DORA (Reg. 2022/2554) Arts. 6, 8, 9, 17-19, 28(3); Directive 2023/2225 Art. 18; EBA/GL/2020/06 s. 4.3.4; BaFin Orientierungshilfe zu IKT-Risiken beim Einsatz von KI (18 Dec 2025); OWASP Top 10 for Agentic Applications 2026 | 2026-11-23 |
 
 Rows are added as each artefact is created.
