@@ -73,3 +73,26 @@ controls:
     threats: [ASI09]
     evidence: ["Model documentation", "Input-filter configuration", "Human-intervention process record"]
     implemented_by: ["docs/02-risk-classification.md#financial-services-profile"]
+
+  - id: C-FS-04
+    title: Continuity, backup and exit for agents
+    statement: >-
+      Each agent has a recovery objective and a documented fallback, usually staff working
+      without the agent. Agent definitions are kept as code so agents can be redeployed; agent
+      state stores have backup and restore that is tested; a standby region is chosen in the
+      EU. Where an agent supports a critical or important function, an exit strategy covers
+      moving to another provider or back to a manual process.
+    layer: evidence
+    applies_to: {risk_class: any, role: any}
+    legal_basis:
+      - {instrument: DORA, ref: "Art. 11", when: always, note: "ICT business continuity policy, response and recovery plans, tested"}
+      - {instrument: DORA, ref: "Art. 12", when: always, note: "Backup policies, restoration and recovery procedures"}
+      - instrument: DORA
+        ref: "Art. 28(8)"
+        when: always
+        note: "Exit strategies, where the agent or its platform supports a critical or important function"
+    good_practice:
+      - "Microsoft Foundry Agent Service disaster-recovery guidance: treat agent definitions as code, configure backups, practise recovery"
+    threats: [ASI08]
+    evidence: ["Recovery objectives per agent", "Restore and failover test records", "Exit plan"]
+    implemented_by: ["docs/06-architecture-views.md#10-resilience-and-exit"]
