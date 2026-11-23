@@ -29,7 +29,7 @@ For EU organisations the deployment type matters more than the region: a Global 
 ## Decision
 
 - **Deployment type: EU Data Zone Standard** by default, enforced by Azure Policy (layer 3). Organisations whose rules require processing inside one country choose **Standard (regional)** instead, and accept the reduced model choice.
-- **Region:** a parameter. The default is **Germany West Central** if Foundry Agent Service with bring-your-own virtual network and the chosen model with a Data Zone deployment are available there when the infrastructure is built (Phase 5 of the [roadmap](../../README.md#roadmap)); otherwise **Sweden Central**, with the reason recorded here.
+- **Region:** a parameter. The default is **Germany West Central** if Foundry Agent Service with bring-your-own virtual network and the chosen model with a Data Zone deployment are available there when the infrastructure is built (Phase 5 of the [roadmap](../../README.md#roadmap)); otherwise **Sweden Central**, with the reason recorded here. **Checked 2026-11-23 for Phase 5: both conditions hold**, so the examples use Germany West Central. Foundry Agent Service supports agents with a private virtual network there, and the example model (`gpt-5.4-mini`, version 2026-03-17) is offered as Data Zone Standard ([regions](https://learn.microsoft.com/azure/foundry/agents/concepts/limits-quotas-regions#supported-regions); [models](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability#data-zone-standard)).
 - The Foundry resource, its virtual network and the agent's dependent resources are in the **same region**.
 
 ## Consequences

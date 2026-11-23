@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: Apache-2.0
+# Checks the platform configuration and validates the Bicep and Terraform deployments.
+# Nothing is deployed: no Azure credentials are used.
+name: infra
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  config:
+    name: Platform configuration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r tools/requirements.txt
+      - run: python tools/check_infra_config.py
+
+  bicep:
+    name: Bicep build and lint
+    runs-on: ubuntu-latest
+    env:
+      BICEP_VERSION: v0.49.2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Bicep CLI
+        run: |
+          curl -fsSL -o bicep "https://github.com/Azure/bicep/releases/download/${BICEP_VERSION}/bicep-linux-x64"
+          chmod +x bicep
+          sudo mv bicep /usr/local/bin/bicep
+          bicep --version
+      - name: Build templates (restores Azure Verified Modules)
+        working-directory: infra/bicep
+        run: |
+          bicep build main.bicep --stdout > /dev/null
+          bicep build policy.bicep --stdout > /dev/null
+      - name: Build parameter files
+        working-directory: infra/bicep
+        run: for f in *.bicepparam; do echo "$f"; bicep build-params "$f" --stdout > /dev/null; done
+      - name: Lint
+        working-directory: infra/bicep
+        run: |
+          bicep lint main.bicep
+          bicep lint policy.bicep
+
+  terraform:
+    name: Terraform format and validate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/terraform
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.2
+          terraform_wrapper: false
+      - run: terraform fmt -check -recursive -diff
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate

@@ -1,0 +1,39 @@
+{
+  "name": "eu-agentgov-model-deployment-type",
+  "properties": {
+    "displayName": "Foundry model deployments should use an approved deployment type",
+    "description": "Restricts model deployments to approved deployment types, for example EU Data Zone types, so that prompts and responses are processed within the approved geography. Part of eu-agent-governance-azure, control C-POL-01. SPDX-License-Identifier: Apache-2.0",
+    "policyType": "Custom",
+    "mode": "All",
+    "metadata": {
+      "category": "Cognitive Services",
+      "version": "1.0.0",
+      "source": "https://github.com/rezanet/eu-agent-governance-azure"
+    },
+    "parameters": {
+      "allowedSkuNames": {
+        "type": "Array",
+        "metadata": {
+          "displayName": "Allowed deployment types",
+          "description": "SKU names of the allowed deployment types, for example DataZoneStandard."
+        },
+        "defaultValue": ["DataZoneStandard", "DataZoneProvisionedManaged", "DataZoneBatch"]
+      },
+      "effect": {
+        "type": "String",
+        "metadata": {"displayName": "Effect"},
+        "allowedValues": ["Audit", "Deny", "Disabled"],
+        "defaultValue": "Deny"
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {"field": "type", "equals": "Microsoft.CognitiveServices/accounts/deployments"},
+          {"field": "Microsoft.CognitiveServices/accounts/deployments/sku.name", "notIn": "[parameters('allowedSkuNames')]"}
+        ]
+      },
+      "then": {"effect": "[parameters('effect')]"}
+    }
+  }
+}

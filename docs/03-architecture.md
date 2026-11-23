@@ -92,9 +92,10 @@ Azure Policy enforces the rules that no single team should be able to switch off
 - no public network access on AI, storage and key-management resources;
 - resources only in approved EU regions;
 - model deployments only of the approved data-zone type ([ADR-0004](adr/0004-region-and-data-zone.md));
-- tools that reach public endpoints (for example web-search grounding) blocked unless explicitly approved; Microsoft documents using Azure Policy for this ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/how-to/configure-private-link#set-up-walkthrough-for-outbound-network-isolation)).
+- agents and toolboxes saved only with approved tools, which blocks tools that reach public endpoints (for example web search) unless approved, using the built-in policy *Microsoft Foundry agents and toolboxes should only use approved tools* (preview) ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/control-plane/govern-tools#assign-an-azure-policy-for-tools));
+- model deployments only of approved models, and no preview models.
 
-Policy definitions ship in this repo from Phase 5 of the [roadmap](../README.md#roadmap). Where a built-in policy does not exist, a custom one is provided, and its effect (deny or audit) is stated.
+The policies are in [`infra/`](../infra/README.md): a platform initiative assigned to the subscription, and the tool and model policies assigned at the Foundry account. Only the deployment-type rule needs a custom definition; the others are built-in.
 
 ## Layer 4: Model access
 
@@ -125,7 +126,12 @@ The reference design uses **MCP tools fronted by Azure API Management** for busi
 
 **Keep per-agent identity through the gateway.** Behind API Management, the MCP server sees the gateway's identity, not the agent's. So the gateway must carry the agent's least privilege: it validates the agent-identity token (for example with the `validate-azure-ad-token` policy), allows only known agent identities, and authorises each tool per agent. The backend MCP server accepts calls only from API Management.
 
-**Allow-list.** Each agent's manifest lists its tools. For MCP tools, set `allowed_tools` to a **non-empty** list: an empty list allows every tool the server exposes ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol#best-practices)).
+**Allow-list.** Each agent's manifest lists its tools. For MCP tools, set `allowed_tools` to a **non-empty** list: an empty list allows every tool the server exposes ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol#best-practices)). Two platform controls back this up ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/control-plane/govern-tools)):
+
+- **When an agent is saved:** Azure Policy rejects agent and toolbox definitions with unapproved tool types or MCP endpoints (layer 3).
+- **When an agent runs:** each project's `toolControls` property, set to deny by default, allows only the listed tools, even for agent versions saved earlier.
+
+Both are in preview, and neither inspects hosted-agent code. The two lists must match; the [infrastructure check](../infra/README.md#two-layers-of-tool-control) enforces that.
 
 **Approval.** For prompt agents, an MCP tool with `require_approval: always` (the default) pauses the run and returns an `mcp_approval_request`; the tool runs only after the caller sends an `mcp_approval_response` with approval ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol#set-up-the-mcp-connection)). Foundry cannot tell whether a person or code approved, so the **client application** must put a named human in that step and log the decision. OpenAPI and Azure Functions tools have no approval gate: consequential actions must be exposed only through MCP tools with approval, or the tool must have no write capability. (For toolboxes used by hosted agents, the endpoint does not block the call at all; the runtime must enforce approval.)
 
