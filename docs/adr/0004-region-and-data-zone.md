@@ -13,7 +13,7 @@ Two separate choices decide where data goes:
 - **The Azure region** of the Foundry resource decides where data **at rest** is stored (its Azure geography).
 - **The model deployment type** decides where prompts and responses are **processed** ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types#data-processing-locations)):
   - **Global** types: may be processed in any Azure region where the model is deployed.
-  - **Data Zone** types (`DataZoneStandard`, `DataZoneProvisionedManaged`): processed only within the data zone. The **EU Data Zone follows the Azure EU Data Boundary**, which can include EFTA countries such as Norway and Switzerland as well as EU member states.
+  - **Data Zone** types (`DataZoneStandard`, `DataZoneProvisionedManaged`, and Data Zone batch): processed only within the data zone. The **EU Data Zone follows the Azure EU Data Boundary**, which can include EFTA countries such as Norway and Switzerland as well as EU member states.
   - **Standard (regional)** types: processed within the Azure geography of the deployment.
 
 For EU organisations the deployment type matters more than the region: a Global deployment in an EU region can still be processed outside Europe.
@@ -36,6 +36,8 @@ For EU organisations the deployment type matters more than the region: a Global 
 
 - **Good:** a clear, enforceable residency position that a data-protection officer can understand: stored in the chosen EU region, processed within the EU Data Boundary.
 - **Bad:** new models usually arrive on Global deployments first, so the newest models may not be usable immediately.
+- **Other data follows other rules.** Agent state (conversations, files, vector stores) lives in your own Cosmos DB, Storage and AI Search resources in the standard setup, so keep them in the same region. Microsoft Agent 365 data follows the location of your **Entra tenant**, not the Azure region, and its collection can be turned off per Foundry resource ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-365-integration)).
+- **Instant access bypasses deployment types.** Foundry's instant access (preview) calls models without a deployment, so a deployment-type policy does not apply to it. Block or disable it in governed environments until it offers an EU data-zone option.
 - **Watch:** Microsoft can add regions to a data zone without prior notice. Record the data-zone definition date in the evidence pack, and recheck it in each review.
 
 ## Sources

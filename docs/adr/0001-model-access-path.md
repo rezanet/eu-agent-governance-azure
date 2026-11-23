@@ -43,7 +43,7 @@ Revisit this decision when Foundry guardrails support connected models, or when 
 
 - **Good:** agents keep the strongest built-in protections, including tool-response scanning for supported tools. Fewer components to explain and to fail.
 - **Bad:** token limits for agents are set per deployment, not per consumer. Cost reporting for agents relies on Foundry and Azure Monitor metrics, not on the gateway.
-- **Gap:** guardrail tool controls do not cover MCP servers today, so MCP tools rely on allow-listing, approval and the gateway in front of them (layer 5).
+- **Gap, closed by the gateway:** guardrail tool controls do not cover MCP servers today. MCP tools are therefore fronted by API Management with its content-safety policy on tool requests and responses ([Microsoft Learn](https://learn.microsoft.com/azure/api-management/llm-content-safety-policy)), plus allow-listing and approval (layer 5). API Management's MCP features are not available in workspaces, so use a dedicated instance or the service-level configuration.
 
 ## Sources
 
