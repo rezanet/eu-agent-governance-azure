@@ -13,7 +13,7 @@ Many organisations can already deploy an AI agent on Azure. Fewer can show an au
 This repository is a reusable governance layer for that problem:
 
 - a **risk-classification guide** for agents, including the provider-versus-deployer question;
-- a **reference architecture** with seven control layers;
+- a **reference architecture** with seven control layers, and [**nine architecture views**](docs/06-architecture-views.md): high-level design, application, infrastructure, network traffic, data flow, identity and access, security, change control, and governance and evidence;
 - a **control matrix** that separates the legal basis of each control from good practice;
 - **Azure Policy** definitions, and **Bicep and Terraform** built on Microsoft's Azure Verified Modules;
 - an **agent manifest** schema and a small Python tool (`agentgov`) that checks manifests in CI and produces an evidence report.
@@ -35,6 +35,7 @@ It has a **generic core** for any EU organisation and a **financial-services pro
 | 3 | [Architecture](docs/03-architecture.md), [threat model](docs/04-threat-model.md), [decision records](docs/adr/README.md) | Done |
 | 4 | [Control matrix](docs/05-control-matrix.md) and [financial-services profile](profiles/financial-services/README.md) | Done |
 | 5 | [Azure Policy, Bicep and Terraform](infra/README.md) | Done |
+| 5a | [Architecture views](docs/06-architecture-views.md) | Done |
 | 6 | Agent definitions, `agentgov` tool, CI | Planned |
 | 7 | Release v0.1.0 | Planned |
 
