@@ -134,7 +134,7 @@ So the evidence must show more than "a person clicked approve". Good evidence in
 - **override rates** and time spent per review, monitored for signs of rubber-stamping;
 - a documented route for the affected person to obtain human review and an explanation.
 
-These become controls in the control matrix, which is added in Phase 4 of the [roadmap](../README.md#roadmap).
+These are controls C-HO-01, C-LIT-01, C-ADM-01 (automated decisions) and C-DEP-01 (deployer duties) in the [control matrix](05-control-matrix.md).
 
 ## German employment law notes
 
@@ -152,7 +152,7 @@ For agents in credit institutions and other financial entities (Agent C):
 - **Consumer Credit Directive.** [Directive (EU) 2023/2225](https://eur-lex.europa.eu/eli/dir/2023/2225/oj) applies from **20 November 2026**. Germany implemented it by the *Gesetz zur Umsetzung der Richtlinie (EU) 2023/2225 über Verbraucherkreditverträge*, promulgated on 18 May 2026, mainly through §§ 505a–505b of the Civil Code (BGB) and amendments to the Federal Data Protection Act (BDSG). Two rules matter directly for agents:
   - **Human intervention.** Where the creditworthiness assessment involves automated processing of personal data, the consumer can obtain human intervention, comprising a clear explanation of the assessment, the right to express their view, and a **review** of the assessment and of the credit decision (Art. 18(8)).
   - **Forbidden inputs.** Special categories of personal data (GDPR Art. 9) and data from social networks must not be used in the assessment (Art. 18(3); § 505b(2) BGB). Bank statements often reveal such data, for example union dues, church tax or health payments, so an agent reading them needs input filtering.
-- **Banking supervision.** Expectations for credit-decision models in the European Banking Authority's (EBA) Guidelines on loan origination and monitoring, ICT risk management under the Digital Operational Resilience Act (DORA), and the expectations of BaFin, Germany's financial supervisor, apply alongside the AI Act. The [control matrix](../README.md#roadmap) maps them in Phase 4.
+- **Banking supervision.** Expectations for credit-decision models in the European Banking Authority's (EBA) Guidelines on loan origination and monitoring, ICT risk management under the Digital Operational Resilience Act (DORA), and the expectations of BaFin, Germany's financial supervisor, apply alongside the AI Act. The [control matrix](05-control-matrix.md) and the [financial-services profile](../profiles/financial-services/README.md) map them.
 - **Governance carve-outs.** Financial institutions can meet some AI Act duties through existing financial-services governance: as providers, parts of the quality management system (Art. 17(4)) and keeping documentation and logs within their financial-services records (Arts. 18(3), 19(2)); as deployers, monitoring (Art. 26(5)) and log keeping (Art. 26(6)). These reliefs apply per legal entity: the provider relief only helps if the provider is itself the financial institution. Use them deliberately and document the mapping; they do not remove the duties.
 
 ## Worked examples
