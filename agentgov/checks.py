@@ -7,6 +7,7 @@ import re
 
 from dataclasses import dataclass
 from datetime import date
+from fnmatch import fnmatchcase
 from pathlib import Path
 
 import jsonschema
@@ -28,6 +29,11 @@ def heading_anchors(path: Path) -> set[str]:
 
 MIN_HIGH_RISK_RETENTION_DAYS = 183
 REVIEW_AFTER_DAYS = 365
+# Tool names that usually change data. A tool with such a name and writes: false gets a warning.
+WRITE_VERBS = ("create", "save", "update", "delete", "send", "write", "post", "put", "patch", "submit", "approve", "set")
+# Annex III points whose deployers must do a fundamental-rights impact assessment (AI Act Art. 27(1)).
+FRIA_POINTS = {"5(b)", "5(c)"}
+
 
 
 @dataclass(frozen=True)
@@ -38,6 +44,12 @@ class Finding:
 
     def __str__(self) -> str:
         return f"{self.level}: {self.agent}: {self.message}"
+
+
+def inside(root: Path, relative: str) -> Path | None:
+    """The file under the repository root, or None if the path would leave the repository."""
+    path = (root / relative).resolve()
+    return path if path.is_relative_to(root) else None
 
 
 def check_all(repo: Repo, manifests: list[tuple[Path, dict]], today: date | None = None) -> list[Finding]:
@@ -122,21 +134,33 @@ def check_one(repo: Repo, path: Path, manifest: dict, today: date) -> list[Findi
     except ValueError:
         error("classification.assessed is not a valid date")
     basis_file, _, basis_anchor = classification["basis"].partition("#")
-    if not (repo.root / basis_file).is_file():
-        error(f"classification.basis points to a file that does not exist: {classification['basis']}")
-    elif basis_anchor and basis_anchor not in heading_anchors(repo.root / basis_file):
+    basis_path = inside(repo.root, basis_file)
+    if basis_path is None or not basis_path.is_file():
+        error(f"classification.basis must point to a file in this repository: {classification['basis']}")
+    elif basis_anchor and basis_anchor not in heading_anchors(basis_path):
         error(f"classification.basis points to a heading that does not exist: {classification['basis']}")
     known_flags = required_flags(repo.controls)
     for flag in known_flags - set(classification["flags"]):
         error(f"classification.flags must answer '{flag}' (true or false)")
     for flag in set(classification["flags"]) - known_flags:
         error(f"classification.flags has unknown flag '{flag}'")
+    flags = classification["flags"]
+    point = classification.get("annex_iii")
+    if point in FRIA_POINTS and "deployer" in classification["roles"] and not flags.get("fria_required"):
+        error(f"a deployer of an Annex III {point} system must do a fundamental-rights impact assessment; "
+              "set fria_required: true (AI Act Art. 27(1))")
+    if point == "5(b)" and "financial-services" in entity.get("profiles", []) and not flags.get("consumer_credit_assessment"):
+        error("an Annex III 5(b) agent at a financial entity assesses creditworthiness; set consumer_credit_assessment: true")
+    if high_risk and not flags.get("personal_data"):
+        warning("high-risk agent declares that it processes no personal data; check this")
 
     # --- Oversight and evidence retention -----------------------------------------------------
     if high_risk and "oversight" not in manifest:
         error("a high-risk agent needs an oversight section: who decides, in which application, what is recorded")
     if high_risk and config["logRetentionDays"] < MIN_HIGH_RISK_RETENTION_DAYS:
         error(f"{manifest['config']} keeps logs {config['logRetentionDays']} days; high-risk needs {MIN_HIGH_RISK_RETENTION_DAYS}+")
+    if not high_risk and manifest["data"]["logging"] == "content-restricted":
+        warning("content logging collects personal data; for an agent that is not high-risk, metadata is usually enough (C-DP-01)")
     if high_risk and manifest["definition"]["version_policy"] != "pinned":
         error("a high-risk agent must pin its endpoint to an approved version (version_policy: pinned)")
 
@@ -145,14 +169,30 @@ def check_one(repo: Repo, path: Path, manifest: dict, today: date) -> list[Findi
     deployments = {d["name"] for d in config["modelDeployments"]}
     if definition["model"] not in deployments:
         error(f"model '{definition['model']}' is not a deployment in {manifest['config']}")
-    instructions = repo.root / definition["instructions_file"]
-    if not instructions.is_file():
+    instructions = inside(repo.root, definition["instructions_file"])
+    if definition["instructions_file"] != f"agents/{manifest['name']}/instructions.md":
+        error(f"instructions_file must be the agent's own: agents/{manifest['name']}/instructions.md")
+    elif instructions is None or not instructions.is_file():
         error(f"instructions file {definition['instructions_file']} does not exist")
     allowed_types = {t["type"] for t in project["allowedTools"] if t["type"] != "mcp"}
     allowed_mcp = {t["serverUrl"] for t in project["allowedTools"] if t["type"] == "mcp"}
+    policy = config["toolPolicy"]
     labels: set[str] = set()
+    types_seen: set[str] = set()
     for tool in definition["tools"]:
+        if tool["type"] != "mcp":
+            if tool["type"] in types_seen:
+                error(f"tool type '{tool['type']}' is listed twice")
+            types_seen.add(tool["type"])
+            if tool["type"] not in policy["approvedToolTypes"]:
+                error(f"tool type '{tool['type']}' is not approved by the account's tool policy; saving the agent would fail")
         if tool["type"] == "mcp":
+            if not any(fnmatchcase(tool["server_url"].lower(), p.lower()) for p in policy["approvedMcpEndpoints"]):
+                error(f"MCP server {tool['server_url']} is not approved by the account's tool policy; saving the agent would fail")
+            if not tool["writes"]:
+                for name in tool["allowed_tools"]:
+                    if name.lower().startswith(WRITE_VERBS):
+                        warning(f"MCP tool '{name}' looks like it changes data, but writes is false; check it")
             if tool["server_url"] not in allowed_mcp:
                 error(f"MCP server {tool['server_url']} is not in the project's tool controls; the runtime would block it")
             if tool["server_label"] in labels:
@@ -161,7 +201,7 @@ def check_one(repo: Repo, path: Path, manifest: dict, today: date) -> list[Findi
             if tool["writes"] and tool["require_approval"] != "always":
                 error(f"MCP tool '{tool['server_label']}' can change data, so require_approval must be 'always' (C-TOOL-01)")
             if tool["writes"] and high_risk and "oversight" in manifest:
-                if not any("approv" in r.lower() for r in manifest["oversight"]["records"]):
+                if not any(re.search(r"\bapprov(al|e|ed|es)\b", r.lower()) for r in manifest["oversight"]["records"]):
                     error("a high-risk agent with a write tool must record each approval (oversight.records)")
         elif tool["type"] not in allowed_types:
             error(f"tool type '{tool['type']}' is not in the project's tool controls; the runtime would block it")

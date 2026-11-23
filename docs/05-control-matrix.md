@@ -13,7 +13,7 @@
 | --- | --- | --- | --- | --- |
 | [C-ID-01](#c-id-01) | Per-agent identity and least privilege | All agents | GDPR Art. 32; NIS2 Art. 21(2)(i) – where NIS2 measures apply; DORA Art. 9 – financial-services profile | ASI02, ASI03, ASI07 |
 | [C-REG-01](#c-reg-01) | Agent registry and change control | All agents | NIS2 Art. 21(2)(i) – where NIS2 measures apply; DORA Art. 8(1) – financial-services profile | ASI03, ASI04, ASI10 |
-| [C-CLS-01](#c-cls-01) | Risk classification and role recorded | All agents | AI Act Art. 6(3)–(4); AI Act Art. 49(2) | – |
+| [C-CLS-01](#c-cls-01) | Risk classification and role recorded | All agents | AI Act Art. 6(3)–(4) (provider); AI Act Art. 49(2) (provider) | – |
 | [C-LIT-01](#c-lit-01) | AI literacy measures | All agents | AI Act Art. 4 | ASI09 |
 | [C-TRA-01](#c-tra-01) | Transparency and marking of generated content | All agents (provider) | AI Act Art. 50(1); AI Act Art. 50(2) | – |
 | [C-PRV-01](#c-prv-01) | Provider obligations for high-risk agents | High-risk agents (provider) | AI Act Arts. 9–11, 13, 16–18, 20, 43, 47–49, 72 | – |
@@ -22,14 +22,14 @@
 | [C-ADM-01](#c-adm-01) | Automated decisions about people | All agents; decisions with legal or similarly significant effects on natural persons | GDPR Art. 22; GDPR Arts. 13(2)(f), 14(2)(g), 15(1)(h) | ASI08, ASI09 |
 | [C-POL-01](#c-pol-01) | Platform policy | All agents | GDPR Art. 32 | ASI04, ASI05, ASI10 |
 | [C-TP-01](#c-tp-01) | Processor and third-party terms | All agents | GDPR Art. 28; DORA Arts. 28(1)–(2), 28(4)–(5), 30 – financial-services profile | ASI04 |
-| [C-MOD-01](#c-mod-01) | Content safety on model and tool traffic | All agents | AI Act Art. 15 (high-risk only) | ASI01, ASI06 |
-| [C-TOOL-01](#c-tool-01) | Tool allow-list and approval | All agents | AI Act Art. 14 (high-risk only) | ASI01, ASI02, ASI04, ASI05 |
+| [C-MOD-01](#c-mod-01) | Content safety on model and tool traffic | All agents | AI Act Art. 15 (high-risk only, provider) | ASI01, ASI06 |
+| [C-TOOL-01](#c-tool-01) | Tool allow-list and approval | All agents | AI Act Art. 14 (high-risk only, provider) | ASI01, ASI02, ASI04, ASI05 |
 | [C-NET-01](#c-net-01) | Controlled egress | All agents | GDPR Art. 32; DORA Art. 9 – financial-services profile | ASI01, ASI02, ASI04 |
-| [C-DP-01](#c-dp-01) | Data protection by design | All agents; the agent processes personal data | GDPR Art. 5(1)(c) and (e); GDPR Art. 6; GDPR Arts. 13–14; GDPR Art. 25; GDPR Art. 30; GDPR Art. 35; AI Act Art. 26(9) (high-risk only) | ASI06 |
-| [C-TST-01](#c-tst-01) | Robustness and tool-misuse testing | All agents | AI Act Arts. 9 and 15 (high-risk only) | ASI01, ASI02, ASI05, ASI06 |
-| [C-HO-01](#c-ho-01) | Meaningful human oversight | High-risk agents | AI Act Art. 14; AI Act Art. 26(2) | ASI01, ASI08, ASI09 |
-| [C-LOG-01](#c-log-01) | Record-keeping and log retention | High-risk agents | AI Act Art. 12; AI Act Art. 19; AI Act Art. 26(6) | ASI08, ASI10 |
-| [C-INC-01](#c-inc-01) | Incident management and reporting | All agents | GDPR Arts. 33–34; AI Act Art. 73 (high-risk only); AI Act Art. 26(5) (high-risk only); NIS2 Art. 23 – where NIS2 measures apply; DORA Arts. 17–19 – financial-services profile | ASI08, ASI10 |
+| [C-DP-01](#c-dp-01) | Data protection by design | All agents; the agent processes personal data | GDPR Art. 5(1)(c) and (e); GDPR Art. 6; GDPR Arts. 13–14; GDPR Art. 25; GDPR Art. 30; GDPR Art. 35; AI Act Art. 26(9) (high-risk only, deployer) | ASI06 |
+| [C-TST-01](#c-tst-01) | Robustness and tool-misuse testing | All agents | AI Act Arts. 9 and 15 (high-risk only, provider) | ASI01, ASI02, ASI05, ASI06 |
+| [C-HO-01](#c-ho-01) | Meaningful human oversight | High-risk agents | AI Act Art. 14 (provider); AI Act Art. 26(2) (deployer) | ASI01, ASI08, ASI09 |
+| [C-LOG-01](#c-log-01) | Record-keeping and log retention | High-risk agents | AI Act Art. 12 (provider); AI Act Art. 19 (provider); AI Act Art. 26(6) (deployer) | ASI08, ASI10 |
+| [C-INC-01](#c-inc-01) | Incident management and reporting | All agents | GDPR Arts. 33–34; AI Act Art. 73 (high-risk only, provider); AI Act Art. 26(5) (high-risk only, deployer); NIS2 Art. 23 – where NIS2 measures apply; DORA Arts. 17–19 – financial-services profile | ASI08, ASI10 |
 | [C-FS-01](#c-fs-01) | Agents in the ICT asset inventory and register of information | All agents, financial-services profile | DORA Art. 8(1); DORA Art. 28(3) | ASI04, ASI10 |
 | [C-FS-02](#c-fs-02) | AI within the ICT risk framework and incident regime | All agents, financial-services profile | DORA Art. 5; DORA Art. 6; DORA Art. 9; DORA Arts. 17–19 | ASI08, ASI10 |
 | [C-FS-03](#c-fs-03) | Credit-decision support governance | All agents, financial-services profile; the agent supports creditworthiness assessment of consumers | Directive (EU) 2023/2225 Art. 18(3); Directive (EU) 2023/2225 Art. 18(8) | ASI09 |
@@ -73,8 +73,8 @@
 - **Applies to:** All agents
 - **Layer:** registry
 - **Legal basis:**
-  - AI Act Art. 6(3)–(4): Binds a provider of an Annex III system that claims it is not high-risk: document the assessment
-  - AI Act Art. 49(2): Same providers register the system; simplified by Reg. (EU) 2026/1744
+  - AI Act Art. 6(3)–(4) (provider): Binds a provider of an Annex III system that claims it is not high-risk: document the assessment
+  - AI Act Art. 49(2) (provider): Same providers register the system; simplified by Reg. (EU) 2026/1744
 - **Good practice:** Classifying every agent, including those outside Annex III
 - **Evidence:** Classification record in the manifest; Registration reference where required
 - **Designed in:** [02-risk-classification.md](02-risk-classification.md), [README.md](../agents/README.md)
@@ -190,7 +190,7 @@
 - **Applies to:** All agents
 - **Layer:** model-access
 - **Legal basis:**
-  - AI Act Art. 15 (high-risk only): Accuracy, robustness and cybersecurity
+  - AI Act Art. 15 (high-risk only, provider): Accuracy, robustness and cybersecurity
 - **Good practice:** OWASP ASI01 agent goal hijack; OWASP ASI06 memory and context poisoning
 - **OWASP threats:** ASI01, ASI06
 - **Evidence:** Guardrail configuration; Gateway content-safety policy; Guardrail annotations in traces
@@ -203,7 +203,7 @@
 - **Applies to:** All agents
 - **Layer:** tools-and-egress
 - **Legal basis:**
-  - AI Act Art. 14 (high-risk only): Human oversight by design
+  - AI Act Art. 14 (high-risk only, provider): Human oversight by design
 - **Good practice:** OWASP least agency; OWASP ASI02 tool misuse
 - **OWASP threats:** ASI01, ASI02, ASI04, ASI05
 - **Evidence:** Agent definition; Gateway authorisation policy; Approval log
@@ -236,7 +236,7 @@
   - GDPR Art. 25: Data protection by design and by default
   - GDPR Art. 30: Records of processing activities
   - GDPR Art. 35: DPIA where likely high risk
-  - AI Act Art. 26(9) (high-risk only): Deployers use the provider's information for the DPIA
+  - AI Act Art. 26(9) (high-risk only, deployer): Deployers use the provider's information for the DPIA
 - **OWASP threats:** ASI06
 - **Evidence:** Record of processing; Logging configuration; Retention settings on state stores; DPIA reference
 - **Designed in:** [03-architecture.md › Layer 7: Evidence](03-architecture.md#layer-7-evidence), [03-architecture.md › Supporting services](03-architecture.md#supporting-services)
@@ -248,7 +248,7 @@
 - **Applies to:** All agents
 - **Layer:** model-access
 - **Legal basis:**
-  - AI Act Arts. 9 and 15 (high-risk only): Testing within risk management; robustness
+  - AI Act Arts. 9 and 15 (high-risk only, provider): Testing within risk management; robustness
 - **Good practice:** Good practice for every agent
 - **OWASP threats:** ASI01, ASI02, ASI05, ASI06
 - **Evidence:** Test report per release
@@ -261,8 +261,8 @@
 - **Applies to:** High-risk agents
 - **Layer:** oversight
 - **Legal basis:**
-  - AI Act Art. 14: Provider: oversight by design, including awareness of automation bias (Art. 14(4)(b))
-  - AI Act Art. 26(2): Deployer: competent, trained, authorised overseers
+  - AI Act Art. 14 (provider): Provider: oversight by design, including awareness of automation bias (Art. 14(4)(b))
+  - AI Act Art. 26(2) (deployer): Deployer: competent, trained, authorised overseers
 - **Good practice:** OWASP ASI09 human-agent trust exploitation; Also supports GDPR Art. 22 (see C-ADM-01)
 - **OWASP threats:** ASI01, ASI08, ASI09
 - **Evidence:** Named approval and override records; Override-rate reports; Reviewer training records
@@ -275,9 +275,9 @@
 - **Applies to:** High-risk agents
 - **Layer:** evidence
 - **Legal basis:**
-  - AI Act Art. 12: Provider: automatic logging capability
-  - AI Act Art. 19: Provider: keep automatically generated logs; financial institutions within their financial-services records (Art. 19(2))
-  - AI Act Art. 26(6): Deployer: at least six months; financial institutions within their financial-services records
+  - AI Act Art. 12 (provider): Provider: automatic logging capability
+  - AI Act Art. 19 (provider): Provider: keep automatically generated logs; financial institutions within their financial-services records (Art. 19(2))
+  - AI Act Art. 26(6) (deployer): Deployer: at least six months; financial institutions within their financial-services records
 - **Good practice:** Traceability for incident investigation
 - **OWASP threats:** ASI08, ASI10
 - **Evidence:** Retention settings; Sample trace
@@ -291,8 +291,8 @@
 - **Layer:** evidence
 - **Legal basis:**
   - GDPR Arts. 33–34: Personal-data breaches
-  - AI Act Art. 73 (high-risk only): Serious incidents, reported by providers. Providers already under equivalent reporting duties (for example DORA) report under the AI Act only incidents involving fundamental rights (Art. 73(9))
-  - AI Act Art. 26(5) (high-risk only): Deployers inform the provider and authorities
+  - AI Act Art. 73 (high-risk only, provider): Serious incidents, reported by providers. Providers already under equivalent reporting duties (for example DORA) report under the AI Act only incidents involving fundamental rights (Art. 73(9))
+  - AI Act Art. 26(5) (high-risk only, deployer): Deployers inform the provider and authorities
   - NIS2 Art. 23 – where NIS2 measures apply: Significant incidents
   - DORA Arts. 17–19 – financial-services profile: ICT-related incidents (see C-FS-02)
 - **Good practice:** OWASP ASI08 cascading failures

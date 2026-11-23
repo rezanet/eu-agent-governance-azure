@@ -94,7 +94,6 @@ flowchart TB
         AG["Prompt agent<br>instructions, model, tools<br>own Entra agent identity"]
         GR["Guardrails<br>Prompt Shields, content filters"]
         TC["Tool controls<br>runtime allow-list, deny by default"]
-        FS["File search tool"]
         MCPT["MCP tool<br>non-empty allowed_tools;<br>require_approval: never<br>(read only)"]
     end
 
@@ -113,16 +112,15 @@ flowchart TB
     UI -->|Responses API| AG
     AG --> GR --> MD
     AG --> TC
-    TC --> FS
     TC --> MCPT
-    FS --> SRCH
-    FS --> STO
     AG --> COS
+    AG --> STO
+    AG --> SRCH
     MCPT --> APIM --> MCPS --> CORE
     UI --> APR
 
     classDef planned stroke-dasharray: 5 5
-    class OFF,UI,APR,AG,GR,FS,MCPT,APIM,MCPS,CORE planned
+    class OFF,UI,APR,AG,GR,MCPT,APIM,MCPS,CORE planned
 ```
 
 - **Built today:** the project with its tool controls, the model deployment and the agent-state resources, and the agent's definition as a [manifest](../agents/agent-c-credit/manifest.yaml) that `agentgov render` turns into the Foundry definition. Deploying it, and its guardrail settings, need the adopter's subscription. The client application, API Management and the business systems belong to the organisation.
@@ -394,7 +392,7 @@ Platform controls apply around all four boundaries: **Entra agent identity** (AS
 | Agent to decision | Recommendations | Over-trust, cascading errors (ASI08, ASI09) | C-HO-01, C-ADM-01, C-LIT-01 |
 | Anyone to platform | Configuration changes | Rogue or unregistered agents (ASI10) | C-REG-01, C-POL-01 |
 
-**Defence in depth.** No single control is trusted alone. An unapproved web-search tool, for example, meets three gates in order: the agent manifest check in CI refuses to deploy it, Azure Policy refuses to save it, and the project's tool controls refuse to run it.
+**Defence in depth.** No single control is trusted alone. An unapproved web-search tool, for example, meets three gates in order: the agent manifest check fails the pull request, Azure Policy refuses to save it, and the project's tool controls refuse to run it.
 
 ## 8. Change control
 

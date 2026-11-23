@@ -24,13 +24,19 @@ def deploy(repo: Repo, manifest: dict, project_endpoint: str) -> str:
         if tool["type"] == "mcp":
             tools.append(MCPTool(**{k: v for k, v in tool.items() if k != "type"}))
         elif tool["type"] == "file_search":
-            tools.append(FileSearchTool(vector_store_ids=[]))
+            tools.append(FileSearchTool(vector_store_ids=tool["vector_store_ids"]))
     with AIProjectClient(endpoint=project_endpoint, credential=DefaultAzureCredential()) as client:
         version = client.agents.create_version(
             agent_name=manifest["name"],
             definition=PromptAgentDefinition(model=body["model"], instructions=body["instructions"], tools=tools),
             description=manifest["purpose"],
         )
-    # With version_policy "pinned", the new version does not receive traffic until an approver
-    # points the endpoint's version_selector at it (PATCH /agents/{name}).
     return str(version.version)
+
+
+PINNING_WARNING = (
+    "Foundry serves the latest version by default. A new agent's first version, and every version of an "
+    "agent whose endpoint was never pinned, receives traffic at once. For version_policy 'pinned', pin the "
+    "endpoint (PATCH /agents/{name}, version_selector with one FixedRatio rule at 100%) before users are "
+    "given access, and move the pin only after approval."
+)

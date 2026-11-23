@@ -84,19 +84,19 @@ def test_tool_not_in_project_controls(repo):
 
 def test_mcp_server_not_allowed(repo):
     m = example("agent-c-credit")
-    m["definition"]["tools"][1]["server_url"] = "https://evil.example/mcp"
+    m["definition"]["tools"][0]["server_url"] = "https://evil.example/mcp"
     assert any("not in the project's tool controls" in f for f in errors(run(repo, m)))
 
 
 def test_write_tool_needs_approval(repo):
     m = example("agent-b-cv")
-    m["definition"]["tools"][1]["require_approval"] = "never"
+    m["definition"]["tools"][0]["require_approval"] = "never"
     assert any("require_approval must be 'always'" in f for f in errors(run(repo, m)))
 
 
 def test_empty_allowed_tools_rejected(repo):
     m = example("agent-a-triage")
-    m["definition"]["tools"][1]["allowed_tools"] = []
+    m["definition"]["tools"][0]["allowed_tools"] = []
     assert any("schema" in f and "allowed_tools" in f for f in run(repo, m))
 
 
@@ -154,7 +154,7 @@ def test_stale_classification_warns(repo):
 
 def test_render_drops_governance_fields(repo):
     body = render_definition(repo, example("agent-b-cv"))
-    mcp = body["definition"]["tools"][1]
+    mcp = body["definition"]["tools"][0]
     assert body["definition"]["kind"] == "prompt"
     assert "writes" not in mcp and mcp["require_approval"] == "always"
 
@@ -170,3 +170,70 @@ def test_basis_anchor_must_exist(repo):
     m = example("agent-a-triage")
     m["classification"]["basis"] = "docs/02-risk-classification.md#no-such-heading"
     assert any("heading that does not exist" in f for f in errors(run(repo, m)))
+
+
+def test_fria_cannot_be_switched_off(repo):
+    m = example("agent-c-credit")
+    m["classification"]["flags"]["fria_required"] = False
+    assert any("fundamental-rights impact assessment" in f for f in errors(run(repo, m)))
+
+
+def test_credit_flag_cannot_be_switched_off(repo):
+    m = example("agent-c-credit")
+    m["classification"]["flags"]["consumer_credit_assessment"] = False
+    assert any("consumer_credit_assessment: true" in f for f in errors(run(repo, m)))
+
+
+def test_write_named_tool_marked_read_only_warns(repo):
+    m = example("agent-b-cv")
+    m["definition"]["tools"][0]["writes"] = False
+    m["definition"]["tools"][0]["require_approval"] = "never"
+    assert any(f.startswith("warning") and "save_screening_summary" in f for f in run(repo, m))
+
+
+def test_instructions_must_stay_in_repo(repo):
+    m = example("agent-a-triage")
+    m["definition"]["instructions_file"] = "../../../etc/hostname"
+    assert any("schema" in f and "instructions_file" in f for f in run(repo, m))
+
+
+def test_basis_must_stay_in_repo(repo):
+    m = example("agent-a-triage")
+    m["classification"]["basis"] = "/etc/hostname"
+    assert any("file in this repository" in f for f in errors(run(repo, m)))
+
+
+def test_file_search_needs_vector_store(repo):
+    m = example("agent-a-triage")
+    m["definition"]["tools"].append({"type": "file_search"})
+    assert any("schema" in f for f in run(repo, m))
+
+
+def test_tool_type_must_match_account_policy(repo):
+    m = example("agent-a-triage")
+    m["definition"]["tools"].append({"type": "file_search", "vector_store_ids": ["vs_1"]})
+    found = errors(run(repo, m))
+    assert any("not approved by the account's tool policy" in f for f in found)
+
+
+def test_content_logging_warns_for_low_risk(repo):
+    m = example("agent-a-triage")
+    m["data"]["logging"] = "content-restricted"
+    assert any(f.startswith("warning") and "content logging" in f for f in run(repo, m))
+
+
+def test_duplicate_yaml_keys_rejected(tmp_path):
+    folder = tmp_path / "agents" / "x"
+    folder.mkdir(parents=True)
+    (folder / "manifest.yaml").write_text("name: a\nname: b\n", encoding="utf-8")
+    with pytest.raises(yaml.YAMLError):
+        load_manifests([folder / "manifest.yaml"])
+
+
+def test_bases_follow_ai_act_role(repo):
+    m = example("agent-c-credit")
+    m["classification"]["roles"] = ["deployer"]
+    entity = repo.entities[m["entity"]]
+    inc = next(c for c in repo.controls if c["id"] == "C-INC-01")
+    refs = {b["ref"] for b in binding_bases(inc, m, entity)}
+    assert "Art. 73" not in refs and "Art. 26(5)" in refs

@@ -30,8 +30,7 @@ data:
     - customer contact data
     - enquiry and complaint content
   excluded:
-    - payment card data
-    - health data volunteered by customers
+    - payment card numbers held in the billing system
   logging: metadata
 definition:
   kind: prompt
@@ -39,7 +38,6 @@ definition:
   instructions_file: agents/agent-a-triage/instructions.md
   version_policy: pinned
   tools:
-    - type: file_search
     - type: mcp
       server_label: crm
       server_url: https://mcp-gateway.musterfirma.example/crm/mcp

@@ -6,15 +6,15 @@
 
 Every agent has a **manifest**: one YAML file that says who owns the agent, how it is classified under the AI Act, what data and tools it uses, and the status of every control that applies to it. `agentgov` is a small Python tool that checks manifests in CI, builds an evidence pack per agent, and turns a manifest into the agent definition that Foundry needs.
 
-The manifest is the **design-time record** in [layer 2 of the architecture](../docs/03-architecture.md#layer-2-registry-classification-and-change-control). CI deploys agents only from manifests that pass the check, so what runs in Foundry matches what was reviewed.
+The manifest is the **design-time record** in [layer 2 of the architecture](../docs/03-architecture.md#layer-2-registry-classification-and-change-control). A pull request fails if a manifest does not pass the check. The adopter's agent pipeline should deploy only from the main branch, after that check, so that what runs in Foundry matches what was reviewed.
 
 ## The example agents
 
 | Agent | Entity | Risk class | Tools | Controls that apply |
 | --- | --- | --- | --- | --- |
-| [agent-a-triage](agent-a-triage/manifest.yaml) | Musterfirma AG | Not high-risk | File search; CRM via MCP (read ticket, create draft, approval required) | 13 |
-| [agent-b-cv](agent-b-cv/manifest.yaml) | Musterfirma AG | High-risk, Annex III 4(a) | File search; applicant tracking via MCP (read, save summary, approval required) | 18 |
-| [agent-c-credit](agent-c-credit/manifest.yaml) | Musterbank AG | High-risk, Annex III 5(b) | File search; credit file and bureau via MCP (read only) | 23 |
+| [agent-a-triage](agent-a-triage/manifest.yaml) | Musterfirma AG | Not high-risk | CRM via MCP (read ticket, create draft, approval required) | 13 |
+| [agent-b-cv](agent-b-cv/manifest.yaml) | Musterfirma AG | High-risk, Annex III 4(a) | Applicant tracking via MCP (read, save summary, approval required) | 18 |
+| [agent-c-credit](agent-c-credit/manifest.yaml) | Musterbank AG | High-risk, Annex III 5(b) | Credit file and bureau via MCP (read only) | 23 |
 
 The number of controls grows with risk: the same control matrix gives Agent A the baseline, adds provider, deployer, oversight and logging duties for Agent B, and adds the fundamental-rights impact assessment and the financial-services profile for Agent C. Each agent folder also holds its `instructions.md`, the instructions sent to the model.
 
@@ -32,7 +32,11 @@ agentgov --help
 | `agentgov check` | Validates every `agents/*/manifest.yaml`. Exits with an error if any manifest is wrong; prints warnings for controls not yet fully implemented. `--strict` turns warnings into errors. |
 | `agentgov report --out reports` | Writes one evidence pack per agent, in Markdown. CI uploads them as a build artifact. |
 | `agentgov render agents/<name>/manifest.yaml` | Prints the Foundry agent definition (model, instructions, tools) as JSON. Governance-only fields are left out. |
-| `agentgov deploy <manifest> --project-endpoint <url>` | Creates a new agent version in Foundry with the Azure AI Projects SDK. For the CI agent pipeline only; needs `pip install -e ".[deploy]"`. Not run in this repository's CI, which has no Azure credentials. |
+| `agentgov deploy <manifest> --project-endpoint <url>` | Creates a new agent version in Foundry with the Azure AI Projects SDK. For the adopter's agent pipeline only; needs `pip install -e ".[deploy]"`. Not run in this repository's CI, which has no Azure credentials. See the note on version pinning below. |
+
+**Version pinning.** Foundry serves an agent's latest version by default. The first version of a new agent, and every version of an agent whose endpoint was never pinned, receives traffic as soon as it is created. For agents with `version_policy: pinned`, pin the endpoint to an approved version before users get access, and move the pin only after approval; `deploy` prints this reminder.
+
+**Tools.** The examples reach business systems through MCP servers behind the tool gateway. A `file_search` tool must name its vector store (`vector_store_ids`, one per agent); without it, file search finds nothing. Microsoft also offers toolboxes, which bundle tools behind one MCP endpoint; a toolbox is described in a manifest as an MCP tool.
 
 ## What `check` verifies
 
@@ -43,7 +47,11 @@ agentgov --help
 | The risk class matches the project's risk class in the platform configuration; high-risk agents name their Annex III point | Classification and platform must agree | C-CLS-01 |
 | No two high-risk agents share a project | One project per high-risk agent ([ADR-0002](../docs/adr/0002-per-agent-identity.md)) | C-ID-01 |
 | Every tool is in the project's runtime tool controls | Otherwise Foundry blocks it at run time | C-TOOL-01 |
-| A tool that writes data has `require_approval: always` | A person approves every consequential action | C-TOOL-01, C-HO-01 |
+| A tool that writes data has `require_approval: always`; a tool whose name suggests it writes (create, save, update, send…) but is marked `writes: false` gets a warning | A person approves every consequential action | C-TOOL-01, C-HO-01 |
+| Every tool is also approved by the account's save-time tool policy | The two allow-lists must agree, or Foundry refuses to save the agent | C-TOOL-01, C-POL-01 |
+| Classification flags fit the classification: a deployer of an Annex III 5(b) or 5(c) agent must answer `fria_required: true`; a 5(b) agent at a financial entity must answer `consumer_credit_assessment: true` | A required control cannot be switched off by answering a flag wrongly | C-FRA-01, C-FS-03 |
+| The instructions file is the agent's own, inside the repository | Nothing outside the repository is sent to Foundry | C-REG-01 |
+| An agent that is not high-risk and logs content gets a warning | Content logging collects personal data | C-DP-01 |
 | A high-risk agent has an oversight section, pins its endpoint version, and logs are kept at least 183 days | Meaningful oversight; changes only after approval; AI Act Art. 26(6) | C-HO-01, C-REG-01, C-LOG-01 |
 | The model is a deployment in the platform configuration | No unapproved models | C-MOD-01 |
 | Every control that applies is listed, with a status and evidence; nothing else is listed | The control set follows from the classification, not from preference | All |

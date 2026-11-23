@@ -12,6 +12,7 @@
 #   legal_basis[].when      always | nis2_measures_apply | profile:<name>
 #                           (when the article binds; see governance/organisation.yaml)
 #   legal_basis[].binds     optional: high-risk, where the article binds only high-risk systems
+#   legal_basis[].role      optional: provider | deployer, where the article binds only that AI Act role
 #   good_practice           guidance and references that motivate the control but do not bind it
 #   threats                 OWASP Top 10 for Agentic Applications 2026 IDs
 #   implemented_by          where the control is designed in this repository
@@ -72,10 +73,12 @@ controls:
     legal_basis:
       - instrument: AI Act
         ref: "Art. 6(3)–(4)"
+        role: provider
         when: always
         note: "Binds a provider of an Annex III system that claims it is not high-risk: document the assessment"
       - instrument: AI Act
         ref: "Art. 49(2)"
+        role: provider
         when: always
         note: "Same providers register the system; simplified by Reg. (EU) 2026/1744"
     good_practice: ["Classifying every agent, including those outside Annex III"]
@@ -240,7 +243,7 @@ controls:
     layer: model-access
     applies_to: {risk_class: any, role: any}
     legal_basis:
-      - {instrument: AI Act, ref: "Art. 15", when: always, binds: high-risk, note: "Accuracy, robustness and cybersecurity"}
+      - {instrument: AI Act, ref: "Art. 15", when: always, role: provider, binds: high-risk, note: "Accuracy, robustness and cybersecurity"}
     good_practice: ["OWASP ASI01 agent goal hijack", "OWASP ASI06 memory and context poisoning"]
     threats: [ASI01, ASI06]
     evidence: ["Guardrail configuration", "Gateway content-safety policy", "Guardrail annotations in traces"]
@@ -258,7 +261,7 @@ controls:
     layer: tools-and-egress
     applies_to: {risk_class: any, role: any}
     legal_basis:
-      - {instrument: AI Act, ref: "Art. 14", when: always, binds: high-risk, note: "Human oversight by design"}
+      - {instrument: AI Act, ref: "Art. 14", when: always, role: provider, binds: high-risk, note: "Human oversight by design"}
     good_practice: ["OWASP least agency", "OWASP ASI02 tool misuse"]
     threats: [ASI01, ASI02, ASI04, ASI05]
     evidence: ["Agent definition", "Gateway authorisation policy", "Approval log"]
@@ -298,6 +301,7 @@ controls:
       - {instrument: GDPR, ref: "Art. 35", when: always, note: "DPIA where likely high risk"}
       - instrument: AI Act
         ref: "Art. 26(9)"
+        role: deployer
         when: always
         binds: high-risk
         note: "Deployers use the provider's information for the DPIA"
@@ -315,7 +319,7 @@ controls:
     layer: model-access
     applies_to: {risk_class: any, role: any}
     legal_basis:
-      - {instrument: AI Act, ref: "Arts. 9 and 15", when: always, binds: high-risk, note: "Testing within risk management; robustness"}
+      - {instrument: AI Act, ref: "Arts. 9 and 15", when: always, role: provider, binds: high-risk, note: "Testing within risk management; robustness"}
     good_practice: ["Good practice for every agent"]
     threats: [ASI01, ASI02, ASI05, ASI06]
     evidence: ["Test report per release"]
@@ -330,8 +334,12 @@ controls:
     layer: oversight
     applies_to: {risk_class: high-risk, role: any}
     legal_basis:
-      - {instrument: AI Act, ref: "Art. 14", when: always, note: "Provider: oversight by design, including awareness of automation bias (Art. 14(4)(b))"}
-      - {instrument: AI Act, ref: "Art. 26(2)", when: always, note: "Deployer: competent, trained, authorised overseers"}
+      - instrument: AI Act
+        ref: "Art. 14"
+        when: always
+        role: provider
+        note: "Provider: oversight by design, including awareness of automation bias (Art. 14(4)(b))"
+      - {instrument: AI Act, ref: "Art. 26(2)", when: always, role: deployer, note: "Deployer: competent, trained, authorised overseers"}
     good_practice: ["OWASP ASI09 human-agent trust exploitation", "Also supports GDPR Art. 22 (see C-ADM-01)"]
     threats: [ASI01, ASI08, ASI09]
     evidence: ["Named approval and override records", "Override-rate reports", "Reviewer training records"]
@@ -345,13 +353,15 @@ controls:
     layer: evidence
     applies_to: {risk_class: high-risk, role: any}
     legal_basis:
-      - {instrument: AI Act, ref: "Art. 12", when: always, note: "Provider: automatic logging capability"}
+      - {instrument: AI Act, ref: "Art. 12", when: always, role: provider, note: "Provider: automatic logging capability"}
       - instrument: AI Act
         ref: "Art. 19"
+        role: provider
         when: always
         note: "Provider: keep automatically generated logs; financial institutions within their financial-services records (Art. 19(2))"
       - instrument: AI Act
         ref: "Art. 26(6)"
+        role: deployer
         when: always
         note: "Deployer: at least six months; financial institutions within their financial-services records"
     good_practice: ["Traceability for incident investigation"]
@@ -370,13 +380,14 @@ controls:
       - {instrument: GDPR, ref: "Arts. 33–34", when: always, note: "Personal-data breaches"}
       - instrument: AI Act
         ref: "Art. 73"
+        role: provider
         when: always
         binds: high-risk
         note: >-
           Serious incidents, reported by providers. Providers already under equivalent reporting
           duties (for example DORA) report under the AI Act only incidents involving fundamental
           rights (Art. 73(9))
-      - {instrument: AI Act, ref: "Art. 26(5)", when: always, binds: high-risk, note: "Deployers inform the provider and authorities"}
+      - {instrument: AI Act, ref: "Art. 26(5)", when: always, role: deployer, binds: high-risk, note: "Deployers inform the provider and authorities"}
       - {instrument: NIS2, ref: "Art. 23", when: nis2_measures_apply, note: "Significant incidents"}
       - {instrument: DORA, ref: "Arts. 17–19", when: "profile:financial-services", note: "ICT-related incidents (see C-FS-02)"}
     good_practice: ["OWASP ASI08 cascading failures"]

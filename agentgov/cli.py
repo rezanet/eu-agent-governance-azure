@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import argparse
 import json
+
+import yaml
 import sys
 from pathlib import Path
 
@@ -45,7 +47,11 @@ def main(argv: list[str] | None = None) -> int:
         if not paths:
             print("No agent manifests found.")
             return 1
-        manifests = load_manifests(paths)
+        try:
+            manifests = load_manifests(paths)
+        except yaml.YAMLError as exc:
+            print(f"error: cannot read manifest: {exc}")
+            return 1
         findings = check_all(repo, manifests)
         errors = [f for f in findings if f.level == "error"]
         if args.command == "check":
@@ -66,7 +72,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Wrote {target}")
         return 0
 
-    manifests = load_manifests([args.manifest.resolve()])
+    try:
+        manifests = load_manifests([args.manifest.resolve()])
+    except yaml.YAMLError as exc:
+        print(f"error: cannot read manifest: {exc}")
+        return 1
     findings = [f for f in check_all(repo, manifests) if f.level == "error"]
     if findings:
         for f in findings:
@@ -76,10 +86,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "render":
         print(json.dumps(render_definition(repo, manifest), indent=2, ensure_ascii=False))
         return 0
-    from agentgov.deploy import deploy
+    from agentgov.deploy import PINNING_WARNING, deploy
 
     version = deploy(repo, manifest, args.project_endpoint)
-    print(f"Created {manifest['name']} version {version}. Pin the endpoint to it after approval.")
+    print(f"Created {manifest['name']} version {version}.")
+    if manifest["definition"]["version_policy"] == "pinned":
+        print(f"Warning: {PINNING_WARNING}")
     return 0
 
 

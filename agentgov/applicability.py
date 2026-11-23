@@ -40,6 +40,8 @@ def binding_bases(control: dict, manifest: dict, entity: dict) -> list[dict]:
             continue
         if basis.get("binds") == "high-risk" and not high_risk:
             continue
+        if basis.get("role") and basis["role"] not in manifest["classification"]["roles"]:
+            continue
         bases.append(basis)
     return bases
 

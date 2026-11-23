@@ -25,7 +25,7 @@ def render_definition(repo: Repo, manifest: dict) -> dict:
                 "project_connection_id": tool["project_connection_id"],
             })
         else:
-            tools.append({"type": tool["type"]})
+            tools.append({"type": "file_search", "vector_store_ids": list(tool["vector_store_ids"])})
     return {
         "description": manifest["purpose"],
         "definition": {

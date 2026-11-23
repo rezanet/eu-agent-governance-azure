@@ -48,7 +48,6 @@ definition:
   instructions_file: agents/agent-c-credit/instructions.md
   version_policy: pinned
   tools:
-    - type: file_search
     - type: mcp
       server_label: credit-bureau
       server_url: https://mcp-gateway.musterbank.example/credit-bureau/mcp
@@ -85,8 +84,8 @@ controls:
     evidence: Agent to be covered by the ICT risk framework and the DORA incident classification procedure
   C-FS-03:
     status: partial
-    evidence: Forbidden inputs are excluded at the MCP server (data.excluded); a credit officer decides; model documentation
-      is planned
+    evidence: Forbidden inputs to be excluded at the MCP server (data.excluded); a credit officer decides; model
+      documentation is planned
   C-FS-04:
     status: planned
     evidence: Recovery design in docs/06-architecture-views.md, view 10; recovery objectives, backups and exit plan

@@ -49,7 +49,6 @@ definition:
   instructions_file: agents/agent-b-cv/instructions.md
   version_policy: pinned
   tools:
-    - type: file_search
     - type: mcp
       server_label: ats
       server_url: https://mcp-gateway.musterfirma.example/ats/mcp
