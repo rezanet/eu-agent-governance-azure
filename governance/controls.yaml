@@ -376,4 +376,4 @@ controls:
     good_practice: ["OWASP ASI08 cascading failures"]
     threats: [ASI08, ASI10]
     evidence: ["Runbook", "Exercise record", "Incident log"]
-    implemented_by: ["docs/04-threat-model.md"]
+    implemented_by: ["docs/04-threat-model.md", "docs/06-architecture-views.md#12-incident-response"]

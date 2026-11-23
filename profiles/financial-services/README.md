@@ -4,7 +4,7 @@
 
 > **Regulatory as-of date: 23 November 2026.** Not legal advice.
 
-This profile adds three controls to the [core control matrix](../../docs/05-control-matrix.md) for credit institutions and other financial entities. Use it together with the core, never instead of it.
+This profile adds four controls to the [core control matrix](../../docs/05-control-matrix.md) for credit institutions and other financial entities. Use it together with the core, never instead of it.
 
 ## What the profile changes
 
@@ -16,6 +16,7 @@ This profile adds three controls to the [core control matrix](../../docs/05-cont
 | Credit decisions | GDPR Art. 22 (C-ADM-01); high-risk classification and oversight | **Consumer Credit Directive** forbidden inputs and human-intervention rights, whatever the agent's AI Act class; **EBA** guidelines as supervisory good practice (C-FS-03) |
 | Third-party contracts | GDPR processor terms (C-TP-01) | Also DORA pre-contract assessment and key contractual provisions, Arts. 28–30 (C-TP-01) |
 | Management body | — | Responsible for ICT risk including AI agents, DORA Art. 5 (C-FS-02) |
+| Continuity and exit | Good practice | Business continuity and tested recovery (DORA Art. 11), backup and restore (Art. 12), and an exit strategy where the agent supports a critical or important function (Art. 28(8)) (C-FS-04) |
 | AI Act obligations | As provider and deployer | Some duties can be met through existing financial-services governance: Arts. 17(4), 18(3), 19(2), 26(5), 26(6) |
 
 ## Key references
