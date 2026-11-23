@@ -3,7 +3,7 @@
 # infra/bicep/policy.bicep. In an enterprise landing zone, assign at the management group.
 
 locals {
-  custom_policy = jsondecode(file("${path.module}/../policy/model-deployment-type.json"))
+  custom_policy   = jsondecode(file("${path.module}/../policy/model-deployment-type.json"))
   platform_effect = { value = "[parameters('effect')]" }
   initiative_members = {
     "allowed-locations" = {
