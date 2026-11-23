@@ -23,7 +23,6 @@
       "description": "Not high-risk. Classifies and routes customer enquiries.",
       "riskClass": "not-high-risk",
       "allowedTools": [
-        {"type": "file_search"},
         {"type": "mcp", "serverUrl": "https://mcp-gateway.musterfirma.example/crm/mcp"}
       ]
     },
@@ -33,14 +32,13 @@
       "description": "High-risk (Annex III 4(a)). Flags CVs against job criteria for a recruiter.",
       "riskClass": "high-risk",
       "allowedTools": [
-        {"type": "file_search"},
         {"type": "mcp", "serverUrl": "https://mcp-gateway.musterfirma.example/ats/mcp"}
       ]
     }
   ],
   "toolPolicy": {
     "effect": "Deny",
-    "approvedToolTypes": ["file_search"],
+    "approvedToolTypes": [],
     "approvedMcpEndpoints": ["https://mcp-gateway.musterfirma.example/*"]
   },
   "modelPolicy": {

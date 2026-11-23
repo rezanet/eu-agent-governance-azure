@@ -151,6 +151,10 @@ def validate(files: list[dict], organisation: object) -> list[str]:
                 problems.append(f"{cid}: role must be one of {ROLES}")
             if "condition" in applies and not isinstance(applies["condition"], str):
                 problems.append(f"{cid}: condition must be text")
+            if ("condition" in applies) != ("flag" in applies):
+                problems.append(f"{cid}: a condition needs a flag, and a flag needs a condition")
+            if "flag" in applies and not re.match(r"^[a-z][a-z0-9_]*$", str(applies["flag"])):
+                problems.append(f"{cid}: flag must be snake_case")
             for basis in control["legal_basis"]:
                 if not isinstance(basis, dict) or not all(isinstance(basis.get(k), str) for k in ("instrument", "ref", "when")):
                     problems.append(f"{cid}: each legal_basis needs instrument, ref and when as text")
@@ -162,6 +166,8 @@ def validate(files: list[dict], organisation: object) -> list[str]:
                     problems.append(f"{cid}: legal_basis refers to unknown profile '{match.group(2)}'")
                 if basis.get("binds") not in (None, "high-risk"):
                     problems.append(f"{cid}: legal_basis 'binds' may only be high-risk")
+                if basis.get("role") not in (None, "provider", "deployer"):
+                    problems.append(f"{cid}: legal_basis 'role' must be provider or deployer")
                 if "note" in basis and not isinstance(basis["note"], str):
                     problems.append(f"{cid}: legal_basis note must be text")
             for key in ("threats", "evidence", "implemented_by"):
@@ -218,8 +224,9 @@ def basis_text(basis: dict) -> str:
         suffix = " – where NIS2 measures apply"
     elif when.startswith("profile:"):
         suffix = f" – {when.split(':', 1)[1]} profile"
-    if basis.get("binds") == "high-risk":
-        suffix = " (high-risk only)" + suffix
+    qualifiers = [q for q in (basis.get("binds") and "high-risk only", basis.get("role") and f"{basis['role']}") if q]
+    if qualifiers:
+        suffix = f" ({', '.join(qualifiers)})" + suffix
     return f"{basis['instrument']} {basis['ref']}{suffix}"
 
 

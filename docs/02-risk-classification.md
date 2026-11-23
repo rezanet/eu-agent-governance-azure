@@ -201,7 +201,7 @@ For agents in credit institutions and other financial entities (Agent C):
 
 ## Classifying your own agent
 
-Record these answers for each agent. Later in the [roadmap](../README.md#roadmap) (Phase 6), they go into the agent's **manifest**, a short YAML file describing the agent, and are checked automatically in CI.
+Record these answers for each agent. They go into the agent's [**manifest**](../agents/README.md), a short YAML file describing the agent, and `agentgov check` checks them automatically in CI.
 
 1. Intended purpose, in one sentence, as you would tell a regulator.
 2. Is it an AI system? Any prohibited practice?

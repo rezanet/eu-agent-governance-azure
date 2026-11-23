@@ -22,7 +22,7 @@ Roles attach to legal entities, not to groups. If a group IT company built an ag
 | **Profile** | Core | Core | Financial services |
 | **What it does** | Reads incoming customer emails and complaints, classifies them by topic and urgency, drafts a reply | Reads job applications, summarises each candidate against the role profile, flags strengths and gaps | Reads a loan applicant's documents (payslips, bank statements), summarises the financial position, flags issues |
 | **Who acts on it** | A service agent edits and sends every reply | A recruiter decides who is invited to interview | A credit officer decides whether to grant the loan |
-| **Tools it can call** | Read the CRM ticket; create a draft (no send) | Read the applicant record; write a summary | Read the application file; write a summary |
+| **Tools it can call** | Read the CRM ticket; create a draft (no send) | Read the applicant record; write a summary | Read the application file and bureau report (the client application saves the summary after the officer's review) |
 | **Personal data** | Yes: customers | Yes: applicants | Yes: applicants, including financial data |
 | **Expected AI Act class** | Not high-risk | **High-risk** (Annex III, point 4(a)) | **High-risk** (Annex III, point 5(b)) |
 
