@@ -44,7 +44,7 @@ agentgov --help
 | --- | --- | --- |
 | The manifest matches the [schema](schema.json); MCP tools name a non-empty `allowed_tools` list | An empty list allows every tool on the server | C-TOOL-01 |
 | Entity, platform configuration and project exist and belong together | The manifest must describe a real deployment target | C-REG-01 |
-| The risk class matches the project's risk class in the platform configuration; high-risk agents name their Annex III point | Classification and platform must agree | C-CLS-01 |
+| The risk class matches the project's risk class in the platform configuration; high-risk agents name their Annex III point. An agent that names an Annex III point but is not high-risk claims the Art. 6(3) exception, and its provider gets a warning to document and register it | Classification and platform must agree; the exception carries its own duties | C-CLS-01 |
 | No two high-risk agents share a project | One project per high-risk agent ([ADR-0002](../docs/adr/0002-per-agent-identity.md)) | C-ID-01 |
 | Every tool is in the project's runtime tool controls | Otherwise Foundry blocks it at run time | C-TOOL-01 |
 | A tool that writes data has `require_approval: always`; a tool whose name suggests it writes (create, save, update, send…) but is marked `writes: false` gets a warning | A person approves every consequential action | C-TOOL-01, C-HO-01 |

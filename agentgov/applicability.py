@@ -30,7 +30,9 @@ def applicable_controls(controls: list[dict], manifest: dict, entity: dict) -> l
 
 def binding_bases(control: dict, manifest: dict, entity: dict) -> list[dict]:
     """Legal bases that bind for this agent, given the entity's flags and the agent's risk class."""
-    high_risk = manifest["classification"]["risk_class"] == "high-risk"
+    classification = manifest["classification"]
+    high_risk = classification["risk_class"] == "high-risk"
+    exception = not high_risk and "annex_iii" in classification
     bases = []
     for basis in control.get("legal_basis", []):
         when = basis["when"]
@@ -39,6 +41,8 @@ def binding_bases(control: dict, manifest: dict, entity: dict) -> list[dict]:
         if when.startswith("profile:") and when.split(":", 1)[1] not in entity_profiles(entity):
             continue
         if basis.get("binds") == "high-risk" and not high_risk:
+            continue
+        if basis.get("binds") == "annex-iii-exception" and not exception:
             continue
         if basis.get("role") and basis["role"] not in manifest["classification"]["roles"]:
             continue

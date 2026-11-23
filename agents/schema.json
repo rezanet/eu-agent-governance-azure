@@ -25,7 +25,7 @@
       "required": ["risk_class", "roles", "assessed", "basis", "flags"],
       "properties": {
         "risk_class": {"enum": ["high-risk", "not-high-risk"]},
-        "annex_iii": {"description": "Annex III point, for high-risk agents.", "type": "string", "pattern": "^[1-8]\\([a-d]\\)$"},
+        "annex_iii": {"description": "Annex III point. Required for a high-risk agent. For an agent that is not high-risk only because the Art. 6(3) exception applies, the point it falls under.", "type": "string", "pattern": "^[1-8]\\([a-d]\\)$"},
         "roles": {
           "description": "AI Act role of the entity for this agent.",
           "type": "array", "minItems": 1, "uniqueItems": true,

@@ -11,7 +11,9 @@
 #                           under classification.flags (see agents/schema.json)
 #   legal_basis[].when      always | nis2_measures_apply | profile:<name>
 #                           (when the article binds; see governance/organisation.yaml)
-#   legal_basis[].binds     optional: high-risk, where the article binds only high-risk systems
+#   legal_basis[].binds     optional: high-risk, where the article binds only high-risk systems;
+#                           annex-iii-exception, where it binds only an Annex III use classified as not
+#                           high-risk under the Art. 6(3) exception
 #   legal_basis[].role      optional: provider | deployer, where the article binds only that AI Act role
 #   good_practice           guidance and references that motivate the control but do not bind it
 #   threats                 OWASP Top 10 for Agentic Applications 2026 IDs
@@ -74,11 +76,13 @@ controls:
       - instrument: AI Act
         ref: "Art. 6(3)–(4)"
         role: provider
+        binds: annex-iii-exception
         when: always
         note: "Binds a provider of an Annex III system that claims it is not high-risk: document the assessment"
       - instrument: AI Act
         ref: "Art. 49(2)"
         role: provider
+        binds: annex-iii-exception
         when: always
         note: "Same providers register the system; simplified by Reg. (EU) 2026/1744"
     good_practice: ["Classifying every agent, including those outside Annex III"]

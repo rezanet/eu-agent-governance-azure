@@ -13,7 +13,7 @@
 | --- | --- | --- | --- | --- |
 | [C-ID-01](#c-id-01) | Per-agent identity and least privilege | All agents | GDPR Art. 32; NIS2 Art. 21(2)(i) – where NIS2 measures apply; DORA Art. 9 – financial-services profile | ASI02, ASI03, ASI07 |
 | [C-REG-01](#c-reg-01) | Agent registry and change control | All agents | NIS2 Art. 21(2)(i) – where NIS2 measures apply; DORA Art. 8(1) – financial-services profile | ASI03, ASI04, ASI10 |
-| [C-CLS-01](#c-cls-01) | Risk classification and role recorded | All agents | AI Act Art. 6(3)–(4) (provider); AI Act Art. 49(2) (provider) | – |
+| [C-CLS-01](#c-cls-01) | Risk classification and role recorded | All agents | AI Act Art. 6(3)–(4) (Art. 6(3) exception only, provider); AI Act Art. 49(2) (Art. 6(3) exception only, provider) | – |
 | [C-LIT-01](#c-lit-01) | AI literacy measures | All agents | AI Act Art. 4 | ASI09 |
 | [C-TRA-01](#c-tra-01) | Transparency and marking of generated content | All agents (provider) | AI Act Art. 50(1); AI Act Art. 50(2) | – |
 | [C-PRV-01](#c-prv-01) | Provider obligations for high-risk agents | High-risk agents (provider) | AI Act Arts. 9–11, 13, 16–18, 20, 43, 47–49, 72 | – |
@@ -73,8 +73,8 @@
 - **Applies to:** All agents
 - **Layer:** registry
 - **Legal basis:**
-  - AI Act Art. 6(3)–(4) (provider): Binds a provider of an Annex III system that claims it is not high-risk: document the assessment
-  - AI Act Art. 49(2) (provider): Same providers register the system; simplified by Reg. (EU) 2026/1744
+  - AI Act Art. 6(3)–(4) (Art. 6(3) exception only, provider): Binds a provider of an Annex III system that claims it is not high-risk: document the assessment
+  - AI Act Art. 49(2) (Art. 6(3) exception only, provider): Same providers register the system; simplified by Reg. (EU) 2026/1744
 - **Good practice:** Classifying every agent, including those outside Annex III
 - **Evidence:** Classification record in the manifest; Registration reference where required
 - **Designed in:** [02-risk-classification.md](02-risk-classification.md), [README.md](../agents/README.md)

@@ -35,6 +35,7 @@ RISK_CLASSES = ["any", "high-risk"]
 ROLES = ["any", "provider", "deployer"]
 ID_PATTERN = re.compile(r"^C-[A-Z]{2,4}-\d{2}$")
 THREAT_PATTERN = re.compile(r"^ASI(0[1-9]|10)$")
+BINDS = {None: None, "high-risk": "high-risk only", "annex-iii-exception": "Art. 6(3) exception only"}
 WHEN_PATTERN = re.compile(r"^(always|nis2_measures_apply|profile:([a-z-]+))$")
 
 
@@ -164,8 +165,8 @@ def validate(files: list[dict], organisation: object) -> list[str]:
                     problems.append(f"{cid}: legal_basis 'when' must be always, nis2_measures_apply or profile:<name>")
                 elif match.group(2) and match.group(2) not in profiles:
                     problems.append(f"{cid}: legal_basis refers to unknown profile '{match.group(2)}'")
-                if basis.get("binds") not in (None, "high-risk"):
-                    problems.append(f"{cid}: legal_basis 'binds' may only be high-risk")
+                if basis.get("binds") not in BINDS:
+                    problems.append(f"{cid}: legal_basis 'binds' must be one of {', '.join(sorted(BINDS))}")
                 if basis.get("role") not in (None, "provider", "deployer"):
                     problems.append(f"{cid}: legal_basis 'role' must be provider or deployer")
                 if "note" in basis and not isinstance(basis["note"], str):
@@ -224,7 +225,7 @@ def basis_text(basis: dict) -> str:
         suffix = " – where NIS2 measures apply"
     elif when.startswith("profile:"):
         suffix = f" – {when.split(':', 1)[1]} profile"
-    qualifiers = [q for q in (basis.get("binds") and "high-risk only", basis.get("role") and f"{basis['role']}") if q]
+    qualifiers = [q for q in (BINDS.get(basis.get("binds")), basis.get("role")) if q]
     if qualifiers:
         suffix = f" ({', '.join(qualifiers)})" + suffix
     return f"{basis['instrument']} {basis['ref']}{suffix}"

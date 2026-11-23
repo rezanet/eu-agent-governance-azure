@@ -237,3 +237,15 @@ def test_bases_follow_ai_act_role(repo):
     inc = next(c for c in repo.controls if c["id"] == "C-INC-01")
     refs = {b["ref"] for b in binding_bases(inc, m, entity)}
     assert "Art. 73" not in refs and "Art. 26(5)" in refs
+
+
+def test_art_6_3_bases_bind_only_the_exception(repo):
+    cls = next(c for c in repo.controls if c["id"] == "C-CLS-01")
+    high = example("agent-b-cv")
+    entity = repo.entities[high["entity"]]
+    assert binding_bases(cls, high, entity) == []
+    exempt = example("agent-a-triage")
+    exempt["classification"]["annex_iii"] = "4(a)"
+    refs = {b["ref"] for b in binding_bases(cls, exempt, repo.entities[exempt["entity"]])}
+    assert refs == {"Art. 6(3)–(4)", "Art. 49(2)"}
+    assert any("Art. 6(3)" in f for f in run(repo, exempt) if f.startswith("warning"))
