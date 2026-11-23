@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+extends: default
+rules:
+  document-start: disable
+  line-length:
+    max: 160
+  truthy:
+    check-keys: false   # allows the GitHub Actions "on:" key
+  comments:
+    min-spaces-from-content: 1

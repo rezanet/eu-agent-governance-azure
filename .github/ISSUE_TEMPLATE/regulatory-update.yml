@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Regulatory update
+description: A regulation, guideline or date referenced here has changed.
+labels: ["regulatory-update"]
+body:
+  - type: input
+    id: instrument
+    attributes:
+      label: Regulation or guideline
+      placeholder: Regulation (EU) 2024/1689, Art. 26
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What changed?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary source link
+    validations:
+      required: true
+  - type: input
+    id: effective
+    attributes:
+      label: Date the change applies from

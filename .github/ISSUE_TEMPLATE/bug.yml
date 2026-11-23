@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Bug
+description: A defect in code, infrastructure, policy or documentation.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: input
+    id: version
+    attributes:
+      label: Release or commit

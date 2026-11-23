@@ -1,0 +1,20 @@
+EU Agent Governance for Azure
+Copyright 2026 Reza Negarestani
+
+This product includes software and documentation developed by
+Reza Negarestani (https://github.com/rezanet).
+
+Licensing:
+- Code, infrastructure, policy definitions, schemas and data files:
+  Apache License 2.0 (see LICENSE).
+- Documentation: Creative Commons Attribution 4.0 International
+  (see LICENSE-docs).
+
+This project is independent and is not affiliated with or endorsed by
+Microsoft Corporation or any regulator. Microsoft, Azure, Entra and
+Microsoft Foundry are trademarks of the Microsoft group of companies.
+
+The organisations named in examples ("Musterfirma Gruppe", "Musterbank AG")
+are fictional.
+
+Nothing in this repository is legal advice.
