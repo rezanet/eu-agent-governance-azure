@@ -34,7 +34,7 @@ For Foundry agents this is not free:
 **The AI gateway is still used**, but for what it does best:
 
 - model calls from **non-agent applications**;
-- fronting **MCP tool servers** for authentication, rate limits and logging;
+- fronting **MCP tool servers** for authentication, per-agent authorisation, content safety on tool requests and responses, rate limits and logging;
 - **token metrics and limits** where they are needed across applications.
 
 Revisit this decision when Foundry guardrails support connected models, or when an organisation must route all model traffic through one gateway; then take option B and move content safety into the gateway.

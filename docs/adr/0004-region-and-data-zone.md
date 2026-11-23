@@ -37,7 +37,7 @@ For EU organisations the deployment type matters more than the region: a Global 
 - **Good:** a clear, enforceable residency position that a data-protection officer can understand: stored in the chosen EU region, processed within the EU Data Boundary.
 - **Bad:** new models usually arrive on Global deployments first, so the newest models may not be usable immediately.
 - **Other data follows other rules.** Agent state (conversations, files, vector stores) lives in your own Cosmos DB, Storage and AI Search resources in the standard setup, so keep them in the same region. Microsoft Agent 365 data follows the location of your **Entra tenant**, not the Azure region, and its collection can be turned off per Foundry resource ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-365-integration)).
-- **Instant access bypasses deployment types.** Foundry's instant access (preview) calls models without a deployment, so a deployment-type policy does not apply to it. Block or disable it in governed environments until it offers an EU data-zone option.
+- **Instant access bypasses deployment types.** Foundry's instant access (preview) calls models without a deployment, so a deployment-type policy does not apply to it. It is not yet offered in EU regions. Keep it disabled in governed environments, with an account setting or Azure Policy, until it is available in EU regions and has been assessed ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/concepts/instant-models)).
 - **Watch:** Microsoft can add regions to a data zone without prior notice. Record the data-zone definition date in the evidence pack, and recheck it in each review.
 
 ## Sources

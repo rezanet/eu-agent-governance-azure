@@ -79,7 +79,7 @@ So per-agent least privilege only holds for tools that authenticate with the age
 
 **Change control.** A manifest in Git means nothing if anyone with project access can change the deployed agent. So:
 
-- only the CI deployment identity may create or modify agents in governed projects; people get read access;
+- only the CI deployment identity may create or modify agents in governed projects; people get read access through a custom role, because the built-in Foundry User role includes permission to write agents;
 - CI deploys the agent definition from the repository after `agentgov check` passes;
 - a scheduled check compares the deployed agent definition with the repository and raises an incident on drift.
 
@@ -98,7 +98,7 @@ Policy definitions ship in this repo from Phase 5 of the [roadmap](../README.md#
 
 ## Layer 4: Model access
 
-Agents call model deployments in their own Foundry project, governed by **Foundry guardrails**. Guardrails apply controls at four intervention points: user input, tool call, tool response and output ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/guardrails/guardrails-overview)). Turn on **Prompt Shields** for both user prompt attacks and **document attacks**; document-attack detection is off by default ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/openai/concepts/content-filter-prompt-shields)). Agent guardrails are in preview.
+Agents call model deployments in their own Foundry project, governed by **Foundry guardrails**. Guardrails apply controls at four intervention points: user input, tool call, tool response and output ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/guardrails/guardrails-overview)). Turn on **Prompt Shields** for both user prompt attacks and **document attacks**; document-attack detection is off by default ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/openai/concepts/content-filter-prompt-shields)). The tool-call and tool-response intervention points are in preview.
 
 Routing agent model calls through an AI gateway instead is possible, but Foundry guardrails do not support such *connected models*. [ADR-0001](adr/0001-model-access-path.md) explains the choice.
 
@@ -122,6 +122,8 @@ Tools are where an agent can **do** things, so they get the most control.
 | Guardrail tool-response scan | No: use the gateway (below) | Yes | Yes |
 
 The reference design uses **MCP tools fronted by Azure API Management** for business systems. That combines per-agent identity, approval, and content safety on tool traffic in the gateway.
+
+**Keep per-agent identity through the gateway.** Behind API Management, the MCP server sees the gateway's identity, not the agent's. So the gateway must carry the agent's least privilege: it validates the agent-identity token (for example with the `validate-azure-ad-token` policy), allows only known agent identities, and authorises each tool per agent. The backend MCP server accepts calls only from API Management.
 
 **Allow-list.** Each agent's manifest lists its tools. For MCP tools, set `allowed_tools` to a **non-empty** list: an empty list allows every tool the server exposes ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol#best-practices)).
 
@@ -188,10 +190,12 @@ sequenceDiagram
     Guard->>Model: Allowed prompt
     Model-->>Agent: Plan: call read_application_file
     Agent->>APIM: MCP call with agent identity token
-    APIM->>Tool: Allowed request
+    APIM->>APIM: Validate token, check agent may use this tool
+    APIM->>Tool: Allowed request (gateway identity)
     Tool-->>APIM: Documents
     APIM-->>Agent: Documents after content-safety check
-    Agent->>Model: Documents and instructions
+    Agent->>Guard: Documents and instructions (input checks)
+    Guard->>Model: Allowed content
     Model-->>Guard: Summary and flags
     Guard-->>Agent: Output checks passed
     Agent-->>App: Summary, flags, links to sources
