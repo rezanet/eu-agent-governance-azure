@@ -118,7 +118,7 @@ The AI Act sits beside other law; it does not replace it.
 Two of the three agents "only support" a human decision. The law looks at whether that support is **real**:
 
 - **AI Act Art. 14(4)(b)** requires high-risk systems to enable overseers to remain aware of **automation bias**: the tendency to over-rely on the system's output.
-- **CJEU, Case C-634/21 (SCHUFA), 7 December 2023.** The Court held that generating a credit score can itself be an automated decision under GDPR Art. 22 where a third party **draws strongly** on it to decide. A human signature on the final decision does not, by itself, make the process "not solely automated" ([press release](https://curia.europa.eu/jcms/jcms/p1_4213242/en)).
+- **CJEU, Case C-634/21 (SCHUFA), 7 December 2023.** The Court held that generating a credit score can itself be an automated decision under GDPR Art. 22 where a third party **draws strongly** on it to decide. A human signature on the final decision does not, by itself, make the process "not solely automated" ([judgment summary, OJ C/2024/913](https://eur-lex.europa.eu/eli/C/2024/913/oj/eng)).
 
 So the evidence must show more than "a person clicked approve". Good evidence includes:
 
@@ -213,5 +213,5 @@ Checked on 23 November 2026. Article numbers refer to the AI Act as amended unle
 - Regulation (EU) 2026/1744 (Digital Omnibus on AI), published 24 July 2026, in force 27 July 2026: [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2026/1744/oj).
 - Regulation (EU) 2016/679 (GDPR): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj).
 - Directive (EU) 2023/2225 (Consumer Credit Directive): [EUR-Lex](https://eur-lex.europa.eu/eli/dir/2023/2225/oj).
-- CJEU, Case C-634/21, *SCHUFA Holding (Scoring)*, judgment of 7 December 2023: [press release](https://curia.europa.eu/jcms/jcms/p1_4213242/en).
+- CJEU, Case C-634/21, *SCHUFA Holding (Scoring)*, judgment of 7 December 2023: [EUR-Lex, OJ C/2024/913](https://eur-lex.europa.eu/eli/C/2024/913/oj/eng).
 - Betriebsverfassungsgesetz §§ [87](https://www.gesetze-im-internet.de/betrvg/__87.html), [90](https://www.gesetze-im-internet.de/betrvg/__90.html), [95](https://www.gesetze-im-internet.de/betrvg/__95.html); Allgemeines Gleichbehandlungsgesetz: [gesetze-im-internet.de](https://www.gesetze-im-internet.de/agg/).
