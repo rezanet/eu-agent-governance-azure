@@ -63,7 +63,7 @@
 - **Good practice:** OWASP ASI10 rogue agents; Configuration management
 - **OWASP threats:** ASI03, ASI04, ASI10
 - **Evidence:** CI check result per change; Manifest history in Git; Drift-check and reconciliation reports
-- **Designed in:** [03-architecture.md › Layer 2: Registry, classification and change control](03-architecture.md#layer-2-registry-classification-and-change-control)
+- **Designed in:** [03-architecture.md › Layer 2: Registry, classification and change control](03-architecture.md#layer-2-registry-classification-and-change-control), [README.md › What gets deployed](../infra/README.md#what-gets-deployed)
 
 ### C-CLS-01
 
@@ -167,7 +167,7 @@
 - **Good practice:** Reduces exposure under GDPR Chapter V (international transfers); it does not by itself determine lawfulness
 - **OWASP threats:** ASI04, ASI05, ASI10
 - **Evidence:** Policy assignments; Compliance state
-- **Designed in:** [03-architecture.md › Layer 3: Platform policy](03-architecture.md#layer-3-platform-policy), [0004-region-and-data-zone.md](adr/0004-region-and-data-zone.md)
+- **Designed in:** [03-architecture.md › Layer 3: Platform policy](03-architecture.md#layer-3-platform-policy), [0004-region-and-data-zone.md](adr/0004-region-and-data-zone.md), [README.md › What gets deployed](../infra/README.md#what-gets-deployed)
 
 ### C-TP-01
 
@@ -193,11 +193,11 @@
 - **Good practice:** OWASP ASI01 agent goal hijack; OWASP ASI06 memory and context poisoning
 - **OWASP threats:** ASI01, ASI06
 - **Evidence:** Guardrail configuration; Gateway content-safety policy; Guardrail annotations in traces
-- **Designed in:** [03-architecture.md › Layer 4: Model access](03-architecture.md#layer-4-model-access), [0001-model-access-path.md](adr/0001-model-access-path.md)
+- **Designed in:** [03-architecture.md › Layer 4: Model access](03-architecture.md#layer-4-model-access), [0001-model-access-path.md](adr/0001-model-access-path.md), [README.md › What gets deployed](../infra/README.md#what-gets-deployed)
 
 ### C-TOOL-01
 
-**Tool allow-list and approval.** Each agent can use only the tools listed in its manifest (non-empty allowed lists). Consequential actions are exposed only through tools with an approval gate, and a named person in the client application approves each call. Business systems are reached through MCP tools behind a gateway that authorises each tool per agent.
+**Tool allow-list and approval.** Each agent can use only the tools listed in its manifest (non-empty allowed lists). The platform enforces this twice: Azure Policy rejects agent definitions with unapproved tools when they are saved, and each project's tool controls deny unlisted tools at run time. Consequential actions are exposed only through tools with an approval gate, and a named person in the client application approves each call. Business systems are reached through MCP tools behind a gateway that authorises each tool per agent.
 
 - **Applies to:** All agents
 - **Layer:** tools-and-egress
@@ -206,7 +206,7 @@
 - **Good practice:** OWASP least agency; OWASP ASI02 tool misuse
 - **OWASP threats:** ASI01, ASI02, ASI04, ASI05
 - **Evidence:** Agent definition; Gateway authorisation policy; Approval log
-- **Designed in:** [03-architecture.md › Layer 5: Tools and egress](03-architecture.md#layer-5-tools-and-egress)
+- **Designed in:** [03-architecture.md › Layer 5: Tools and egress](03-architecture.md#layer-5-tools-and-egress), [README.md › Two layers of tool control](../infra/README.md#two-layers-of-tool-control)
 
 ### C-NET-01
 
@@ -220,7 +220,7 @@
 - **Good practice:** Data exfiltration prevention
 - **OWASP threats:** ASI01, ASI02, ASI04
 - **Evidence:** Firewall rules; Firewall logs; List of tools that bypass the firewall
-- **Designed in:** [03-architecture.md › Layer 5: Tools and egress](03-architecture.md#layer-5-tools-and-egress)
+- **Designed in:** [03-architecture.md › Layer 5: Tools and egress](03-architecture.md#layer-5-tools-and-egress), [README.md › What gets deployed](../infra/README.md#what-gets-deployed)
 
 ### C-DP-01
 
@@ -280,7 +280,7 @@
 - **Good practice:** Traceability for incident investigation
 - **OWASP threats:** ASI08, ASI10
 - **Evidence:** Retention settings; Sample trace
-- **Designed in:** [03-architecture.md › Layer 7: Evidence](03-architecture.md#layer-7-evidence)
+- **Designed in:** [03-architecture.md › Layer 7: Evidence](03-architecture.md#layer-7-evidence), [README.md › What gets deployed](../infra/README.md#what-gets-deployed)
 
 ### C-INC-01
 
