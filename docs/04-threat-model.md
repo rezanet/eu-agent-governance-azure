@@ -4,13 +4,13 @@
 
 > **As-of date: 23 November 2026.** Uses the [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) (risk IDs ASI01–ASI10), published by the OWASP GenAI Security Project in December 2025.
 
-Regulation says *what* must be protected; a threat model says *how agents actually fail*. This page maps each OWASP agentic risk to the scenario, to the [architecture layers](03-architecture.md) that address it, and to the control IDs that the control matrix will define in Phase 4 of the [roadmap](../README.md#roadmap). It also states what remains after the controls.
+Regulation says *what* must be protected; a threat model says *how agents actually fail*. This page maps each OWASP agentic risk to the scenario, to the [architecture layers](03-architecture.md) that address it, and to the controls defined in the [control matrix](05-control-matrix.md). It also states what remains after the controls.
 
 ## How to read the table
 
 - **In this scenario** shows a concrete failure for one of the three agents from the [scenario](01-scenario.md).
 - **Layers** refers to the seven layers: 1 Identity, 2 Registry, 3 Policy, 4 Model access, 5 Tools and egress, 6 Human oversight, 7 Evidence.
-- **Controls** are the planned control IDs. Their wording and legal mapping are finalised in the control matrix.
+- **Controls** are IDs from the [control matrix](05-control-matrix.md), which gives their wording and legal basis.
 - **Residual risk** is what is still possible with the controls in place. No architecture removes these risks; it narrows them and makes failures visible.
 
 ## Risks and controls
@@ -47,7 +47,7 @@ Each control should reduce at least one real threat. A control that maps to no t
 | C-INC-01 Incident process | ASI08, ASI10 |
 | C-FS-01 ICT inventory and register (financial services) | ASI04 |
 
-The remaining planned controls (C-CLS-01 classification, C-PRV-01 provider documentation, C-FS-02 and C-FS-03) are **regulatory** controls. They exist because the law requires them, not because of a specific OWASP risk, and they are justified in the control matrix.
+AI literacy (C-LIT-01) also addresses ASI09, and the financial-services controls C-FS-01 and C-FS-02 support ASI04, ASI08 and ASI10. The remaining controls (C-CLS-01 classification, C-TRA-01 transparency, C-PRV-01 provider documentation, C-FRA-01 fundamental-rights impact assessment) are **regulatory** controls: they exist because the law requires them, not because of a specific OWASP risk. All are defined in the [control matrix](05-control-matrix.md).
 
 ## Keeping this current
 

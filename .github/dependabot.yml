@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-# Keeps pinned GitHub Actions up to date. Python, Terraform and Bicep
-# ecosystems are added in the phases that introduce them.
+# Keeps pinned GitHub Actions and Python dependencies up to date. Terraform
+# and Bicep ecosystems are added in the phase that introduces them.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -10,3 +10,7 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+  - package-ecosystem: pip
+    directory: /tools
+    schedule:
+      interval: weekly

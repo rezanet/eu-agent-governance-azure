@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Organisation file: facts about the organisation that decide which legal bases apply.
+# This example describes the fictional Musterfirma Gruppe (docs/01-scenario.md).
+# Adopters replace it with their own.
+
+schema_version: 1
+name: Musterfirma Gruppe (fictional)
+entities:
+  - name: Musterfirma AG
+    financial_institution: false
+    # NIS2 applies to medium and large entities in the sectors listed in its Annexes I and II
+    # (Directive (EU) 2022/2555, Arts. 2-3). Set after a legal scoping assessment.
+    # Assumed false here: the fictional parent's sector is not listed in Annexes I or II.
+    nis2_in_scope: false
+    profiles: [core]
+  - name: Musterbank AG
+    financial_institution: true
+    # For financial entities, DORA is the sector-specific act that takes precedence over the
+    # NIS2 risk-management and reporting obligations (NIS2 Art. 4).
+    nis2_in_scope: false
+    profiles: [core, financial-services]

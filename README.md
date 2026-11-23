@@ -33,7 +33,7 @@ It has a **generic core** for any EU organisation and a **financial-services pro
 | 1 | Repository foundations | Done |
 | 2 | [Scenario](docs/01-scenario.md) and [risk classification](docs/02-risk-classification.md) | Done |
 | 3 | [Architecture](docs/03-architecture.md), [threat model](docs/04-threat-model.md), [decision records](docs/adr/README.md) | Done |
-| 4 | Control matrix and financial-services profile | In progress |
+| 4 | [Control matrix](docs/05-control-matrix.md) and [financial-services profile](profiles/financial-services/README.md) | In review |
 | 5 | Azure Policy, Bicep and Terraform | Planned |
 | 6 | Agent definitions, `agentgov` tool, CI | Planned |
 | 7 | Release v0.1.0 | Planned |
