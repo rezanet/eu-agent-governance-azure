@@ -6,6 +6,9 @@ max_retries = 3
 timeout = 45
 include_fragments = "full"
 exclude = [
+  # German federal law portal times out from GitHub-hosted runners.
+  # Links verified manually; see the as-of dates in each document.
+  "^https://www\\.gesetze-im-internet\\.de/",
   # Only reachable once the repository is public.
   "^https://github\\.com/rezanet/eu-agent-governance-azure",
 ]
