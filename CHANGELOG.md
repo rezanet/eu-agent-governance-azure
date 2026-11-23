@@ -12,3 +12,4 @@ Each release also states a **regulatory as-of date**: the date on which its regu
 
 - Repository foundations: licences, notices, contribution and security policies, issue templates and documentation CI.
 - Reference scenario (fictional Musterfirma Gruppe, three agents) and a seven-step AI Act risk-classification guide with worked examples. Regulatory as-of date: 2026-11-23.
+- Seven-layer reference architecture for Foundry prompt agents, OWASP agentic threat model, and architecture decision records 0001–0004 (model-access path, per-agent identity, provider/deployer role, region and data zone). Service as-of date: 2026-11-23.
