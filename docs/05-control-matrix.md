@@ -252,7 +252,7 @@
 - **Good practice:** Good practice for every agent
 - **OWASP threats:** ASI01, ASI02, ASI05, ASI06
 - **Evidence:** Test report per release
-- **Designed in:** [04-threat-model.md](04-threat-model.md), [06-architecture-views.md › 12. Incident response](06-architecture-views.md#12-incident-response)
+- **Designed in:** [04-threat-model.md](04-threat-model.md)
 
 ### C-HO-01
 
@@ -298,7 +298,7 @@
 - **Good practice:** OWASP ASI08 cascading failures
 - **OWASP threats:** ASI08, ASI10
 - **Evidence:** Runbook; Exercise record; Incident log
-- **Designed in:** [04-threat-model.md](04-threat-model.md)
+- **Designed in:** [04-threat-model.md](04-threat-model.md), [06-architecture-views.md › 12. Incident response](06-architecture-views.md#12-incident-response)
 
 ## Profile: financial-services
 

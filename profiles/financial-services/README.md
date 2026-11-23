@@ -4,7 +4,7 @@
 
 > **Regulatory as-of date: 23 November 2026.** Not legal advice.
 
-This profile adds three controls to the [core control matrix](../../docs/05-control-matrix.md) for credit institutions and other financial entities. Use it together with the core, never instead of it.
+This profile adds four controls to the [core control matrix](../../docs/05-control-matrix.md) for credit institutions and other financial entities. Use it together with the core, never instead of it.
 
 ## What the profile changes
 
