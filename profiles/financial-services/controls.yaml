@@ -56,7 +56,11 @@ controls:
       gives consumers human intervention, an explanation and a review on request. This applies
       whatever the agent's AI Act risk class.
     layer: oversight
-    applies_to: {risk_class: any, role: any, condition: "the agent supports creditworthiness assessment of consumers"}
+    applies_to:
+      risk_class: any
+      role: any
+      condition: "the agent supports creditworthiness assessment of consumers"
+      flag: consumer_credit_assessment
     legal_basis:
       - instrument: Directive (EU) 2023/2225
         ref: "Art. 18(3)"

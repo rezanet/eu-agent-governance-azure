@@ -1,0 +1,95 @@
+# SPDX-License-Identifier: Apache-2.0
+# Agent manifest: see agents/README.md. Checked by `agentgov check` in CI.
+apiVersion: agentgov/v1
+name: agent-a-triage
+entity: Musterfirma AG
+config: infra/config/musterfirma.json
+project: agent-a-triage
+owner:
+  role: Head of Customer Service
+  contact: customer-service-lead@musterfirma.example
+sponsor:
+  role: Chief Operating Officer
+  contact: coo-office@musterfirma.example
+purpose: Reads incoming customer emails and complaints, classifies them by topic and urgency, and drafts a reply
+  that a service agent edits and sends.
+classification:
+  risk_class: not-high-risk
+  roles:
+    - provider
+    - deployer
+  assessed: '2026-11-23'
+  basis: docs/02-risk-classification.md#worked-examples
+  flags:
+    personal_data: true
+    significant_decisions: false
+    fria_required: false
+    consumer_credit_assessment: false
+data:
+  categories:
+    - customer contact data
+    - enquiry and complaint content
+  excluded:
+    - payment card numbers held in the billing system
+  logging: metadata
+definition:
+  kind: prompt
+  model: gpt-5.4-mini
+  instructions_file: agents/agent-a-triage/instructions.md
+  version_policy: pinned
+  tools:
+    - type: mcp
+      server_label: crm
+      server_url: https://mcp-gateway.musterfirma.example/crm/mcp
+      allowed_tools:
+        - get_ticket
+        - create_reply_draft
+      require_approval: always
+      writes: true
+      project_connection_id: crm-gateway
+controls:
+  C-CLS-01:
+    status: implemented
+    evidence: Classification in this manifest, reasoning in the classification guide
+  C-DP-01:
+    status: partial
+    evidence: Logging level set here; log retention in the platform configuration; retention and erasure on the
+      thread store are not automated
+  C-ID-01:
+    status: partial
+    evidence: Foundry creates the agent's Entra identity on deployment; per-agent tool authorisation at the gateway
+      and access reviews are organisation-owned (docs/03-architecture.md, layer 1)
+  C-INC-01:
+    status: planned
+    evidence: Process in docs/06-architecture-views.md, view 12; alert rules and runbook are planned
+  C-LIT-01:
+    status: planned
+    evidence: Role-based training for the staff who use and oversee the agent
+  C-MOD-01:
+    status: partial
+    evidence: Model version pinned in the platform configuration; guardrail settings and gateway content safety
+      are not built yet
+  C-NET-01:
+    status: partial
+    evidence: Agent subnet routes to the hub firewall (infra); firewall rules are organisation-owned
+  C-POL-01:
+    status: implemented
+    evidence: Platform initiative and account-level tool and model policies in infra/bicep and infra/terraform
+  C-REG-01:
+    status: partial
+    evidence: This manifest is checked by agentgov in CI, and CI is the only role that writes agents (infra); the
+      scheduled drift check is planned
+  C-TOOL-01:
+    status: partial
+    evidence: Tools listed here; approval rule checked by agentgov; save-time policy and runtime tool controls in
+      infra; per-agent tool authorisation at the gateway is organisation-owned
+  C-TP-01:
+    status: planned
+    evidence: Data-processing terms with the cloud provider to be referenced from the contract register
+  C-TRA-01:
+    status: partial
+    evidence: Staff, not the agent, communicate with the affected people; record the Art. 50 decision and verify
+      content marking
+  C-TST-01:
+    status: planned
+    evidence: Robustness and tool-misuse tests per release

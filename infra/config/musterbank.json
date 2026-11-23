@@ -23,14 +23,13 @@
       "description": "High-risk (Annex III 5(b)). Summarises consumer credit applications for a credit officer.",
       "riskClass": "high-risk",
       "allowedTools": [
-        {"type": "file_search"},
         {"type": "mcp", "serverUrl": "https://mcp-gateway.musterbank.example/credit-bureau/mcp"}
       ]
     }
   ],
   "toolPolicy": {
     "effect": "Deny",
-    "approvedToolTypes": ["file_search"],
+    "approvedToolTypes": [],
     "approvedMcpEndpoints": ["https://mcp-gateway.musterbank.example/*"]
   },
   "modelPolicy": {

@@ -1,0 +1,140 @@
+# SPDX-License-Identifier: Apache-2.0
+# Agent manifest: see agents/README.md. Checked by `agentgov check` in CI.
+apiVersion: agentgov/v1
+name: agent-c-credit
+entity: Musterbank AG
+config: infra/config/musterbank.json
+project: agent-c-credit
+owner:
+  role: Head of Retail Credit Risk
+  contact: credit-risk-lead@musterbank.example
+sponsor:
+  role: Chief Risk Officer
+  contact: cro-office@musterbank.example
+purpose: Reads a consumer-loan applicant's documents and bureau data, summarises the financial position and flags
+  issues for a credit officer, who decides on the loan.
+classification:
+  risk_class: high-risk
+  annex_iii: 5(b)
+  roles:
+    - provider
+    - deployer
+  assessed: '2026-11-23'
+  basis: docs/02-risk-classification.md#financial-services-profile
+  flags:
+    personal_data: true
+    significant_decisions: true
+    fria_required: true
+    consumer_credit_assessment: true
+data:
+  categories:
+    - applicant identity data
+    - income, expenses and existing debts
+    - credit bureau data
+  excluded:
+    - special categories of personal data
+    - social-network data (Directive (EU) 2023/2225, Art. 18(3))
+  logging: content-restricted
+oversight:
+  decided_by: Credit officer with lending authority for the amount
+  client_application: Credit workbench (summary beside the source documents)
+  records:
+    - credit decision and reason
+    - override of the agent's flags, with reason
+    - summary saved to the case file after the officer's review
+definition:
+  kind: prompt
+  model: gpt-5.4-mini
+  instructions_file: agents/agent-c-credit/instructions.md
+  version_policy: pinned
+  tools:
+    - type: mcp
+      server_label: credit-bureau
+      server_url: https://mcp-gateway.musterbank.example/credit-bureau/mcp
+      allowed_tools:
+        - get_application_file
+        - get_bureau_report
+      require_approval: never
+      writes: false
+      project_connection_id: credit-bureau-gateway
+controls:
+  C-ADM-01:
+    status: partial
+    evidence: A named person decides (oversight section); privacy-notice text on the logic involved is planned
+  C-CLS-01:
+    status: implemented
+    evidence: Classification in this manifest, reasoning in the classification guide
+  C-DEP-01:
+    status: planned
+    evidence: Instructions for use, notice to affected people and the explanation process
+  C-DP-01:
+    status: partial
+    evidence: Logging level set here; log retention in the platform configuration; retention and erasure on the
+      thread store are not automated
+  C-FRA-01:
+    status: planned
+    evidence: Fundamental-rights impact assessment before first use, and notification of the market surveillance
+      authority
+  C-FS-01:
+    status: planned
+    evidence: Agent, model deployment and state stores to be entered in the ICT asset inventory and the register
+      of information
+  C-FS-02:
+    status: planned
+    evidence: Agent to be covered by the ICT risk framework and the DORA incident classification procedure
+  C-FS-03:
+    status: partial
+    evidence: Forbidden inputs to be excluded at the MCP server (data.excluded); a credit officer decides; model
+      documentation is planned
+  C-FS-04:
+    status: planned
+    evidence: Recovery design in docs/06-architecture-views.md, view 10; recovery objectives, backups and exit plan
+      are planned
+  C-HO-01:
+    status: partial
+    evidence: Oversight designed in this manifest; the client application's approval and override records are planned
+  C-ID-01:
+    status: partial
+    evidence: Foundry creates the agent's Entra identity on deployment; per-agent tool authorisation at the gateway
+      and access reviews are organisation-owned (docs/03-architecture.md, layer 1)
+  C-INC-01:
+    status: planned
+    evidence: Process in docs/06-architecture-views.md, view 12; alert rules and runbook are planned
+  C-LIT-01:
+    status: planned
+    evidence: Role-based training for the staff who use and oversee the agent
+  C-LOG-01:
+    status: partial
+    evidence: Log Analytics keeps platform logs for 365 days; Application Insights tracing of agent runs is planned
+  C-MOD-01:
+    status: partial
+    evidence: Model version pinned in the platform configuration; guardrail settings and gateway content safety
+      are not built yet
+  C-NET-01:
+    status: partial
+    evidence: Agent subnet routes to the hub firewall (infra); firewall rules are organisation-owned
+  C-POL-01:
+    status: implemented
+    evidence: Platform initiative and account-level tool and model policies in infra/bicep and infra/terraform
+  C-PRV-01:
+    status: planned
+    evidence: Risk management, technical documentation, quality management and conformity assessment before 2 December
+      2027
+  C-REG-01:
+    status: partial
+    evidence: This manifest is checked by agentgov in CI, and CI is the only role that writes agents (infra); the
+      scheduled drift check is planned
+  C-TOOL-01:
+    status: partial
+    evidence: Tools listed here; approval rule checked by agentgov; save-time policy and runtime tool controls in
+      infra; per-agent tool authorisation at the gateway is organisation-owned
+  C-TP-01:
+    status: planned
+    evidence: Data-processing terms with the cloud provider to be referenced from the contract register
+  C-TRA-01:
+    status: partial
+    evidence: Staff, not the agent, communicate with the affected people; record the Art. 50 decision and verify
+      content marking
+  C-TST-01:
+    status: planned
+    evidence: Robustness and tool-misuse tests per release

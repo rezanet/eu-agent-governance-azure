@@ -24,3 +24,7 @@ evidence/
 .vscode/
 .idea/
 .DS_Store
+
+# agentgov evidence packs (built in CI)
+reports/
+*.egg-info/
