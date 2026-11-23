@@ -7,6 +7,8 @@
 #   applies_to.risk_class   any | high-risk          (AI Act risk class of the agent)
 #   applies_to.role         any | provider | deployer (AI Act role of the legal entity)
 #   applies_to.condition    optional extra condition, in words
+#   applies_to.flag         machine-readable name of that condition; agent manifests set it
+#                           under classification.flags (see agents/schema.json)
 #   legal_basis[].when      always | nis2_measures_apply | profile:<name>
 #                           (when the article binds; see governance/organisation.yaml)
 #   legal_basis[].binds     optional: high-risk, where the article binds only high-risk systems
@@ -54,7 +56,10 @@ controls:
     good_practice: ["OWASP ASI10 rogue agents", "Configuration management"]
     threats: [ASI03, ASI04, ASI10]
     evidence: ["CI check result per change", "Manifest history in Git", "Drift-check and reconciliation reports"]
-    implemented_by: ["docs/03-architecture.md#layer-2-registry-classification-and-change-control", "infra/README.md#what-gets-deployed"]
+    implemented_by:
+      - docs/03-architecture.md#layer-2-registry-classification-and-change-control
+      - infra/README.md#what-gets-deployed
+      - agents/README.md#what-check-verifies
 
   - id: C-CLS-01
     title: Risk classification and role recorded
@@ -76,7 +81,7 @@ controls:
     good_practice: ["Classifying every agent, including those outside Annex III"]
     threats: []
     evidence: ["Classification record in the manifest", "Registration reference where required"]
-    implemented_by: ["docs/02-risk-classification.md"]
+    implemented_by: ["docs/02-risk-classification.md", "agents/README.md"]
 
   - id: C-LIT-01
     title: AI literacy measures
@@ -160,6 +165,7 @@ controls:
       condition: >-
         only bodies governed by public law, private entities providing public services,
         or deployers of Annex III point 5(b) or 5(c) systems
+      flag: fria_required
     legal_basis:
       - {instrument: AI Act, ref: "Art. 27", when: always, note: "Applies only to the deployers listed"}
     good_practice: []
@@ -175,7 +181,7 @@ controls:
       on an Art. 22(2) exception with the Art. 22(3) safeguards. In both cases, tell people about
       the logic involved and its consequences.
     layer: oversight
-    applies_to: {risk_class: any, role: any, condition: "decisions with legal or similarly significant effects on natural persons"}
+    applies_to: {risk_class: any, role: any, condition: "decisions with legal or similarly significant effects on natural persons", flag: significant_decisions}
     legal_basis:
       - {instrument: GDPR, ref: "Art. 22", when: always, note: "Applies whatever the AI Act risk class"}
       - {instrument: GDPR, ref: "Arts. 13(2)(f), 14(2)(g), 15(1)(h)", when: always, note: "Meaningful information about the logic involved"}
@@ -282,7 +288,7 @@ controls:
       stores have retention and erasure rules. People are informed, and a data-protection impact
       assessment is referenced where processing is likely to result in high risk.
     layer: evidence
-    applies_to: {risk_class: any, role: any, condition: "the agent processes personal data"}
+    applies_to: {risk_class: any, role: any, condition: "the agent processes personal data", flag: personal_data}
     legal_basis:
       - {instrument: GDPR, ref: "Art. 5(1)(c) and (e)", when: always, note: "Data minimisation and storage limitation"}
       - {instrument: GDPR, ref: "Art. 6", when: always, note: "Lawful basis"}

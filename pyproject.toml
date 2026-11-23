@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentgov"
+version = "0.1.0.dev0"
+description = "Check AI agent manifests against EU governance controls and build evidence packs"
+readme = "agents/README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = ["pyyaml==6.0.3", "jsonschema==4.26.0"]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+deploy = ["azure-ai-projects>=2.11.0", "azure-identity"]
+
+[project.scripts]
+agentgov = "agentgov.cli:main"
+
+[tool.setuptools]
+packages = ["agentgov"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

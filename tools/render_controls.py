@@ -151,6 +151,10 @@ def validate(files: list[dict], organisation: object) -> list[str]:
                 problems.append(f"{cid}: role must be one of {ROLES}")
             if "condition" in applies and not isinstance(applies["condition"], str):
                 problems.append(f"{cid}: condition must be text")
+            if ("condition" in applies) != ("flag" in applies):
+                problems.append(f"{cid}: a condition needs a flag, and a flag needs a condition")
+            if "flag" in applies and not re.match(r"^[a-z][a-z0-9_]*$", str(applies["flag"])):
+                problems.append(f"{cid}: flag must be snake_case")
             for basis in control["legal_basis"]:
                 if not isinstance(basis, dict) or not all(isinstance(basis.get(k), str) for k in ("instrument", "ref", "when")):
                     problems.append(f"{cid}: each legal_basis needs instrument, ref and when as text")

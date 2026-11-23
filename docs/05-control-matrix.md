@@ -64,7 +64,7 @@
 - **Good practice:** OWASP ASI10 rogue agents; Configuration management
 - **OWASP threats:** ASI03, ASI04, ASI10
 - **Evidence:** CI check result per change; Manifest history in Git; Drift-check and reconciliation reports
-- **Designed in:** [03-architecture.md › Layer 2: Registry, classification and change control](03-architecture.md#layer-2-registry-classification-and-change-control), [README.md › What gets deployed](../infra/README.md#what-gets-deployed)
+- **Designed in:** [03-architecture.md › Layer 2: Registry, classification and change control](03-architecture.md#layer-2-registry-classification-and-change-control), [README.md › What gets deployed](../infra/README.md#what-gets-deployed), [README.md › What `check` verifies](../agents/README.md#what-check-verifies)
 
 ### C-CLS-01
 
@@ -77,7 +77,7 @@
   - AI Act Art. 49(2): Same providers register the system; simplified by Reg. (EU) 2026/1744
 - **Good practice:** Classifying every agent, including those outside Annex III
 - **Evidence:** Classification record in the manifest; Registration reference where required
-- **Designed in:** [02-risk-classification.md](02-risk-classification.md)
+- **Designed in:** [02-risk-classification.md](02-risk-classification.md), [README.md](../agents/README.md)
 
 ### C-LIT-01
 

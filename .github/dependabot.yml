@@ -18,3 +18,7 @@ updates:
     directory: /infra/terraform
     schedule:
       interval: weekly
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly

@@ -21,7 +21,7 @@ Each view answers one question for one audience. Read the high-level view first;
 | [11. Environments and promotion](#11-environments-and-promotion) | How do changes move from sandbox to production? | Platform and DevOps teams |
 | [12. Incident response](#12-incident-response) | What do we do when an agent misbehaves, and whom do we tell by when? | Security operations, legal, compliance |
 
-**How to read the diagrams.** A **solid** box is built by this repository today, as code or as a check: the policy, network, Foundry platform and logs in [`infra/`](../infra/README.md), and the checks in CI. A **dashed** box is either **planned** (mostly the agents and the `agentgov` tool, in Phase 6) or **owned outside this repository** (the hub network, API Management, the client applications, the business systems, and the organisation's own processes and people).
+**How to read the diagrams.** A **solid** box is built by this repository today, as code or as a check: the policy, network, Foundry platform and logs in [`infra/`](../infra/README.md), and the checks in CI. A **dashed** box is either **planned** or needs the adopter's Azure subscription (running agents, pipelines with credentials) or **owned outside this repository** (the hub network, API Management, the client applications, the business systems, and the organisation's own processes and people).
 
 ## 1. High-level design
 
@@ -66,16 +66,16 @@ flowchart LR
     EVD --> RPT --> U3
     U4 --> GIT
     GIT -->|"deploys platform (manual today)"| CTRL
-    GIT -.->|"deploys agents (Phase 6)"| AGT
+    GIT -.->|"deploys agents (adopter pipeline)"| AGT
 
     classDef planned stroke-dasharray: 5 5
-    class CA,AGT,RPT,GW,CRM,ATS,CB planned
+    class CA,AGT,GW,CRM,ATS,CB planned
 ```
 
 - **The agent prepares; a person decides.** Agents summarise, classify and flag. Staff make every decision that matters, in the client application.
 - **One platform per legal entity.** Musterfirma AG runs Agents A and B; Musterbank AG runs Agent C. Each has its own subscription, policy and logs ([scenario](01-scenario.md)).
-- **Everything is code.** Platform, controls and (from Phase 6) agents live in Git. That is what makes the evidence trustworthy.
-- **Built today:** the platform and its controls. The agents, the evidence report and the client-side approval step come in Phase 6; the gateway, client applications and business systems belong to the adopting organisation.
+- **Everything is code.** Platform, controls and agent manifests live in Git. That is what makes the evidence trustworthy.
+- **Built today:** the platform and its controls, the agent manifests with their CI check, and the evidence report. Deploying the agents is a CI pipeline step that adopters run with their own credentials; the gateway, client applications and business systems belong to the adopting organisation.
 
 ## 2. Application
 
@@ -125,8 +125,8 @@ flowchart TB
     class OFF,UI,APR,AG,GR,FS,MCPT,APIM,MCPS,CORE planned
 ```
 
-- **Built today:** the project with its tool controls, the model deployment and the agent-state resources. The agent itself, its guardrail settings and its tools come in Phase 6. The client application, API Management and the business systems belong to the organisation.
-- **Agents are prompt agents.** Foundry runs them; there is no agent code to host. Their definition (instructions, model, tools) will be a manifest in Git ([layer 2](03-architecture.md#layer-2-registry-classification-and-change-control)).
+- **Built today:** the project with its tool controls, the model deployment and the agent-state resources, and the agent's definition as a [manifest](../agents/agent-c-credit/manifest.yaml) that `agentgov render` turns into the Foundry definition. Deploying it, and its guardrail settings, need the adopter's subscription. The client application, API Management and the business systems belong to the organisation.
+- **Agents are prompt agents.** Foundry runs them; there is no agent code to host. Their definition (instructions, model, tools) is a [manifest in Git](../agents/README.md) ([layer 2](03-architecture.md#layer-2-registry-classification-and-change-control)).
 - **Tools are checked twice.** When the agent definition is saved, Azure Policy accepts only approved tools. When the agent runs, the project's tool controls allow only the listed tools ([layer 5](03-architecture.md#layer-5-tools-and-egress)).
 - **Approval depends on the tool.** The default for MCP tools is `require_approval: always`. This credit-bureau tool only reads, so it is set to `never`; a tool that writes keeps approval on, and the client application puts a named person in that step.
 - **The client application is part of the control.** It shows source documents next to the summary and records who approved what. Foundry cannot do that for you ([layer 6](03-architecture.md#layer-6-human-oversight)).
@@ -327,7 +327,7 @@ flowchart LR
 
     PLAT -->|"Owner via PIM, time-bound"| SUBS
     CIP -->|"Contributor, Resource Policy Contributor,<br>RBAC Administrator"| SUBS
-    CIA -->|"Foundry User:<br>writes agents, not the project<br>(role built; pipeline Phase 6)"| PRJ
+    CIA -->|"Foundry User:<br>writes agents, not the project<br>(role built; pipeline is the adopter's)"| PRJ
     DEV -->|"read only (custom role)"| PRJ
     APPID -->|"Foundry Agent Consumer:<br>call this agent only"| AGS
     REV -->|"signs in to"| APPID
@@ -341,7 +341,7 @@ flowchart LR
 
 - **Two pipelines, two identities.** The platform pipeline deploys policy and infrastructure with broad rights; consider an ABAC condition that limits which roles it may assign. The agent pipeline has only *Foundry User* on each project: it can write agents but cannot change the project, so it cannot switch off the tool controls (C-REG-01, [ADR-0005](adr/0005-infrastructure-as-code.md)).
 - **Calling an agent is not writing one.** The client application gets *Foundry Agent Consumer*, the least-privileged role for calling agents, assigned on the single agent it uses. *Foundry User* would also let it write agents. An agent-scope assignment does not isolate the project's files: a caller can reference any file in the project, so use separate projects where callers must not share files ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-endpoint-authorization#microsoft-entra-endpoint-access)).
-- **Agents have their own identity.** Foundry creates an Entra agent identity with each agent (Phase 6), with no permissions until granted. The tool gateway validates its token and allows only the tools listed for that agent (C-ID-01, [ADR-0002](adr/0002-per-agent-identity.md)).
+- **Agents have their own identity.** Foundry creates an Entra agent identity when an agent is deployed, with no permissions until granted. The tool gateway validates its token and allows only the tools listed for that agent (C-ID-01, [ADR-0002](adr/0002-per-agent-identity.md)).
 - **People do not write agents directly.** Developers get read access through a custom role; changes go through Git and CI.
 - **Built today:** the CI agent-pipeline role assignment and the project managed identity's data roles, in the [infrastructure code](../infra/README.md). Everything dashed is planned or organisation-specific; the platform pipeline's roles are the [deployment prerequisites](../infra/README.md#deploy).
 
@@ -394,7 +394,7 @@ Platform controls apply around all four boundaries: **Entra agent identity** (AS
 | Agent to decision | Recommendations | Over-trust, cascading errors (ASI08, ASI09) | C-HO-01, C-ADM-01, C-LIT-01 |
 | Anyone to platform | Configuration changes | Rogue or unregistered agents (ASI10) | C-REG-01, C-POL-01 |
 
-**Defence in depth.** No single control is trusted alone. An unapproved web-search tool, for example, meets three gates in order: the agent manifest check in CI refuses to deploy it (planned, Phase 6), Azure Policy refuses to save it, and the project's tool controls refuse to run it.
+**Defence in depth.** No single control is trusted alone. An unapproved web-search tool, for example, meets three gates in order: the agent manifest check in CI refuses to deploy it, Azure Policy refuses to save it, and the project's tool controls refuse to run it.
 
 ## 8. Change control
 
@@ -430,12 +430,12 @@ flowchart LR
     LIVE -.-> EVD[("Evidence:<br>who changed what, when")]
 
     classDef planned stroke-dasharray: 5 5
-    class C4,REVIEW,DPLAT,DAGT,POLICY,BLOCK,LIVE,DRIFT,INC,EVD planned
+    class REVIEW,DPLAT,DAGT,POLICY,BLOCK,LIVE,DRIFT,INC,EVD planned
 ```
 
-- **Built today:** checks C1 to C3 run on every pull request in this repository.
+- **Built today:** checks C1 to C4 run on every pull request in this repository; C4 is [`agentgov check`](../agents/README.md#what-check-verifies). The `agentgov deploy` command exists for the agent pipeline.
 - **Adopter-owned:** branch protection that requires passing checks and a second reviewer before merge.
-- **Planned (Phase 6):** the agent manifest check (`agentgov check`), the agent pipeline, the platform deployment pipeline, and the scheduled drift check. Until then, the platform is deployed by hand, as described in the [infrastructure guide](../infra/README.md#deploy).
+- **Adopter's pipelines:** the agent and platform deployment pipelines need Azure credentials, so they are not part of this repository's CI. The platform is deployed as described in the [infrastructure guide](../infra/README.md#deploy). The scheduled drift check is planned.
 - **Policy is the last gate for agents.** Even if a pipeline is misconfigured, Azure Policy refuses to save an agent with an unapproved tool. The policy itself is built today; it is dashed here because there are no agents to check yet.
 
 ## 9. Governance and evidence
@@ -484,12 +484,12 @@ flowchart LR
     E1 & E2 & E3 & E4 & E5 --> RPT --> AUDX
 
     classDef planned stroke-dasharray: 5 5
-    class M2,M4,E2,E3,E4,RPT planned
+    class M2,M4,E2,E3,E4 planned
 ```
 
 - **The control matrix is the hinge.** Each control cites only the articles that bind it, names the mechanism that implements it, and lists the evidence that proves it ([control matrix](05-control-matrix.md)).
 - **Classification decides which controls apply.** A high-risk agent gets the provider, deployer, oversight and logging controls; others get the baseline ([classification guide](02-risk-classification.md)).
-- **Built today:** policy and its compliance state, the project tool controls, and the CI checks with their history. Agent identities, traces, gateway logs, approval records and the evidence pack (`agentgov report`) arrive with the agents in Phase 6.
+- **Built today:** policy and its compliance state, the project tool controls, the CI checks with their history, and the evidence pack ([`agentgov report`](../agents/README.md#what-the-evidence-pack-shows-and-what-it-does-not)), built from the repository. Agent identities, traces, gateway logs and approval records exist once agents run; the pack lists them for the auditor to attach.
 
 ## 10. Resilience and exit
 
@@ -539,7 +539,7 @@ flowchart LR
 | Provider exit | Move agent definitions and tools to another platform, or return to a manual process | Export what must be kept before leaving | DORA Art. 28(8) |
 
 - **One project is the recovery unit.** Recovery objectives (how long the agent may be down, how much conversation history may be lost) are set per agent, by its business owner.
-- **Recovery is redeployment, not restore.** Microsoft's guidance is to keep agent definitions as code and redeploy them. That is also why this repository keeps platform and (from Phase 6) agents in Git.
+- **Recovery is redeployment, not restore.** Microsoft's guidance is to keep agent definitions as code and redeploy them. That is also why this repository keeps both the platform and the [agent manifests](../agents/README.md) in Git.
 - **The fallback is people.** For every agent in this design a person already makes the decision, so the business can continue without the agent. Credit officers assess applications by hand; recruiters read CVs. Plan the capacity for that.
 - **For financial entities this is a legal duty.** DORA requires continuity plans, tested recovery, backups and, for critical or important functions, an exit strategy (control C-FS-04).
 - **Fail over in dependency order.** Microsoft advises not to fail over an agent until the tools and knowledge stores it needs have failed over. Here that means the hub network, the tool gateway and the MCP servers come first.

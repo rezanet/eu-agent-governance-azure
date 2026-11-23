@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rezanet/eu-agent-governance-azure/agents/schema.json",
+  "title": "Agent manifest",
+  "description": "The design-time record of one agent: who owns it, how it is classified, what it may do, and which controls it claims. agentgov check validates it against the platform configuration and the control matrix. SPDX-License-Identifier: Apache-2.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "name", "entity", "config", "project", "owner", "sponsor", "purpose", "classification", "data", "definition", "controls"],
+  "properties": {
+    "apiVersion": {"const": "agentgov/v1"},
+    "name": {
+      "description": "Foundry agent name (at most 63 characters).",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,61}[a-z0-9]$"
+    },
+    "entity": {"description": "Legal entity from governance/organisation.yaml.", "type": "string"},
+    "config": {"description": "Platform configuration file, relative to the repository root.", "type": "string", "pattern": "^infra/config/[a-z0-9-]+\\.json$"},
+    "project": {"description": "Foundry project from that configuration.", "type": "string"},
+    "owner": {"$ref": "#/$defs/person"},
+    "sponsor": {"$ref": "#/$defs/person"},
+    "purpose": {"type": "string", "minLength": 20},
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["risk_class", "roles", "assessed", "basis", "flags"],
+      "properties": {
+        "risk_class": {"enum": ["high-risk", "not-high-risk"]},
+        "annex_iii": {"description": "Annex III point, for high-risk agents.", "type": "string", "pattern": "^[1-8]\\([a-d]\\)$"},
+        "roles": {
+          "description": "AI Act role of the entity for this agent.",
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"enum": ["provider", "deployer"]}
+        },
+        "assessed": {"description": "Date of the last classification (YYYY-MM-DD).", "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        "basis": {"description": "Where the reasoning is written down.", "type": "string"},
+        "flags": {
+          "description": "Answers to the conditions of conditional controls (applies_to.flag in the control files).",
+          "type": "object",
+          "additionalProperties": {"type": "boolean"}
+        }
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["categories", "logging"],
+      "properties": {
+        "categories": {"type": "array", "items": {"type": "string"}},
+        "excluded": {"description": "Data the tools must not return to the agent.", "type": "array", "items": {"type": "string"}},
+        "logging": {"enum": ["metadata", "content-restricted"]}
+      }
+    },
+    "oversight": {
+      "description": "Required for high-risk agents.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decided_by", "client_application", "records"],
+      "properties": {
+        "decided_by": {"type": "string"},
+        "client_application": {"type": "string"},
+        "records": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      }
+    },
+    "definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "model", "instructions_file", "tools", "version_policy"],
+      "properties": {
+        "kind": {"const": "prompt"},
+        "model": {"description": "Model deployment name from the platform configuration.", "type": "string"},
+        "instructions_file": {"type": "string"},
+        "version_policy": {"description": "pinned: the endpoint serves one approved version; latest: the newest version.", "enum": ["pinned", "latest"]},
+        "tools": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["type"],
+                "properties": {"type": {"const": "file_search"}}
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["type", "server_label", "server_url", "allowed_tools", "require_approval", "writes", "project_connection_id"],
+                "properties": {
+                  "type": {"const": "mcp"},
+                  "server_label": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+                  "server_url": {"type": "string", "pattern": "^https://"},
+                  "allowed_tools": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+                  "require_approval": {"enum": ["always", "never"]},
+                  "writes": {"description": "true if any allowed tool changes data in the business system.", "type": "boolean"},
+                  "project_connection_id": {"type": "string"}
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "controls": {
+      "description": "Status of every control that applies to this agent, keyed by control ID.",
+      "type": "object",
+      "propertyNames": {"pattern": "^C-[A-Z]{2,4}-\\d{2}$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "evidence"],
+        "properties": {
+          "status": {"enum": ["implemented", "partial", "planned"]},
+          "evidence": {"description": "Where the evidence is, or what is missing.", "type": "string", "minLength": 3}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "person": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "contact"],
+      "properties": {
+        "role": {"type": "string"},
+        "contact": {"type": "string"}
+      }
+    }
+  }
+}

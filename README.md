@@ -36,7 +36,7 @@ It has a **generic core** for any EU organisation and a **financial-services pro
 | 4 | [Control matrix](docs/05-control-matrix.md) and [financial-services profile](profiles/financial-services/README.md) | Done |
 | 5 | [Azure Policy, Bicep and Terraform](infra/README.md) | Done |
 | 5a | [Architecture views](docs/06-architecture-views.md) | Done |
-| 6 | Agent definitions, `agentgov` tool, CI | Planned |
+| 6 | [Agent manifests, `agentgov` tool, CI](agents/README.md) | In review |
 | 7 | Release v0.1.0 | Planned |
 
 ## Important notices
