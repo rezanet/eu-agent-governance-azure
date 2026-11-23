@@ -3,11 +3,12 @@
 //
 // Adapted from the internal project module of Azure Verified Modules
 // avm/ptn/ai-ml/ai-foundry 0.7.1 (Copyright (c) Microsoft Corporation, MIT License),
-// which is not published on its own. Changes: runtime tool allow-list (toolControls),
+// which is not published on its own. MIT licence text: LICENSES/MIT-AVM.txt.
+// Changes: runtime tool allow-list (toolControls),
 // role for the CI deployment identity, and an update-only mode for the project that the
 // pattern module already created.
 //
-// Controls: C-TOOL-01 (runtime allow-list), C-REG-01 (only CI creates agents), C-ID-01.
+// Controls: C-TOOL-01 (runtime allow-list), C-REG-01 (CI writes agents), C-ID-01.
 
 @description('Name of the existing Foundry account.')
 param accountName string
@@ -31,7 +32,7 @@ param deploymentPrincipalId string = ''
 
 // Built-in role definition IDs. Use IDs, not names: the Foundry roles were renamed in 2026.
 var roles = {
-  foundryProjectManager: 'eadc314b-1a2d-4efa-be10-5d325db5065e'
+  foundryUser: '53ca6127-db72-4b80-b1b0-d745d6d5456d'
   cosmosDbOperator: '230815da-be43-4aae-9cb4-875f7bd000aa'
   storageBlobDataContributor: 'ba92f5b4-2d11-453d-a403-e96b0029c9fe'
   storageBlobDataOwner: 'b7e6dc6d-f1e8-4753-8033-0f276bb0955b'
@@ -62,7 +63,7 @@ resource governedProject 'Microsoft.CognitiveServices/accounts/projects@2026-09-
   parent: account
   name: project.name
   location: location
-  tags: union(tags, { 'ai-act-risk-class': project.riskClass })
+  tags: tags
   identity: {
     type: 'SystemAssigned'
   }
@@ -219,16 +220,19 @@ resource cosmosDataAccess 'Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignme
   }
 ]
 
-// --- Every project: the CI identity is the only writer of agents ------------------------------
+// --- Every project: the CI identity writes agents ----------------------------------------------
+// Foundry User has the data actions to create and change agents, but cannot change the project,
+// so CI cannot switch off toolControls. Granting roles to new agent identities is a separate,
+// privileged step (Phase 6).
 
-resource ciProjectManager 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (!empty(deploymentPrincipalId)) {
+resource ciAgentWriter 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (!empty(deploymentPrincipalId)) {
   scope: governedProject
-  name: guid(governedProject.id, roles.foundryProjectManager, deploymentPrincipalId)
+  name: guid(governedProject.id, roles.foundryUser, deploymentPrincipalId)
   properties: {
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roles.foundryProjectManager)
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roles.foundryUser)
     principalId: deploymentPrincipalId
     principalType: 'ServicePrincipal'
-    description: 'CI deploys agents from the repository (C-REG-01). Can assign only Foundry User, for agent identities.'
+    description: 'CI deploys agents from the repository (C-REG-01).'
   }
 }
 

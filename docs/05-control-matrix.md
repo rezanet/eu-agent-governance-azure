@@ -193,7 +193,7 @@
 - **Good practice:** OWASP ASI01 agent goal hijack; OWASP ASI06 memory and context poisoning
 - **OWASP threats:** ASI01, ASI06
 - **Evidence:** Guardrail configuration; Gateway content-safety policy; Guardrail annotations in traces
-- **Designed in:** [03-architecture.md › Layer 4: Model access](03-architecture.md#layer-4-model-access), [0001-model-access-path.md](adr/0001-model-access-path.md), [README.md › What gets deployed](../infra/README.md#what-gets-deployed)
+- **Designed in:** [03-architecture.md › Layer 4: Model access](03-architecture.md#layer-4-model-access), [0001-model-access-path.md](adr/0001-model-access-path.md)
 
 ### C-TOOL-01
 

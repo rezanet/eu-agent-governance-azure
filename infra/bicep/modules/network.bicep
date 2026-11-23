@@ -103,6 +103,20 @@ resource vnet 'Microsoft.Network/virtualNetworks@2024-05-01' = {
   }
 }
 
+// Spoke side of the hub peering. The hub team creates the hub side, then allows the platform's
+// outbound destinations on the firewall before agents are created.
+resource hubPeering 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2024-05-01' = if (!empty(network.?hubVnetId ?? '')) {
+  parent: vnet
+  name: 'peer-to-hub'
+  properties: {
+    remoteVirtualNetwork: { id: network.?hubVnetId ?? '' }
+    allowVirtualNetworkAccess: true
+    allowForwardedTraffic: true
+    allowGatewayTransit: false
+    useRemoteGateways: false
+  }
+}
+
 resource zones 'Microsoft.Network/privateDnsZones@2024-06-01' = [
   for zone in items(dnsZones): {
     name: zone.value

@@ -46,7 +46,7 @@ pip install -r tools/requirements.txt
 python tools/check_infra_config.py
 ```
 
-Besides the schema, the check confirms that the subnets fit the VNet and the agent subnet is /27 or larger, that every model uses an allowed deployment type and an approved model, and that **each project's runtime allow-list contains only tools that the save-time policy also approves**. CI runs it on every pull request.
+Besides the schema, the check confirms that the subnets fit the VNet and the agent subnet is /27 or larger, that logs are kept at least 183 days when a project is high-risk, that every model uses an allowed deployment type and an approved model, and that **each project's runtime allow-list contains only tools that the save-time policy also approves**. CI runs it on every pull request.
 
 ## What gets deployed
 
@@ -59,8 +59,8 @@ Besides the schema, the check confirms that the subnets fit the VNet and the age
 | Cosmos DB, Storage, AI Search and Key Vault (standard agent setup), private | Conversations, files and vectors stay in the organisation's own resources | C-DP-01 |
 | One project per entry in `projects`, with `toolControls` set to deny by default | Runtime tool allow-list per agent | C-TOOL-01 |
 | Policy assignments on the Foundry account: approved tools, approved models, model eligibility | Save-time checks on agents and model deployments | C-TOOL-01, C-MOD-01 |
-| *Foundry Project Manager* role for the CI identity on each project | Only CI creates and changes agents | C-REG-01 |
-| Log Analytics workspace and diagnostic settings on the account | Evidence | C-LOG-01 |
+| *Foundry User* role for the CI identity on each project | CI can create and change agents but not the project, so it cannot switch off the tool controls. Removing other writers is an access-review task | C-REG-01 |
+| Log Analytics workspace (Entra-only access) and diagnostic settings on the account, AI Search, Cosmos DB and Key Vault | Evidence | C-LOG-01 |
 
 ### Two layers of tool control
 
@@ -73,7 +73,7 @@ Neither is a network firewall: hosted-agent code can still make its own outbound
 
 ## Deploy
 
-Prerequisites: an Azure subscription for the agent platform (an application landing zone), an existing resource group in the chosen region, a hub firewall reachable from the new VNet (or set `egressFirewallPrivateIp` to `null` and accept that C-NET-01 is not met), and an identity with **Owner** on the subscription, or **Contributor** plus **Resource Policy Contributor** and **Role Based Access Control Administrator**.
+Prerequisites: an Azure subscription for the agent platform (an application landing zone), an existing resource group in the chosen region, a hub VNet with a firewall (or set `egressFirewallPrivateIp` to `null` and accept that C-NET-01 is not met), and an identity with **Owner** on the subscription, or **Contributor** plus **Resource Policy Contributor** and **Role Based Access Control Administrator**.
 
 With Bicep:
 
@@ -94,18 +94,29 @@ terraform apply plan.tfplan
 
 Use one tool per environment, not both: they would create the same resources.
 
-After deployment, peer the VNet to the hub, allow the platform's outbound destinations on the hub firewall, and link the private DNS zones to your DNS resolution path (or replace them with your hub's zones). Then verify, as Microsoft recommends, that saving an agent with an unapproved tool is blocked and that a tool missing from the project allow-list fails at run time.
+### After deployment, before creating agents
+
+The agent subnet's default route points at the hub firewall, so agents cannot work until the hub side is ready. The platform itself deploys without it: Microsoft notes that the network configuration takes effect when the first hosted agent is created.
+
+1. **Peering.** With `hubVnetId` set, the deployment creates the spoke side of the peering. The hub team creates the hub side.
+2. **Firewall.** Allow the agent subnet to reach `control-<region>.identity.azure.net`, `<region>.login.microsoft.com` and `login.microsoftonline.com`, plus the managed-identity endpoints (or the `AzureActiveDirectory` service tag). Do not apply TLS inspection to this traffic. Without these, agent provisioning and runtime fail ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/agents/how-to/virtual-networks#limitations)). Add only the business destinations your tools need, such as the MCP gateway.
+3. **DNS.** Link the private DNS zones to your DNS resolution path, or replace them with your hub's zones.
+4. **Compliance scan.** Policy assignments can take up to 30 minutes to take effect, so resources created in the same run were not checked. Start a compliance scan (`az policy state trigger-scan`) and review the results.
+5. **Verify the tool controls.** Read back each project's `toolControls`. Then check, as Microsoft recommends, that saving an agent with an unapproved tool is blocked and that a tool missing from the project allow-list fails at run time.
 
 ### Cost
 
-The largest fixed costs are Azure AI Search and Cosmos DB for the standard agent setup, plus private endpoints. Model usage is billed per token. Check the [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/) for your region before deploying, and delete the resource group when you finish testing.
+The largest fixed costs are Azure AI Search (Standard tier, three replicas) and Cosmos DB for the standard agent setup, plus private endpoints and Log Analytics ingestion. Model usage is billed per token. Check the [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/) for your region before deploying, and delete the resource group when you finish testing.
 
 ## Design notes and limits
 
 - **Azure Verified Modules.** Both deployments use the Foundry pattern module (Bicep `avm/ptn/ai-ml/ai-foundry` 0.7.1, Terraform `Azure/avm-ptn-aiml-ai-foundry/azurerm` 0.14.0). The broader AI landing-zone module is published for Terraform but is still only proposed for Bicep, so neither is used. See [ADR-0005](../docs/adr/0005-infrastructure-as-code.md).
 - **Bicep creates extra projects itself.** The Bicep pattern module creates one project. [`governed-project.bicep`](bicep/modules/governed-project.bicep), adapted from the module's internal project code, creates the others and applies tool controls to all of them. The Terraform module creates every project.
 - **Preview features.** `toolControls` (API version `2026-09-15-preview`) and the approved-tools policy are in preview. Expect changes; recheck them before each release.
-- **Not included:** the hub network and firewall, the API Management gateway in front of MCP servers ([layer 5](../docs/03-architecture.md#layer-5-tools-and-egress)), Foundry guardrail configuration, customer-managed keys, Azure Monitor private link for the workspace, and the agents themselves (Phase 6). Agent identities are created by Foundry when an agent is created, not by this code.
+- **Tool controls after module updates.** The Foundry modules write each project without `toolControls`. If Azure treats that as clearing the property, the runtime allow-list is off until the governance code writes it again: straight after in Bicep, and only at the next apply in Terraform, when it detects the drift. Read the property back after every deployment (step 5 above).
+- **Subnet size.** The examples use a /26 agent subnet. Microsoft's minimum is /27; for production with substantial load it suggests /24 or larger as a starting point. The size cannot be changed later.
+- **Telemetry.** `enableTelemetry` (Bicep) and `enable_telemetry` (Terraform) send anonymous usage data for Azure Verified Modules to Microsoft. Set them to `false` if your policy requires.
+- **Not included:** the hub network and firewall, the API Management gateway in front of MCP servers ([layer 5](../docs/03-architecture.md#layer-5-tools-and-egress)), Foundry guardrail configuration (the default content filter applies), Application Insights tracing of agent runs, retention and erasure rules on the Cosmos DB thread store, customer-managed keys, Azure Monitor private link for the workspace (its endpoints stay public, with Entra-only access), and the agents themselves (Phase 6). Agent identities are created by Foundry when an agent is created, not by this code.
 - **Validation, not deployment.** CI builds the Bicep and validates the Terraform against the real modules, but nothing has been deployed. Treat the first deployment as a test in a sandbox subscription.
 
 ## Sources

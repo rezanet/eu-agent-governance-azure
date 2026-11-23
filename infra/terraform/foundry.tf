@@ -61,7 +61,13 @@ module "foundry" {
   }
 
   ai_search_definition = {
-    this = { private_dns_zone_resource_id = azurerm_private_dns_zone.this["search"].id }
+    this = {
+      private_dns_zone_resource_id = azurerm_private_dns_zone.this["search"].id
+      # Entra ID only: the platform initiative denies key-based access (C-POL-01).
+      local_authentication_enabled = false
+      # Same as the Bicep pattern module, so both deployments are equivalent.
+      replica_count = 3
+    }
   }
   cosmosdb_definition = {
     this = {
@@ -102,15 +108,19 @@ resource "azapi_update_resource" "tool_controls" {
     }
   }
   response_export_values = ["properties.toolControls"]
+
+  # Run after the module has finished all writes to the project (connections, capability host).
+  depends_on = [module.foundry]
 }
 
-# C-REG-01: the CI identity is the only writer of agents. Foundry Project Manager can create
-# agents and assign only the Foundry User role (for agent identities).
-resource "azurerm_role_assignment" "ci_project_manager" {
+# C-REG-01: the CI identity creates and changes agents. Foundry User has the data actions to
+# write agents but cannot change the project itself, so CI cannot switch off toolControls.
+# Granting roles to new agent identities is a separate, privileged step (Phase 6).
+resource "azurerm_role_assignment" "ci_agent_writer" {
   for_each = var.deployment_principal_id == "" ? {} : local.projects
 
   scope              = module.foundry.ai_foundry_project_id[each.key]
-  role_definition_id = "/subscriptions/${var.subscription_id}/providers/Microsoft.Authorization/roleDefinitions/${local.foundry_project_manager_role_id}"
+  role_definition_id = "/subscriptions/${var.subscription_id}/providers/Microsoft.Authorization/roleDefinitions/${local.foundry_user_role_id}"
   principal_id       = var.deployment_principal_id
   principal_type     = "ServicePrincipal"
   description        = "CI deploys agents from the repository (C-REG-01)."
@@ -119,6 +129,27 @@ resource "azurerm_role_assignment" "ci_project_manager" {
 resource "azurerm_monitor_diagnostic_setting" "foundry" {
   name                       = "to-${azurerm_log_analytics_workspace.this.name}"
   target_resource_id         = module.foundry.ai_foundry_id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.this.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+  enabled_metric {
+    category = "AllMetrics"
+  }
+}
+
+# Diagnostic settings for the resources that hold agent data. The platform initiative audits
+# diagnostic logs on AI Search, so a deployment without them is non-compliant.
+resource "azurerm_monitor_diagnostic_setting" "agent_data" {
+  for_each = {
+    ai_search = module.foundry.ai_search_id["this"]
+    cosmos_db = module.foundry.cosmos_db_id["this"]
+    key_vault = module.foundry.key_vault_id["this"]
+  }
+
+  name                       = "to-log-analytics"
+  target_resource_id         = each.value
   log_analytics_workspace_id = azurerm_log_analytics_workspace.this.id
 
   enabled_log {

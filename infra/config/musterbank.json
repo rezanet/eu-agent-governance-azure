@@ -9,7 +9,8 @@
     "vnetAddressPrefix": "10.42.0.0/24",
     "agentSubnetPrefix": "10.42.0.0/26",
     "privateEndpointSubnetPrefix": "10.42.0.64/27",
-    "egressFirewallPrivateIp": "10.0.0.4"
+    "egressFirewallPrivateIp": "10.0.0.4",
+    "hubVnetId": null
   },
   "modelDeployments": [
     {"name": "gpt-5.4-mini", "model": "gpt-5.4-mini", "version": "2026-03-17", "sku": "DataZoneStandard", "capacity": 50}

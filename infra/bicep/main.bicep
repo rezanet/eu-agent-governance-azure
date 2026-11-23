@@ -51,6 +51,11 @@ resource logs 'Microsoft.OperationalInsights/workspaces@2025-02-01' = {
   properties: {
     sku: { name: 'PerGB2018' }
     retentionInDays: config.logRetentionDays
+    features: {
+      // Entra ID only; no workspace shared keys.
+      disableLocalAuth: true
+    }
+    // Public endpoints stay open until Azure Monitor Private Link Scope is added (see infra/README.md).
     publicNetworkAccessForIngestion: 'Enabled'
     publicNetworkAccessForQuery: 'Enabled'
   }
@@ -140,6 +145,16 @@ module projects 'modules/governed-project.bicep' = [
     }
   }
 ]
+
+module dataDiagnostics 'modules/diagnostics.bicep' = {
+  name: 'diagnostics-${config.name}'
+  params: {
+    workspaceId: logs.id
+    aiSearchName: foundry.outputs.aiSearchName
+    cosmosDbName: foundry.outputs.cosmosAccountName
+    keyVaultName: foundry.outputs.keyVaultName
+  }
+}
 
 resource account 'Microsoft.CognitiveServices/accounts@2025-12-01' existing = {
   name: accountName

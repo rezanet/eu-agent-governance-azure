@@ -98,6 +98,21 @@ resource "azurerm_subnet_route_table_association" "agents" {
   route_table_id = azurerm_route_table.agents[0].id
 }
 
+# Spoke side of the hub peering. The hub team creates the hub side, then allows the platform's
+# outbound destinations on the firewall before agents are created.
+resource "azurerm_virtual_network_peering" "to_hub" {
+  count = try(local.network.hubVnetId, null) != null ? 1 : 0
+
+  name                         = "peer-to-hub"
+  resource_group_name          = data.azurerm_resource_group.this.name
+  virtual_network_name         = azurerm_virtual_network.this.name
+  remote_virtual_network_id    = local.network.hubVnetId
+  allow_virtual_network_access = true
+  allow_forwarded_traffic      = true
+  allow_gateway_transit        = false
+  use_remote_gateways          = false
+}
+
 resource "azurerm_private_dns_zone" "this" {
   for_each = local.dns_zones
 

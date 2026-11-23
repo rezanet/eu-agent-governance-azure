@@ -13,7 +13,7 @@ locals {
 
   # Built-in role and policy definition IDs, verified on 2026-11-23. Role IDs, not names:
   # the Foundry roles were renamed in 2026.
-  foundry_project_manager_role_id = "eadc314b-1a2d-4efa-be10-5d325db5065e"
+  foundry_user_role_id = "53ca6127-db72-4b80-b1b0-d745d6d5456d"
   builtin_policy = {
     allowed_locations            = "e56962a6-4747-49cd-b67b-bf8b01975c4c"
     ai_services_no_key_access    = "71ef260a-8f18-47b7-abcb-62d0673d94dc"
@@ -41,4 +41,8 @@ resource "azurerm_log_analytics_workspace" "this" {
   sku                 = "PerGB2018"
   retention_in_days   = local.config.logRetentionDays
   tags                = local.tags
+
+  # Entra ID only; no workspace shared keys. Public endpoints stay open until Azure Monitor
+  # Private Link Scope is added (see infra/README.md).
+  local_authentication_enabled = false
 }

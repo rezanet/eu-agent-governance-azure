@@ -17,7 +17,11 @@ before deployment that the schema alone cannot express:
 - every model deployment uses an allowed deployment type and an approved model;
 - the network fits: the subnets lie inside the VNet, do not overlap, and the agent subnet is /27 or larger;
 - each project's runtime allow list (toolControls) only contains tools that the save-time
-  policy also approves, so the two controls do not drift apart.
+  policy also approves, so the two controls do not drift apart;
+- logs are kept at least 183 days when any project is high-risk (AI Act Art. 26(6)).
+
+It also prints warnings, which do not fail the check, for values that are allowed but weaken the
+design: regions outside Europe, non-Data-Zone deployment types, and broad allow-list patterns.
 """
 
 from __future__ import annotations
@@ -35,6 +39,19 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "infra" / "config"
 SCHEMA = CONFIG_DIR / "schema.json"
 ORGANISATION = ROOT / "governance" / "organisation.yaml"
+
+# Azure regions in European countries, for the warning below. Not an authoritative list of the
+# EU Data Boundary; check Microsoft's documentation for that.
+EUROPEAN_REGIONS = {
+    "austriaeast", "belgiumcentral", "denmarkeast", "francecentral", "francesouth", "germanynorth",
+    "germanywestcentral", "italynorth", "northeurope", "norwayeast", "norwaywest", "polandcentral",
+    "spaincentral", "swedencentral", "swedensouth", "switzerlandnorth", "switzerlandwest", "westeurope",
+}
+MIN_HIGH_RISK_RETENTION_DAYS = 183
+
+
+def warn(message: str) -> None:
+    print(f"  warning: {message}")
 
 
 def endpoint_matches(url: str, pattern: str) -> bool:
@@ -58,9 +75,28 @@ def check(path: Path, schema: dict, entities: set[str]) -> list[str]:
         problems.append(f"{name}: entity '{config['entity']}' is not in governance/organisation.yaml")
     if config["location"] not in config["allowedLocations"]:
         problems.append(f"{name}: location '{config['location']}' is not in allowedLocations")
+    for region in config["allowedLocations"]:
+        if region not in EUROPEAN_REGIONS:
+            warn(f"{name}: allowed region '{region}' is not a European region")
+    for sku in config["allowedDeploymentSkus"]:
+        if not sku.startswith("DataZone"):
+            warn(f"{name}: deployment type '{sku}' is not an EU Data Zone type (see ADR-0004)")
+    if any(p["riskClass"] == "high-risk" for p in config["projects"]) and (
+        config["logRetentionDays"] < MIN_HIGH_RISK_RETENTION_DAYS
+    ):
+        problems.append(
+            f"{name}: logRetentionDays must be at least {MIN_HIGH_RISK_RETENTION_DAYS} "
+            "when a project is high-risk (AI Act Art. 26(6): at least six months)"
+        )
 
     approved_assets = config["modelPolicy"]["allowedAssetIds"]
     approved_publishers = config["modelPolicy"]["allowedPublishers"]
+    deployment_names = [d["name"] for d in config["modelDeployments"]]
+    if len(deployment_names) != len(set(deployment_names)):
+        problems.append(f"{name}: model deployment names must be unique")
+    for asset in approved_assets:
+        if "/models/" not in asset:
+            warn(f"{name}: approved asset ID '{asset}' matches broadly; use a full registry path with a trailing slash")
     for deployment in config["modelDeployments"]:
         if deployment["sku"] not in config["allowedDeploymentSkus"]:
             problems.append(f"{name}: deployment '{deployment['name']}' uses '{deployment['sku']}', which policy would deny")
@@ -86,6 +122,9 @@ def check(path: Path, schema: dict, entities: set[str]) -> list[str]:
         problems.append(f"{name}: the agent and private-endpoint subnets overlap")
     if agent.prefixlen > 27:
         problems.append(f"{name}: network.agentSubnetPrefix must be /27 or larger (it cannot be resized later)")
+    if network["egressFirewallPrivateIp"] is not None:
+        if ipaddress.ip_address(network["egressFirewallPrivateIp"]) in vnet:
+            problems.append(f"{name}: the egress firewall must be in the hub, not in the platform VNet")
     if network["egressFirewallPrivateIp"] is None:
         print(f"  note: {name}: no egress firewall; agent-subnet traffic is not forced through a firewall (C-NET-01 not met)")
 
@@ -109,6 +148,10 @@ def check(path: Path, schema: dict, entities: set[str]) -> list[str]:
                     problems.append(f"{where}: serverUrl is only valid for MCP tools")
                 if tool["type"] not in policy["approvedToolTypes"]:
                     problems.append(f"{where}: tool type '{tool['type']}' is not in toolPolicy.approvedToolTypes")
+    for pattern in policy["approvedMcpEndpoints"]:
+        host_part = pattern.split("://", 1)[1]
+        if "*" in host_part.split("/", 1)[0]:
+            warn(f"{name}: MCP endpoint pattern '{pattern}' has a wildcard in the host name; end the host with '/' first")
     if "mcp" in policy["approvedToolTypes"]:
         problems.append(f"{name}: do not approve the broad 'mcp' type; list MCP endpoints in approvedMcpEndpoints instead")
     return problems

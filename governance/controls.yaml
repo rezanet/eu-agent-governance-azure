@@ -238,10 +238,7 @@ controls:
     good_practice: ["OWASP ASI01 agent goal hijack", "OWASP ASI06 memory and context poisoning"]
     threats: [ASI01, ASI06]
     evidence: ["Guardrail configuration", "Gateway content-safety policy", "Guardrail annotations in traces"]
-    implemented_by:
-      - docs/03-architecture.md#layer-4-model-access
-      - docs/adr/0001-model-access-path.md
-      - infra/README.md#what-gets-deployed
+    implemented_by: ["docs/03-architecture.md#layer-4-model-access", "docs/adr/0001-model-access-path.md"]
 
   - id: C-TOOL-01
     title: Tool allow-list and approval
