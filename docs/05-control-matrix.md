@@ -5,7 +5,7 @@
 
 > **Regulatory as-of date: 2026-11-23.** Not legal advice. Generated from the control files; edit those, not this page.
 
-22 controls (19 core, 3 in sector profiles) link obligations to evidence. Each control separates its **legal basis**, cited only where the article binds that case, from **good practice**, which motivates the control without binding it. Conditional bases apply only when [the organisation file](../governance/organisation.yaml) says so: NIS2 where its risk-management and reporting measures apply to the entity, and a profile where the entity uses it. A bank is in NIS2 scope, but for financial entities DORA replaces those NIS2 measures (NIS2 Art. 4, DORA Art. 1(2)).
+23 controls (19 core, 4 in sector profiles) link obligations to evidence. Each control separates its **legal basis**, cited only where the article binds that case, from **good practice**, which motivates the control without binding it. Conditional bases apply only when [the organisation file](../governance/organisation.yaml) says so: NIS2 where its risk-management and reporting measures apply to the entity, and a profile where the entity uses it. A bank is in NIS2 scope, but for financial entities DORA replaces those NIS2 measures (NIS2 Art. 4, DORA Art. 1(2)).
 
 ## Summary
 
@@ -33,6 +33,7 @@
 | [C-FS-01](#c-fs-01) | Agents in the ICT asset inventory and register of information | All agents, financial-services profile | DORA Art. 8(1); DORA Art. 28(3) | ASI04, ASI10 |
 | [C-FS-02](#c-fs-02) | AI within the ICT risk framework and incident regime | All agents, financial-services profile | DORA Art. 5; DORA Art. 6; DORA Art. 9; DORA Arts. 17–19 | ASI08, ASI10 |
 | [C-FS-03](#c-fs-03) | Credit-decision support governance | All agents, financial-services profile; the agent supports creditworthiness assessment of consumers | Directive (EU) 2023/2225 Art. 18(3); Directive (EU) 2023/2225 Art. 18(8) | ASI09 |
+| [C-FS-04](#c-fs-04) | Continuity, backup and exit for agents | All agents, financial-services profile | DORA Art. 11; DORA Art. 12; DORA Art. 28(8) | ASI08 |
 
 ## Core controls
 
@@ -251,7 +252,7 @@
 - **Good practice:** Good practice for every agent
 - **OWASP threats:** ASI01, ASI02, ASI05, ASI06
 - **Evidence:** Test report per release
-- **Designed in:** [04-threat-model.md](04-threat-model.md)
+- **Designed in:** [04-threat-model.md](04-threat-model.md), [06-architecture-views.md › 12. Incident response](06-architecture-views.md#12-incident-response)
 
 ### C-HO-01
 
@@ -344,3 +345,18 @@
 - **OWASP threats:** ASI09
 - **Evidence:** Model documentation; Input-filter configuration; Human-intervention process record
 - **Designed in:** [02-risk-classification.md › Financial-services profile](02-risk-classification.md#financial-services-profile)
+
+### C-FS-04
+
+**Continuity, backup and exit for agents.** Each agent has a recovery objective and a documented fallback, usually staff working without the agent. Agent definitions are kept as code so agents can be redeployed; agent state stores have backup and restore that is tested; a standby region is chosen in the EU. Where an agent supports a critical or important function, an exit strategy covers moving to another provider or back to a manual process.
+
+- **Applies to:** All agents, financial-services profile
+- **Layer:** evidence
+- **Legal basis:**
+  - DORA Art. 11: ICT business continuity policy, response and recovery plans, tested
+  - DORA Art. 12: Backup policies, restoration and recovery procedures
+  - DORA Art. 28(8): Exit strategies, where the agent or its platform supports a critical or important function
+- **Good practice:** Microsoft Foundry Agent Service disaster-recovery guidance: treat agent definitions as code, configure backups, practise recovery
+- **OWASP threats:** ASI08
+- **Evidence:** Recovery objectives per agent; Restore and failover test records; Exit plan
+- **Designed in:** [06-architecture-views.md › 10. Resilience and exit](06-architecture-views.md#10-resilience-and-exit)

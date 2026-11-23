@@ -313,7 +313,7 @@ controls:
     good_practice: ["Good practice for every agent"]
     threats: [ASI01, ASI02, ASI05, ASI06]
     evidence: ["Test report per release"]
-    implemented_by: ["docs/04-threat-model.md"]
+    implemented_by: ["docs/04-threat-model.md", "docs/06-architecture-views.md#12-incident-response"]
 
   - id: C-HO-01
     title: Meaningful human oversight

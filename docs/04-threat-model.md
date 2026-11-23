@@ -51,6 +51,7 @@ Each control should reduce at least one real threat. A control that maps to no t
 | C-FS-01 ICT inventory and register (financial services) | ASI04, ASI10 |
 | C-FS-02 ICT risk framework and incident regime (financial services) | ASI08, ASI10 |
 | C-FS-03 Credit-decision support governance (financial services) | ASI09 |
+| C-FS-04 Continuity, backup and exit (financial services) | ASI08 |
 
 AI literacy (C-LIT-01) also addresses ASI09. The remaining controls (C-CLS-01 classification, C-TRA-01 transparency, C-PRV-01 provider documentation, C-FRA-01 fundamental-rights impact assessment) are **regulatory** controls: they exist because the law requires them, not because of a specific OWASP risk. All are defined in the [control matrix](05-control-matrix.md).
 
