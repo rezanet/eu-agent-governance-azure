@@ -1,0 +1,23 @@
+Documentation licence
+=====================
+
+Copyright 2026 Reza Negarestani
+
+Unless a file states otherwise in its SPDX header, the documentation in this
+repository (Markdown files and diagrams under docs/, README.md, and other
+prose files) is licensed under the Creative Commons Attribution 4.0
+International Licence (CC BY 4.0).
+
+SPDX-License-Identifier: CC-BY-4.0
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:         https://creativecommons.org/licenses/by/4.0/
+
+When you reuse this documentation, attribute it as:
+
+  "EU Agent Governance for Azure" by Reza Negarestani,
+  https://github.com/rezanet/eu-agent-governance-azure, licensed under CC BY 4.0.
+  Indicate if you made changes.
+
+Code, infrastructure definitions, policy definitions, schemas and data files
+are licensed under the Apache License 2.0; see LICENSE.

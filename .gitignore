@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!examples/**/*.tfvars.example
+crash.log
+
+# Bicep build output
+*.compiled.json
+
+# Generated evidence reports
+evidence/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

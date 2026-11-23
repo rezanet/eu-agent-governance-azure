@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Control gap
+description: A control is missing, wrong, or mapped to the wrong obligation.
+labels: ["control-gap"]
+body:
+  - type: input
+    id: control
+    attributes:
+      label: Control ID (if it exists)
+      placeholder: C-TOOL-01
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is missing or wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Primary source
+      description: Link to EUR-Lex, the regulator, or Microsoft Learn, and the date you checked it.
+    validations:
+      required: true
+  - type: dropdown
+    id: basis
+    attributes:
+      label: Is this a legal obligation or good practice?
+      options:
+        - Legal obligation that binds this case
+        - Good practice
+        - Not sure
+    validations:
+      required: true

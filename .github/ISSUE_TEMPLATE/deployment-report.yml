@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Deployment report
+description: You deployed the infrastructure code. Tell us what happened, good or bad.
+labels: ["deployment-report"]
+body:
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options:
+        - Bicep
+        - Terraform
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Repository release or commit
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: Azure region
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Deployed without changes
+        - Deployed after changes (describe below)
+        - Failed
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Errors, changes you made, and anything that surprised you. Remove secrets and tenant or subscription IDs.
