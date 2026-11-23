@@ -38,16 +38,20 @@ agentgov --help
 
 **Tools.** The examples reach business systems through MCP servers behind the tool gateway. A `file_search` tool must name its vector store (`vector_store_ids`, one per agent); without it, file search finds nothing. Microsoft also offers toolboxes, which bundle tools behind one MCP endpoint; a toolbox is described in a manifest as an MCP tool.
 
+**Project connections.** An MCP tool can name a project connection (`project_connection_id`) for authentication. If the connection's target differs from `server_url`, Foundry calls the connection's target, so `check` would have approved one URL while the agent calls another. Keep the two identical, and check the connection targets after each deployment; the infrastructure code does not create these connections.
+
+**Read-only means no side effects.** Agent C's `get_bureau_report` reads the bureau report already obtained for the application. A tool that starts a new bureau inquiry changes the applicant's credit record and must be marked `writes: true`, with approval.
+
 ## What `check` verifies
 
 | Rule | Why | Control |
 | --- | --- | --- |
 | The manifest matches the [schema](schema.json); MCP tools name a non-empty `allowed_tools` list | An empty list allows every tool on the server | C-TOOL-01 |
 | Entity, platform configuration and project exist and belong together | The manifest must describe a real deployment target | C-REG-01 |
-| The risk class matches the project's risk class in the platform configuration; high-risk agents name their Annex III point | Classification and platform must agree | C-CLS-01 |
+| The risk class matches the project's risk class in the platform configuration; high-risk agents name their Annex III point. An agent that names an Annex III point but is not high-risk claims the Art. 6(3) exception, and its provider gets a warning to document and register it | Classification and platform must agree; the exception carries its own duties | C-CLS-01 |
 | No two high-risk agents share a project | One project per high-risk agent ([ADR-0002](../docs/adr/0002-per-agent-identity.md)) | C-ID-01 |
 | Every tool is in the project's runtime tool controls | Otherwise Foundry blocks it at run time | C-TOOL-01 |
-| A tool that writes data has `require_approval: always`; a tool whose name suggests it writes (create, save, update, send…) but is marked `writes: false` gets a warning | A person approves every consequential action | C-TOOL-01, C-HO-01 |
+| A tool that writes data has `require_approval: always`, and for a high-risk agent the oversight section records each approval; a tool whose name suggests it writes (create, save, update, send…) but is marked `writes: false` gets a warning | A person approves every consequential action | C-TOOL-01, C-HO-01 |
 | Every tool is also approved by the account's save-time tool policy | The two allow-lists must agree, or Foundry refuses to save the agent | C-TOOL-01, C-POL-01 |
 | Classification flags fit the classification: a deployer of an Annex III 5(b) or 5(c) agent must answer `fria_required: true`; a 5(b) agent at a financial entity must answer `consumer_credit_assessment: true` | A required control cannot be switched off by answering a flag wrongly | C-FRA-01, C-FS-03 |
 | The instructions file is the agent's own, inside the repository | Nothing outside the repository is sent to Foundry | C-REG-01 |
@@ -55,13 +59,15 @@ agentgov --help
 | A high-risk agent has an oversight section, pins its endpoint version, and logs are kept at least 183 days | Meaningful oversight; changes only after approval; AI Act Art. 26(6) | C-HO-01, C-REG-01, C-LOG-01 |
 | The model is a deployment in the platform configuration | No unapproved models | C-MOD-01 |
 | Every control that applies is listed, with a status and evidence; nothing else is listed | The control set follows from the classification, not from preference | All |
-| The classification basis exists; the classification is less than a year old (warning) | Classification is revisited | C-CLS-01 |
+| The classification basis exists; the assessment date is not in the future; the classification is less than a year old (warning) | Classification is revisited | C-CLS-01 |
+| A high-risk agent that declares no personal data gets a warning | Almost every high-risk use concerns people | C-DP-01 |
+| No two manifests use the same agent name | Names identify agents in Foundry and in the evidence | C-REG-01 |
 
 **Which controls apply** is worked out from the [control files](../governance/controls.yaml): a control's profile must be one the entity uses ([organisation file](../governance/organisation.yaml)), its risk class and AI Act role must match, and conditional controls apply when the manifest's `classification.flags` answer yes. For example, `fria_required: true` brings in the fundamental-rights impact assessment (C-FRA-01).
 
 ## What the evidence pack shows, and what it does not
 
-The pack lists, per agent: the classification, owner and sponsor, tools, oversight design, and every applicable control with the legal bases that bind for this agent, its status and its evidence. NIS2 bases are dropped for an entity where DORA applies instead, and high-risk-only bases are dropped for agents that are not high-risk.
+The pack lists, per agent: the classification, owner and sponsor, tools, oversight design, and every applicable control with the legal bases that bind for this agent, its status and its evidence. NIS2 bases are dropped unless the organisation file says the NIS2 measures apply to the entity (for a financial entity, DORA applies instead); provider-only or deployer-only bases are dropped when the organisation does not hold that role; and high-risk-only bases are dropped for agents that are not high-risk. A date in brackets marks an article that binds only from then.
 
 It is built from the **repository**. It does not query Azure. Live evidence, such as policy compliance state, sign-in logs, traces and approval records, is listed at the end of each pack with where to find it, for the auditor to attach.
 

@@ -35,7 +35,7 @@ resource "azurerm_policy_set_definition" "platform" {
   name         = "eu-agentgov-platform"
   policy_type  = "Custom"
   display_name = "EU agent governance: platform baseline"
-  description  = "Regions, private networking, Entra-only access, approved model deployment types and diagnostic logs for an AI agent platform. Source: https://github.com/rezanet/eu-agent-governance-azure"
+  description  = "Regions, private networking, no key access to Foundry, approved model deployment types and Foundry diagnostic logs for an AI agent platform. Source: https://github.com/rezanet/eu-agent-governance-azure"
   metadata     = jsonencode({ category = "AI agent governance", version = "1.0.0" })
   parameters = jsonencode({
     allowedLocations = { type = "Array" }

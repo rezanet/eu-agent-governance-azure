@@ -35,7 +35,7 @@ resource initiative 'Microsoft.Authorization/policySetDefinitions@2025-03-01' = 
   name: 'eu-agentgov-platform'
   properties: {
     displayName: 'EU agent governance: platform baseline'
-    description: 'Regions, private networking, Entra-only access, approved model deployment types and diagnostic logs for an AI agent platform. Source: https://github.com/rezanet/eu-agent-governance-azure'
+    description: 'Regions, private networking, no key access to Foundry, approved model deployment types and Foundry diagnostic logs for an AI agent platform. Source: https://github.com/rezanet/eu-agent-governance-azure'
     policyType: 'Custom'
     metadata: {
       category: 'AI agent governance'

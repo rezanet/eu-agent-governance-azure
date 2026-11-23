@@ -63,7 +63,8 @@ module "foundry" {
   ai_search_definition = {
     this = {
       private_dns_zone_resource_id = azurerm_private_dns_zone.this["search"].id
-      # Entra ID only: the platform initiative denies key-based access (C-POL-01).
+      # Entra ID only (C-ID-01). The platform initiative denies public access to AI Search but has
+      # no key-access policy for it; the Bicep pattern module also disables keys when private.
       local_authentication_enabled = false
       # Same as the Bicep pattern module, so both deployments are equivalent.
       replica_count = 3
@@ -115,7 +116,7 @@ resource "azapi_update_resource" "tool_controls" {
 
 # C-REG-01: the CI identity creates and changes agents. Foundry User has the data actions to
 # write agents but cannot change the project itself, so CI cannot switch off toolControls.
-# Granting roles to new agent identities is a separate, privileged step (Phase 6).
+# Granting roles to agent identities is a separate, privileged step that this code does not do.
 resource "azurerm_role_assignment" "ci_agent_writer" {
   for_each = var.deployment_principal_id == "" ? {} : local.projects
 
@@ -140,7 +141,7 @@ resource "azurerm_monitor_diagnostic_setting" "foundry" {
 }
 
 # Diagnostic settings for the resources that hold agent data. The platform initiative audits
-# diagnostic logs on AI Search, so a deployment without them is non-compliant.
+# diagnostic logs only on the Foundry account; these are set because the evidence needs them.
 resource "azurerm_monitor_diagnostic_setting" "agent_data" {
   for_each = {
     ai_search = module.foundry.ai_search_id["this"]

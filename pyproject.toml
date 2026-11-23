@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentgov"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Check AI agent manifests against EU governance controls and build evidence packs"
 readme = "agents/README.md"
 license = "Apache-2.0"

@@ -84,8 +84,9 @@ controls:
     evidence: Agent to be covered by the ICT risk framework and the DORA incident classification procedure
   C-FS-03:
     status: partial
-    evidence: Forbidden inputs to be excluded at the MCP server (data.excluded); a credit officer decides; model
-      documentation is planned
+    evidence: A credit officer decides. Forbidden inputs (data.excluded) are to be removed at the MCP server, including
+      extraction or redaction of payslips and bank statements, which can reveal special-category data; direct file
+      upload is to be disabled. Both are planned, as is model documentation
   C-FS-04:
     status: planned
     evidence: Recovery design in docs/06-architecture-views.md, view 10; recovery objectives, backups and exit plan

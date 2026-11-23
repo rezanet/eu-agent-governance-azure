@@ -4,7 +4,7 @@
 
 **Governance-as-code for AI agents on Microsoft Azure, mapped to the EU AI Act, GDPR and, for financial services, DORA.**
 
-> **Status: under construction (pre-release).** Nothing here is ready to use yet. Content is being added phase by phase; see [Roadmap](#roadmap). Infrastructure code will be statically validated but has **not** been deployed by the author unless a release note says otherwise.
+> **Status: v0.1.0, the first release.** All planned content is in place and checked in CI. The infrastructure code is statically validated but has **not** been deployed by the author. Treat a first deployment as a test in a sandbox subscription.
 
 ## What this is
 
@@ -19,6 +19,35 @@ This repository is a reusable governance layer for that problem:
 - an **agent manifest** schema and a small Python tool (`agentgov`) that checks manifests in CI and produces an evidence report.
 
 It has a **generic core** for any EU organisation and a **financial-services profile** (DORA, BaFin, EBA, Consumer Credit Directive) as the first sector extension.
+
+## Quick start
+
+You need Python 3.11 or later and Git. Nothing below touches Azure or costs money.
+
+```bash
+git clone https://github.com/rezanet/eu-agent-governance-azure.git
+cd eu-agent-governance-azure
+pip install -e ".[test]"
+
+agentgov check                  # check the three example agents against the control matrix
+agentgov report --out reports   # write one evidence pack per agent to reports/
+python tools/check_infra_config.py   # check the platform configuration files
+pytest -q                       # run the tests
+```
+
+Then open `reports/agent-c-credit.md`: it lists the 23 controls that apply to a high-risk credit agent at a bank, the articles that bind each one, and what is implemented, partial or planned.
+
+## Where to read next
+
+| If you want to… | Read |
+| --- | --- |
+| Understand the example | [Scenario](docs/01-scenario.md) |
+| Classify an agent under the AI Act | [Risk classification guide](docs/02-risk-classification.md) |
+| See the design | [Architecture](docs/03-architecture.md), [architecture views](docs/06-architecture-views.md), [decision records](docs/adr/README.md) |
+| See the threats and controls | [Threat model](docs/04-threat-model.md), [control matrix](docs/05-control-matrix.md) |
+| Deploy the platform | [Infrastructure](infra/README.md) |
+| Govern your own agents | [Agents and `agentgov`](agents/README.md), [adoption guide](docs/07-adoption-guide.md) |
+| Know how this fits with Microsoft's tools | [Comparison](docs/08-comparison.md) |
 
 ## Who it is for
 
@@ -37,7 +66,7 @@ It has a **generic core** for any EU organisation and a **financial-services pro
 | 5 | [Azure Policy, Bicep and Terraform](infra/README.md) | Done |
 | 5a | [Architecture views](docs/06-architecture-views.md) | Done |
 | 6 | [Agent manifests, `agentgov` tool, CI](agents/README.md) | Done |
-| 7 | Release v0.1.0 | Planned |
+| 7 | [Adoption guide](docs/07-adoption-guide.md), [comparison](docs/08-comparison.md), release v0.1.0 | Done |
 
 ## Important notices
 
@@ -51,8 +80,8 @@ It has a **generic core** for any EU organisation and a **financial-services pro
 - Code, infrastructure, policy definitions, schemas and data files: [Apache License 2.0](LICENSE).
 - Documentation: [Creative Commons Attribution 4.0 International](LICENSE-docs).
 
-Each file states its licence in an SPDX header. See [NOTICE](NOTICE).
+Files state their licence in an SPDX header where the format allows one; JSON configuration files and agent instruction files follow the rule above by type (code and data, Apache-2.0). See [NOTICE](NOTICE).
 
 ## Contributing
 
-Contributions are welcome once v0.1.0 is released. See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md).
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md).

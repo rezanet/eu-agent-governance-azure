@@ -5,10 +5,10 @@ from __future__ import annotations
 
 import argparse
 import json
-
-import yaml
 import sys
 from pathlib import Path
+
+import yaml
 
 from agentgov.checks import check_all
 from agentgov.render import render_definition
@@ -40,7 +40,14 @@ def parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
-    repo = Repo.load(args.root)
+    try:
+        repo = Repo.load(args.root)
+    except FileNotFoundError as exc:
+        print(f"error: {exc.filename} not found. Run agentgov from the repository root, or pass --root.")
+        return 1
+    except ValueError as exc:
+        print(f"error: control files: {exc}")
+        return 1
 
     if args.command in ("check", "report"):
         paths = [p.resolve() for p in args.manifests] or find_manifests(repo.root)
