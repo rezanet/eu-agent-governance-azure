@@ -167,6 +167,8 @@ def validate(files: list[dict], organisation: object) -> list[str]:
                     problems.append(f"{cid}: legal_basis refers to unknown profile '{match.group(2)}'")
                 if basis.get("binds") not in BINDS:
                     problems.append(f"{cid}: legal_basis 'binds' must be one of {', '.join(sorted(BINDS))}")
+                if "applies_from" in basis and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(basis["applies_from"])):
+                    problems.append(f"{cid}: legal_basis 'applies_from' must be a quoted ISO date")
                 if basis.get("role") not in (None, "provider", "deployer"):
                     problems.append(f"{cid}: legal_basis 'role' must be provider or deployer")
                 if "note" in basis and not isinstance(basis["note"], str):
@@ -225,7 +227,8 @@ def basis_text(basis: dict) -> str:
         suffix = " – where NIS2 measures apply"
     elif when.startswith("profile:"):
         suffix = f" – {when.split(':', 1)[1]} profile"
-    qualifiers = [q for q in (BINDS.get(basis.get("binds")), basis.get("role")) if q]
+    qualifiers = [q for q in (BINDS.get(basis.get("binds")), basis.get("role"),
+                              basis.get("applies_from") and f"from {basis['applies_from']}") if q]
     if qualifiers:
         suffix = f" ({', '.join(qualifiers)})" + suffix
     return f"{basis['instrument']} {basis['ref']}{suffix}"
@@ -247,7 +250,9 @@ def render(files: list[dict]) -> str:
         "its **legal basis**, cited only where the article binds that case, from **good practice**, which motivates the control "
         "without binding it. Conditional bases apply only when [the organisation file](../governance/organisation.yaml) says so: "
         "NIS2 where its risk-management and reporting measures apply to the entity, and a profile where the entity uses it. "
-        "A bank is in NIS2 scope, but for financial entities DORA replaces those NIS2 measures (NIS2 Art. 4, DORA Art. 1(2)).",
+        "A bank is in NIS2 scope, but for financial entities DORA replaces those NIS2 measures (NIS2 Art. 4, DORA Art. 1(2)). "
+        "A date such as *from 2027-12-02* marks an article that binds only from then: for Annex III high-risk systems, the "
+        "AI Act obligations apply from 2 December 2027 (Reg. (EU) 2026/1744).",
         "",
         "## Summary",
         "",

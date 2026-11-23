@@ -222,8 +222,8 @@ resource cosmosDataAccess 'Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignme
 
 // --- Every project: the CI identity writes agents ----------------------------------------------
 // Foundry User has the data actions to create and change agents, but cannot change the project,
-// so CI cannot switch off toolControls. Granting roles to new agent identities is a separate,
-// privileged step (Phase 6).
+// so CI cannot switch off toolControls. Granting roles to agent identities is a separate,
+// privileged step that this code does not do.
 
 resource ciAgentWriter 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (!empty(deploymentPrincipalId)) {
   scope: governedProject

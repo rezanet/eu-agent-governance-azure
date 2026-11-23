@@ -90,12 +90,17 @@ def render_report(repo: Repo, manifest: dict, findings: list[Finding], today: da
         "",
         "## Controls",
         "",
+        "A date in brackets means the article binds only from that date.",
+        "",
         "| Control | Status | Binding legal basis | Evidence or gap |",
         "| --- | --- | --- | --- |",
     ]
     for control in controls:
         claim = manifest["controls"][control["id"]]
-        bases = "; ".join(f"{b['instrument']} {b['ref']}" for b in binding_bases(control, manifest, entity))
+        bases = "; ".join(
+            f"{b['instrument']} {b['ref']}" + (f" (from {b['applies_from']})" if b.get("applies_from", "") > today.isoformat() else "")
+            for b in binding_bases(control, manifest, entity)
+        )
         lines.append(
             f"| {control['id']} {cell(control['title'])} | {claim['status']} | {cell(bases) or 'good practice only'} | "
             f"{cell(claim['evidence'])} |"

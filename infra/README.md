@@ -52,7 +52,7 @@ Besides the schema, the check confirms that the subnets fit the VNet and the age
 
 | Resource | Why | Control |
 | --- | --- | --- |
-| Policy initiative *EU agent governance: platform baseline*, assigned to the subscription | Approved regions; no public network access on Foundry, Storage, Key Vault, Cosmos DB and AI Search; no key-based access; approved deployment types; audit of diagnostic logs | C-POL-01 |
+| Policy initiative *EU agent governance: platform baseline*, assigned to the subscription | Approved regions; no public network access on Foundry, Storage, Key Vault, Cosmos DB and AI Search; no key-based access to Foundry; approved deployment types; audit of Foundry diagnostic logs. Keys on the other resources are turned off by the deployment itself, not by policy | C-POL-01 |
 | VNet with a delegated agent subnet and a private-endpoint subnet; NSGs; route table to the hub firewall | Agent traffic stays private, and the firewall decides what it can reach | C-NET-01 |
 | Seven private DNS zones | Name resolution for the private endpoints | C-NET-01 |
 | Foundry account, from the Azure Verified Module, with Entra-only access, no public network access and the agent subnet injected | The model and agent platform | C-ID-01, C-POL-01 |
@@ -96,7 +96,7 @@ Use one tool per environment, not both: they would create the same resources.
 
 ### After deployment, before creating agents
 
-The agent subnet's default route points at the hub firewall, so agents cannot work until the hub side is ready. The platform itself deploys without it: Microsoft notes that the network configuration takes effect when the first hosted agent is created.
+The agent subnet's default route points at the hub firewall, so agents cannot work until the hub side is ready. The platform itself deploys without it: Microsoft notes that the subnet configuration takes effect only when the first hosted agent is created. This design uses prompt agents, whose tool calls leave through the same injected subnet, so finish the hub side before creating any agent.
 
 1. **Peering.** With `hubVnetId` set, the deployment creates the spoke side of the peering. The hub team creates the hub side.
 2. **Firewall.** Allow the agent subnet to reach `control-<region>.identity.azure.net`, `<region>.login.microsoft.com` and `login.microsoftonline.com`, plus the managed-identity endpoints (or the `AzureActiveDirectory` service tag). Do not apply TLS inspection to this traffic. Without these, agent provisioning and runtime fail ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/agents/how-to/virtual-networks#limitations)). Add only the business destinations your tools need, such as the MCP gateway.

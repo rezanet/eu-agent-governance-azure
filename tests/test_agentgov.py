@@ -249,3 +249,80 @@ def test_art_6_3_bases_bind_only_the_exception(repo):
     refs = {b["ref"] for b in binding_bases(cls, exempt, repo.entities[exempt["entity"]])}
     assert refs == {"Art. 6(3)–(4)", "Art. 49(2)"}
     assert any("Art. 6(3)" in f for f in run(repo, exempt) if f.startswith("warning"))
+
+
+# --- Command line -------------------------------------------------------------------------------
+
+def test_cli_check_passes_and_strict_fails_on_warnings(capsys):
+    from agentgov.cli import main
+    assert main(["--root", str(ROOT), "check"]) == 0
+    assert main(["--root", str(ROOT), "check", "--strict"]) == 1
+    assert "0 error(s)" in capsys.readouterr().out
+
+
+def test_cli_check_fails_on_a_bad_manifest(tmp_path, capsys):
+    from agentgov.cli import main
+    m = example("agent-a-triage")
+    m["definition"]["model"] = "not-deployed"
+    path = tmp_path / "manifest.yaml"
+    path.write_text(yaml.safe_dump(m), encoding="utf-8")
+    assert main(["--root", str(ROOT), "check", str(path)]) == 1
+    assert "model 'not-deployed' is not a deployment" in capsys.readouterr().out
+
+
+def test_cli_report_writes_one_pack_per_agent(tmp_path):
+    from agentgov.cli import main
+    assert main(["--root", str(ROOT), "report", "--out", str(tmp_path)]) == 0
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["agent-a-triage.md", "agent-b-cv.md", "agent-c-credit.md"]
+
+
+def test_cli_outside_the_repository(tmp_path, capsys):
+    from agentgov.cli import main
+    assert main(["--root", str(tmp_path), "check"]) == 1
+    assert "repository root" in capsys.readouterr().out
+
+
+def test_unquoted_date_is_read_as_text(tmp_path):
+    folder = tmp_path / "agents" / "x"
+    folder.mkdir(parents=True)
+    (folder / "manifest.yaml").write_text("assessed: 2026-11-23\n", encoding="utf-8")
+    assert load_manifests([folder / "manifest.yaml"])[0][1]["assessed"] == "2026-11-23"
+
+
+def test_report_marks_future_bases(repo):
+    m = example("agent-c-credit")
+    text = render_report(repo, m, [], today=TODAY)
+    assert "(from 2027-12-02)" in text
+    assert "(from 2027-12-02)" not in render_report(repo, m, [], today=date(2028, 1, 1))
+
+
+# --- Platform configuration checker ---------------------------------------------------------------
+
+def config_problems(tmp_path, change) -> list[str]:
+    import importlib.util
+    import json
+    spec = importlib.util.spec_from_file_location("check_infra_config", ROOT / "tools" / "check_infra_config.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    config = json.loads((ROOT / "infra" / "config" / "musterbank.json").read_text(encoding="utf-8"))
+    change(config)
+    path = tmp_path / "config.json"
+    path.write_text(json.dumps(config), encoding="utf-8")
+    schema = json.loads(module.SCHEMA.read_text(encoding="utf-8"))
+    return module.check(path, schema, {"Musterbank AG", "Musterfirma AG"})
+
+
+def test_config_example_is_valid(tmp_path):
+    assert config_problems(tmp_path, lambda c: None) == []
+
+
+def test_config_runtime_tool_must_be_approved_at_save_time(tmp_path):
+    def change(c):
+        c["toolPolicy"]["approvedMcpEndpoints"] = []
+    assert any("tool" in p.lower() for p in config_problems(tmp_path, change))
+
+
+def test_config_high_risk_needs_long_log_retention(tmp_path):
+    def change(c):
+        c["logRetentionDays"] = 90
+    assert any("183" in p for p in config_problems(tmp_path, change))

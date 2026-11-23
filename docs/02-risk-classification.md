@@ -105,7 +105,7 @@ This matters because the heavy obligations for high-risk systems sit with the **
 
 [Article 50](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) applies regardless of risk class, from 2 August 2026. Two duties matter most for agents:
 
-- **Direct interaction (Art. 50(1)).** People interacting directly with an AI system must be told so, unless it is obvious.
+- **Direct interaction (Art. 50(1)).** *Providers* must design a system that interacts directly with people so that they are told so, unless it is obvious to a reasonably well-informed person. Staff who use an agent count, not only customers: for an internal tool that is clearly labelled as AI, the exception usually applies, but record why.
 - **Marking generated content (Art. 50(2)).** *Providers* of systems that generate synthetic text, audio, images or video must mark the output in a machine-readable way, so it can be detected as AI-generated. The main exception is an assistive function for standard editing. Systems placed on the market before 2 August 2026 have until 2 December 2026.
 
 Most agents generate text, and an organisation that builds its own agent is its provider, so assess Art. 50(2) for every agent. Marking may be supplied by the underlying model platform; if you rely on that, verify it rather than assume it.
@@ -166,10 +166,10 @@ For agents in credit institutions and other financial entities (Agent C):
 | 3. Listed high-risk use? | No | Customer service is not in Annex III |
 | 4. Art. 6(3)? | Not needed | Not listed |
 | 5. Role | Provider and deployer | Built in-house, used internally |
-| 6. Transparency | Art. 50(1): not triggered. Art. 50(2): assess | Customers do not interact with it directly; a human sends every reply. But it generates whole replies, so as provider Musterfirma must mark them as AI-generated unless the standard-editing exception applies or the model platform's marking is verified |
+| 6. Transparency | Art. 50(1): staff only. Art. 50(2): assess | Customers do not interact with it directly; a human sends every reply. Staff do, and the agent is labelled as AI in the CRM, so the obviousness exception applies; record it. It generates whole replies, so as provider Musterfirma must mark them as AI-generated unless the standard-editing exception applies or the model platform's marking is verified |
 | 7. Other law | GDPR | Customer personal data; DPIA screening |
 
-**Result: not high-risk.** Main duties: AI literacy measures for staff (Art. 4), marking generated text (Art. 50(2)) unless an exception applies, GDPR, and good-practice controls (identity, tool limits, logging). Art. 50(1) would also apply if the agent ever answered customers directly.
+**Result: not high-risk.** Main duties: AI literacy measures for staff (Art. 4), marking generated text (Art. 50(2)) unless an exception applies, GDPR, and good-practice controls (identity, tool limits, logging). Art. 50(1) would need a disclosure to customers if the agent ever answered them directly.
 
 ### Agent B: CV pre-screening
 
@@ -180,7 +180,7 @@ For agents in credit institutions and other financial entities (Agent C):
 | 3. Listed high-risk use? | Yes | Annex III 4(a): analysing and filtering applications, evaluating candidates |
 | 4. Art. 6(3)? | Likely not available | Evaluating candidates *is* the Annex III 4(a) use, so it is hard to call it preparatory to that use. Summarising candidates against a role profile and flagging gaps also evaluates personal aspects: likely profiling (GDPR Art. 4(4)). Reasoning documented |
 | 5. Role | Provider and deployer | Built in-house and used by HR |
-| 6. Transparency | Covered by Art. 26(11) duty to inform applicants | |
+| 6. Transparency | Art. 50(1): recruiters interact with it; record the obviousness exception. Art. 50(2): assess the summaries. Separately, Art. 26(11): inform applicants | Art. 26(11) applies alongside Art. 50, not instead of it |
 | 7. Other law | GDPR Arts. 22 and 35; BetrVG; AGG | See German employment notes |
 
 **Result: high-risk, as provider and deployer.** Provider duties (Arts. 9–17, 43, 49, 72–73), deployer duties (Art. 26, including works-council information and informing applicants), explanation on request (Art. 86). No fundamental-rights impact assessment is required: Musterfirma is a private employer, and 4(a) is not among the Art. 27 categories.
@@ -194,7 +194,7 @@ For agents in credit institutions and other financial entities (Agent C):
 | 3. Listed high-risk use? | Yes | Annex III 5(b): evaluating creditworthiness of natural persons; not fraud detection |
 | 4. Art. 6(3)? | Likely not available | The "preparatory task" argument (d) is weak: summarising finances and flagging issues evaluates the applicant's economic situation, which is likely profiling. Reasoning documented |
 | 5. Role | Provider and deployer | Built in-house by Musterbank |
-| 6. Transparency | Covered by Art. 26(11) and Consumer Credit Directive information duties | |
+| 6. Transparency | Art. 50(1): credit officers interact with it; record the obviousness exception. Art. 50(2): assess the summaries. Separately, Art. 26(11) and Consumer Credit Directive information duties to applicants | Art. 26(11) applies alongside Art. 50, not instead of it |
 | 7. Other law | GDPR Art. 22 and SCHUFA; Consumer Credit Directive Art. 18; EBA guidelines; DORA; BaFin | See financial-services profile |
 
 **Result: high-risk, as provider and deployer, with the financial-services overlay.** Everything for Agent B, plus a fundamental-rights impact assessment (Art. 27), the consumer's right to human intervention and review (Consumer Credit Directive Art. 18(8)), filtering of forbidden input data (Art. 18(3)), and banking model-governance and ICT-risk rules. Because Musterbank AG builds Agent C itself, it can use the financial-institution reliefs as provider and deployer (Arts. 17(4), 18(3), 19(2), 26(5), 26(6)). The AI Act's own right to an explanation (Art. 86) applies only where other Union law gives no such right, so here the Consumer Credit Directive's explanation right is likely to take its place.

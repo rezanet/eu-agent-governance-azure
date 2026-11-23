@@ -110,7 +110,7 @@ Routing agent model calls through an AI gateway instead is possible, but Foundry
 - **Pin model versions** and disable automatic upgrades for governed deployments, so a model change goes through the same review as a code change.
 - **Set quota and rate limits** per deployment, as a cost and denial-of-service control.
 
-**Known limit:** guardrail controls at the tool-call and tool-response points work only for tools that support moderation: Foundry IQ (Azure AI Search), Azure Functions, OpenAPI, SharePoint, Fabric Data Agent, Bing and Browser Automation. MCP servers are not covered ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/guardrails/intervention-points#supported-tools)). Layer 5 compensates.
+**Known limit:** guardrail controls at the tool-call and tool-response points work only for tools that support moderation: Foundry IQ (Azure AI Search), Azure Functions, OpenAPI, SharePoint, Fabric Data Agent, Bing grounding, Bing Custom Search and Browser Automation. MCP servers are not covered ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/guardrails/intervention-points#supported-tools)). Layer 5 compensates.
 
 ## Layer 5: Tools and egress
 

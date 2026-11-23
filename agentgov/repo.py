@@ -31,6 +31,7 @@ class Repo:
         organisation = yaml.safe_load((root / "governance" / "organisation.yaml").read_text(encoding="utf-8"))
         repo.entities = {e["name"]: e for e in organisation.get("entities", [])}
         repo.manifest_schema = json.loads((root / "agents" / "schema.json").read_text(encoding="utf-8"))
+        validate_controls(repo.controls)
         return repo
 
     def config(self, relative: str) -> dict | None:
@@ -42,8 +43,29 @@ class Repo:
         return self.configs[relative]
 
 
+def validate_controls(controls: list[dict]) -> None:
+    """Catch the typos that would silently change which controls or bases apply.
+
+    tools/render_controls.py validates the control files fully; this is the subset agentgov relies on.
+    """
+    allowed = {
+        "risk_class": {"any", "high-risk"},
+        "role": {"any", "provider", "deployer"},
+    }
+    for control in controls:
+        applies = control.get("applies_to", {})
+        for key, values in allowed.items():
+            if applies.get(key) not in values:
+                raise ValueError(f"{control.get('id')}: applies_to.{key} must be one of {sorted(values)}")
+        for basis in control.get("legal_basis", []):
+            if basis.get("role") not in (None, "provider", "deployer"):
+                raise ValueError(f"{control['id']}: legal_basis role must be provider or deployer")
+            if basis.get("binds") not in (None, "high-risk", "annex-iii-exception"):
+                raise ValueError(f"{control['id']}: legal_basis binds must be high-risk or annex-iii-exception")
+
+
 class UniqueKeyLoader(yaml.SafeLoader):
-    """A safe loader that rejects duplicate keys instead of keeping the last one silently."""
+    """A safe loader that rejects duplicate keys and keeps dates as text, as the schema expects."""
 
     def construct_mapping(self, node, deep=False):
         keys = set()
@@ -53,6 +75,14 @@ class UniqueKeyLoader(yaml.SafeLoader):
                 raise yaml.constructor.ConstructorError(None, None, f"duplicate key '{key}'", key_node.start_mark)
             keys.add(key)
         return super().construct_mapping(node, deep=deep)
+
+
+# Without this, an unquoted date such as 2026-11-23 becomes a date object and fails the schema
+# with a confusing message. The copy keeps yaml.SafeLoader itself unchanged.
+UniqueKeyLoader.yaml_implicit_resolvers = {
+    first: [(tag, regexp) for tag, regexp in resolvers if tag != "tag:yaml.org,2002:timestamp"]
+    for first, resolvers in yaml.SafeLoader.yaml_implicit_resolvers.items()
+}
 
 
 def load_manifests(paths: list[Path]) -> list[tuple[Path, dict]]:

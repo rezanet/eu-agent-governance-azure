@@ -4,7 +4,7 @@
 
 **Governance-as-code for AI agents on Microsoft Azure, mapped to the EU AI Act, GDPR and, for financial services, DORA.**
 
-> **Status: release candidate for v0.1.0.** All planned content is in place and checked in CI. The infrastructure code is statically validated but has **not** been deployed by the author. Treat a first deployment as a test in a sandbox subscription.
+> **Status: v0.1.0, the first release.** All planned content is in place and checked in CI. The infrastructure code is statically validated but has **not** been deployed by the author. Treat a first deployment as a test in a sandbox subscription.
 
 ## What this is
 
@@ -66,7 +66,7 @@ Then open `reports/agent-c-credit.md`: it lists the 23 controls that apply to a 
 | 5 | [Azure Policy, Bicep and Terraform](infra/README.md) | Done |
 | 5a | [Architecture views](docs/06-architecture-views.md) | Done |
 | 6 | [Agent manifests, `agentgov` tool, CI](agents/README.md) | Done |
-| 7 | [Adoption guide](docs/07-adoption-guide.md), [comparison](docs/08-comparison.md), release v0.1.0 | In review |
+| 7 | [Adoption guide](docs/07-adoption-guide.md), [comparison](docs/08-comparison.md), release v0.1.0 | Done |
 
 ## Important notices
 
@@ -80,8 +80,8 @@ Then open `reports/agent-c-credit.md`: it lists the 23 controls that apply to a 
 - Code, infrastructure, policy definitions, schemas and data files: [Apache License 2.0](LICENSE).
 - Documentation: [Creative Commons Attribution 4.0 International](LICENSE-docs).
 
-Each file states its licence in an SPDX header. See [NOTICE](NOTICE).
+Files state their licence in an SPDX header where the format allows one; JSON configuration files and agent instruction files follow the rule above by type (code and data, Apache-2.0). See [NOTICE](NOTICE).
 
 ## Contributing
 
-Contributions are welcome once v0.1.0 is released. See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md).
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md).

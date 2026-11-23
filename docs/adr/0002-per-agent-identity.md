@@ -26,7 +26,7 @@ A shared identity means every agent in the project has the union of all their pe
 **Option 2 by default; option 3 where an agent acts on a named user's data and the tool supports it.**
 
 - Every agent is created with the current agent model, so it gets its own identity. A legacy agent is either recreated or moved with Microsoft's documented upgrade path; either way its identity changes.
-- Each identity gets the least-privileged role at the narrowest scope on each tool resource, recorded in the manifest.
+- Each identity gets the least-privileged role at the narrowest scope on each tool resource, recorded in the access-review records; the manifest records the tools the agent may call.
 - Each identity has a named owner and sponsor in Microsoft Entra, with access reviews and expiry.
 
 ## Consequences

@@ -95,6 +95,7 @@ The evidence packs list every control that is `partial` or `planned`. For the ex
 | Tracing of agent runs and an approval record in the client application | C-LOG-01, C-HO-01 | [Layer 7](03-architecture.md#layer-7-evidence) |
 | Data protection and fundamental-rights impact assessments, privacy notices, information for workers and affected people | C-DP-01, C-FRA-01, C-DEP-01 | [Control matrix](05-control-matrix.md) |
 | Provider duties for high-risk agents: quality management, technical documentation, conformity assessment, registration | C-PRV-01 | [Control matrix](05-control-matrix.md#c-prv-01) |
+| For credit agents: extraction or redaction of payslips and bank statements before the agent sees them, so that special-category data is not used | C-FS-03 | [Data flow](06-architecture-views.md#5-data-flow) |
 | Robustness and tool-misuse tests per release | C-TST-01 | [Threat model](04-threat-model.md) |
 | Incident process with the reporting deadlines | C-INC-01 | [View 12](06-architecture-views.md#12-incident-response) |
 | For financial entities: register of information, continuity and exit plans | C-FS-01, C-FS-04 | [Financial-services profile](../profiles/financial-services/README.md) |

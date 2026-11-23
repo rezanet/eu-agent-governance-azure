@@ -20,13 +20,13 @@ Organisations building agents on a cloud platform often assume the platform vend
 
 ## Decision
 
-**Option 2.** Every agent's manifest records its AI Act role. The default for an agent built in-house is **provider and deployer**, assessed per **legal entity**. "Deployer only" requires a justification in the manifest, for example that another group company built the agent.
+**Option 2.** Every agent's manifest records its AI Act role. The default for an agent built in-house is **provider and deployer**, assessed per **legal entity**. "Deployer only" needs a documented justification, for example that another group company built the agent; record it in the classification reasoning that the manifest's `classification.basis` points to.
 
 The architecture is designed so that the provider duties can be met:
 
-- **logging capability** is built in (layer 7) rather than added per agent;
+- **logging capability** is designed into the platform (layer 7) rather than added per agent; platform logs are deployed by the infrastructure code, and tracing of agent runs is still planned;
 - **human oversight** is part of the design (layer 6), not left to the deployer;
-- **documentation** (risk management, instructions for use, technical documentation) is referenced from the manifest, and `agentgov check` requires it for high-risk agents.
+- **documentation** (risk management, instructions for use, technical documentation) should be referenced from the manifest's control evidence; `agentgov check` requires a status and evidence line for each provider control (C-PRV-01), but it does not yet check the documents themselves.
 
 ## Consequences
 
