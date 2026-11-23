@@ -4,8 +4,6 @@
 
 Thank you for considering a contribution. This project is maintained on a best-effort basis by one person, so clear, small contributions are the most likely to be accepted.
 
-> The repository is pre-release. Until v0.1.0 is tagged, issues are welcome but pull requests may be held.
-
 ## Ways to contribute
 
 | You want to… | Do this |

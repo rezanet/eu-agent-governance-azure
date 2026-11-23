@@ -11,7 +11,7 @@ Report it privately through GitHub: on this repository, open the **Security** ta
 ## What is in scope
 
 - Infrastructure or policy definitions that weaken security when used as documented (for example, a setting that exposes a resource publicly).
-- The `agentgov` tool, its dependencies and the GitHub Action.
+- The `agentgov` tool, its dependencies and the CI workflows in `.github/workflows`.
 - Secrets or sensitive data committed by mistake.
 
 ## What is out of scope

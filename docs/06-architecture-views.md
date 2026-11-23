@@ -137,7 +137,7 @@ What the [Bicep and Terraform code](../infra/README.md) deploys for one entity, 
 ```mermaid
 flowchart TB
     subgraph SUB["Subscription: agent landing zone (Musterbank AG)"]
-        POL["Policy initiative: platform baseline<br>regions, private access, Entra-only,<br>Data Zone deployments, diagnostics"]
+        POL["Policy initiative: platform baseline<br>regions, private access, no keys on Foundry,<br>Data Zone deployments, diagnostics"]
 
         subgraph RG["Resource group: rg-musterbank-agents (Germany West Central)"]
             subgraph VNET["Spoke VNet 10.42.0.0/24"]
@@ -289,7 +289,7 @@ flowchart LR
 | Log Analytics | Approval records, platform logs | Same region | 365 days in the example; at least 183 for high-risk | C-LOG-01 |
 | Application Insights | Agent traces | Same region | By risk class | C-LOG-01 (planned) |
 
-- **Forbidden inputs are filtered before the agent sees them.** Under the Consumer Credit Directive, special-category and social-network data must not be used in creditworthiness assessment (C-FS-03). The MCP server returns only the fields the assessment may use.
+- **Forbidden inputs are filtered before the agent sees them.** Under the Consumer Credit Directive, special-category and social-network data must not be used in creditworthiness assessment (C-FS-03). For structured data, the MCP server returns only the fields the assessment may use. Raw documents are harder: a payslip or bank statement can reveal religion (church tax), trade-union membership or health payments, and field filtering does not work on a PDF. So Agent C should receive documents only after extraction or redaction behind the MCP server, and its users should not upload files to it directly. Neither is built yet; C-FS-03 records the gap.
 - **Erasure must reach every store.** A GDPR erasure request for an applicant must cover the thread store, files, vectors and gateway logs, not only the system of record. This is a known gap until retention and erasure rules are automated ([infrastructure limits](../infra/README.md#design-notes-and-limits)).
 - **Keys:** all stores use Microsoft-managed encryption keys. Customer-managed keys are not included.
 

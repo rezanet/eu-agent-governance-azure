@@ -77,7 +77,7 @@ So per-agent least privilege only holds for tools that authenticate with the age
 
 - **The agent manifest (this repo):** the design-time record. A YAML file per agent records its owner, purpose, risk class, AI Act role, data categories, permitted tools and claimed controls. `agentgov check` runs in CI and blocks an agent whose manifest is incomplete or inconsistent with its risk class.
 - **The Entra agent inventory:** every agent created with the current model gets an Entra agent identity, so the tenant's list of agent identities shows what actually exists in Foundry ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity#identity-management-and-governance)). Reconciling it against the manifests finds unregistered ("shadow") agents.
-- **Microsoft Agent 365 (optional):** Microsoft's enterprise control plane, whose registry covers agents across Foundry, Copilot Studio and other sources ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-365-integration)). It syncs **published** Foundry agents, so it does not replace the identity inventory. Agent 365 is licensed separately and Microsoft's documentation of the prerequisites has varied; check the current [Agent 365 overview](https://learn.microsoft.com/microsoft-agent-365/overview) before relying on it.
+- **Microsoft Agent 365 (optional):** Microsoft's enterprise control plane, whose registry covers agents across Foundry, Copilot Studio and other sources ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-365-integration)). It syncs **published** Foundry agents, so it does not replace the identity inventory. Viewing the inventory needs only an admin role; governance and security features need Agent 365 licences, which are per user. Check the [Agent 365 service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365) before relying on it.
 
 **Change control.** A manifest in Git means nothing if anyone with project access can change the deployed agent. So:
 
@@ -110,7 +110,7 @@ Routing agent model calls through an AI gateway instead is possible, but Foundry
 - **Pin model versions** and disable automatic upgrades for governed deployments, so a model change goes through the same review as a code change.
 - **Set quota and rate limits** per deployment, as a cost and denial-of-service control.
 
-**Known limit:** guardrail controls at the tool-call and tool-response points work only for tools that support moderation: Foundry IQ (Azure AI Search), Azure Functions, OpenAPI, SharePoint, Fabric Data Agent, Bing and Browser Automation. MCP servers are not covered ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/guardrails/intervention-points#supported-tools)). Layer 5 compensates.
+**Known limit:** guardrail controls at the tool-call and tool-response points work only for tools that support moderation: Foundry IQ (Azure AI Search), Azure Functions, OpenAPI, SharePoint, Fabric Data Agent, Bing grounding, Bing Custom Search and Browser Automation. MCP servers are not covered ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/guardrails/intervention-points#supported-tools)). Layer 5 compensates.
 
 ## Layer 5: Tools and egress
 
@@ -176,7 +176,7 @@ These are not layers of their own, but the design depends on them:
 
 - **Agent state stores.** In Foundry's standard setup, conversations, files and vector stores are kept in **your own** Azure Cosmos DB, Storage and AI Search resources ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/agents/environment-setup#set-up-your-agent-environment)). They hold personal data, so they need GDPR retention and erasure rules, sit in the same EU region, and are covered by the platform policy.
 - **Azure Key Vault** for any connection secret that cannot be replaced by an identity.
-- **Microsoft Defender for Cloud** threat protection for AI workloads, and **Microsoft Purview** data-security and audit features for AI, as security-operations integrations. Evaluate them for your licensing and risk; v0.1 does not configure them.
+- **Microsoft Defender** and **Microsoft Purview** as security-operations integrations. Since 1 July 2026, agent-level discovery, posture and threat protection for Foundry agents need a Microsoft Agent 365 licence; Defender for Cloud still discovers Foundry accounts and projects ([Microsoft Learn](https://learn.microsoft.com/defender-xdr/security-for-ai/transition-agent-security-to-agent-365)). Evaluate them for your licensing and risk; v0.1 does not configure them.
 
 ## Request flow: Agent C (credit pre-screening)
 

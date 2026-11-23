@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Diagnostic settings for the resources that hold agent data (C-LOG-01, C-DP-01). The platform
-// initiative audits diagnostic logs on AI Search, so a deployment without them is non-compliant.
+// initiative audits diagnostic logs only on the Foundry account; these settings are set here
+// because the evidence needs them, not because policy checks them.
 
 param workspaceId string
 param aiSearchName string

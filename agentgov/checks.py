@@ -123,8 +123,9 @@ def check_one(repo: Repo, path: Path, manifest: dict, today: date) -> list[Findi
         error(f"risk class '{classification['risk_class']}' differs from the project's '{project['riskClass']}'")
     if high_risk and "annex_iii" not in classification:
         error("a high-risk agent must name its Annex III point (classification.annex_iii)")
-    if not high_risk and "annex_iii" in classification:
-        error("annex_iii is set, but the agent is not classified high-risk")
+    if not high_risk and "annex_iii" in classification and "provider" in classification["roles"]:
+        warning(f"Annex III {classification['annex_iii']} use classified as not high-risk under the AI Act Art. 6(3) "
+                "exception: document the assessment and register the system before use (Arts. 6(4), 49(2))")
     try:
         assessed = date.fromisoformat(classification["assessed"])
         if (today - assessed).days > REVIEW_AFTER_DAYS:
@@ -146,7 +147,7 @@ def check_one(repo: Repo, path: Path, manifest: dict, today: date) -> list[Findi
         error(f"classification.flags has unknown flag '{flag}'")
     flags = classification["flags"]
     point = classification.get("annex_iii")
-    if point in FRIA_POINTS and "deployer" in classification["roles"] and not flags.get("fria_required"):
+    if high_risk and point in FRIA_POINTS and "deployer" in classification["roles"] and not flags.get("fria_required"):
         error(f"a deployer of an Annex III {point} system must do a fundamental-rights impact assessment; "
               "set fria_required: true (AI Act Art. 27(1))")
     if point == "5(b)" and "financial-services" in entity.get("profiles", []) and not flags.get("consumer_credit_assessment"):
