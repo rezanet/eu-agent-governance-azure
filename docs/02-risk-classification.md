@@ -30,7 +30,7 @@ flowchart TD
 
 | From | What applies | Source |
 | --- | --- | --- |
-| 2 February 2025 | Prohibited practices (Art. 5); AI literacy (Art. 4, softened from 27 July 2026) | AI Act Art. 113; Reg. 2026/1744 |
+| 2 February 2025 | Prohibited practices (Art. 5); AI literacy (Art. 4). Since 27 July 2026, Art. 4 requires providers and deployers to take measures to support staff AI literacy: still binding, but an obligation of means rather than a guaranteed level | AI Act Art. 113; Reg. 2026/1744 |
 | 2 August 2025 | Obligations for general-purpose AI model providers | AI Act Art. 113 |
 | 2 August 2026 | Transparency obligations (Art. 50) | AI Act Art. 113 |
 | 2 December 2026 | New prohibited practices added by the Omnibus; end of the Art. 50(2) marking grace period for systems already on the market | Reg. 2026/1744 |
@@ -54,7 +54,7 @@ A system is high-risk if it is a safety component of a product covered by [Annex
 | Annex III point | Use | Relevant here |
 | --- | --- | --- |
 | 4(a) | Recruitment and selection: targeting job ads, analysing and filtering applications, evaluating candidates | Agent B |
-| 4(b) | Decisions on promotion, termination, task allocation based on behaviour or traits; monitoring and evaluating workers | Any HR agent |
+| 4(b) | Decisions on terms of work relationships, promotion or termination; task allocation based on behaviour or traits; monitoring and evaluating workers' performance and behaviour | Any HR agent |
 | 5(b) | Evaluating the creditworthiness of natural persons or establishing their credit score (fraud detection excepted) | Agent C |
 | 5(c) | Risk assessment and pricing for natural persons in life and health insurance | Insurers |
 
@@ -71,7 +71,7 @@ An Annex III system is **not** high-risk if it does not pose a significant risk 
 
 **The override:** an Annex III system is **always** high-risk where it performs **profiling of natural persons**. Profiling has the GDPR meaning: automated processing of personal data to evaluate personal aspects such as work performance, economic situation, reliability or behaviour ([GDPR Art. 4(4)](https://eur-lex.europa.eu/eli/reg/2016/679/oj)).
 
-**Why this step decides most agent cases.** Agents that "only summarise and flag" look like condition (d), preparatory work. But summarising a person's application or finances *against criteria* and flagging issues is, in most cases, an evaluation of personal aspects. That is likely profiling, and the exception then falls away. Document your reasoning either way.
+**Why this step decides most agent cases.** Agents that "only summarise and flag" look like condition (d), preparatory work. But summarising a person's application or finances *against criteria* and flagging issues is, in most cases, an evaluation of personal aspects. That is likely profiling, and the exception then falls away. This reading is not yet settled: the Commission's guidelines on Article 6 classification are still pending, so document your reasoning either way and revisit it when they are published.
 
 **If you rely on an exception**, you remain under obligations: the provider must **document the assessment** before placing the system on the market or putting it into service, give it to authorities on request (Art. 6(4)), and **register the system** in the EU database, now through a simplified procedure introduced by Regulation 2026/1744 (Art. 49(2)).
 
@@ -82,13 +82,13 @@ An Annex III system is **not** high-risk if it does not pose a significant risk 
 | **Provider** | Develops an AI system, or has it developed, and places it on the market or puts it into service **under its own name** (Art. 3(3)) | An organisation building its own agent on Foundry |
 | **Deployer** | Uses an AI system **under its authority**, other than for personal use (Art. 3(4)) | An organisation using a vendor's agent |
 
-An organisation that builds its own agent and uses it internally is usually **both**. A deployer can also **become** a provider of a high-risk system, for example by putting its name on it, substantially modifying it, or changing its purpose so that it becomes high-risk ([Art. 25(1)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)).
+An organisation that builds its own agent and uses it internally is usually **both**. Roles attach to **legal entities**, not to groups: if a group IT company builds an agent and a subsidiary uses it, the IT company is the provider and the subsidiary is a deployer only. Check roles per entity. A deployer can also **become** a provider of a high-risk system, for example by putting its name on it, substantially modifying it, or changing its purpose so that it becomes high-risk ([Art. 25(1)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)).
 
 This matters because the heavy obligations for high-risk systems sit with the **provider**:
 
 | Provider of a high-risk system | Deployer of a high-risk system |
 | --- | --- |
-| Risk management system (Art. 9) | Use according to instructions for use (Art. 26(1)) |
+| Risk management system (Art. 9) | Use according to instructions for use (Art. 26(1)); where you control the input data, keep it relevant and sufficiently representative (Art. 26(4)) |
 | Data governance, including bias examination (Art. 10) | Human oversight by competent, trained people with authority (Art. 26(2)) |
 | Technical documentation, Annex IV (Art. 11) | Monitor operation; report risks and serious incidents (Art. 26(5)) |
 | Automatic logging capability (Art. 12) and keeping logs (Art. 19) | Keep logs for at least six months (Art. 26(6)) |
@@ -103,7 +103,12 @@ This matters because the heavy obligations for high-risk systems sit with the **
 
 ## Step 6: Transparency duties
 
-[Article 50](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) applies regardless of risk class, from 2 August 2026. For agents, the main duty is that people **interacting directly** with an AI system must be told so, unless it is obvious. Agent A drafts replies that a human sends, so customers do not interact with it directly; if it ever answered customers itself, this duty would apply.
+[Article 50](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) applies regardless of risk class, from 2 August 2026. Two duties matter most for agents:
+
+- **Direct interaction (Art. 50(1)).** People interacting directly with an AI system must be told so, unless it is obvious.
+- **Marking generated content (Art. 50(2)).** *Providers* of systems that generate synthetic text, audio, images or video must mark the output in a machine-readable way, so it can be detected as AI-generated. The main exception is an assistive function for standard editing. Systems placed on the market before 2 August 2026 have until 2 December 2026.
+
+Most agents generate text, and an organisation that builds its own agent is its provider, so assess Art. 50(2) for every agent. Marking may be supplied by the underlying model platform; if you rely on that, verify it rather than assume it.
 
 ## Step 7: Sector profile and other law
 
@@ -118,7 +123,9 @@ The AI Act sits beside other law; it does not replace it.
 Two of the three agents "only support" a human decision. The law looks at whether that support is **real**:
 
 - **AI Act Art. 14(4)(b)** requires high-risk systems to enable overseers to remain aware of **automation bias**: the tendency to over-rely on the system's output.
-- **CJEU, Case C-634/21 (SCHUFA), 7 December 2023.** The Court held that generating a credit score can itself be an automated decision under GDPR Art. 22 where a third party **draws strongly** on it to decide. A human signature on the final decision does not, by itself, make the process "not solely automated" ([judgment summary, OJ C/2024/913](https://eur-lex.europa.eu/eli/C/2024/913/oj/eng)).
+- **CJEU, Case C-634/21 (SCHUFA), 7 December 2023.** The Court held that a credit agency's score is itself an automated decision under GDPR Art. 22 where a lender **draws strongly** on it to decide ([OJ C/2024/913](https://eur-lex.europa.eu/eli/C/2024/913/oj/eng)). Agent C produces a summary, not a score, so the ruling applies only by analogy: the same risk arises if officers routinely follow its flags.
+- **European data-protection guidance.** The guidelines on automated decision-making (WP251rev.01, endorsed by the European Data Protection Board) state that token human involvement does not take a decision outside Art. 22: the reviewer must have the authority and competence to change it.
+- **CJEU, Case C-203/22 (Dun & Bradstreet Austria), 27 February 2025.** People affected by automated decisions are entitled to an explanation of the procedure and principles actually applied, not just the formula.
 
 So the evidence must show more than "a person clicked approve". Good evidence includes:
 
@@ -127,14 +134,14 @@ So the evidence must show more than "a person clicked approve". Good evidence in
 - **override rates** and time spent per review, monitored for signs of rubber-stamping;
 - a documented route for the affected person to obtain human review and an explanation.
 
-These become controls in the control matrix (Phase 4).
+These become controls in the control matrix, which is added in Phase 4 of the [roadmap](../README.md#roadmap).
 
 ## German employment law notes
 
 For agents used on applicants or staff in Germany (Agent B):
 
-- **Works council (Betriebsrat).** The employer must inform and consult it when planning AI in work processes ([§ 90(1) no. 3 BetrVG](https://www.gesetze-im-internet.de/betrvg/__90.html)). It has co-determination rights over technical systems able to monitor behaviour or performance ([§ 87(1) no. 6 BetrVG](https://www.gesetze-im-internet.de/betrvg/__87.html)), and over selection guidelines, explicitly including where AI is used to set them ([§ 95(2a) BetrVG](https://www.gesetze-im-internet.de/betrvg/__95.html)). In practice, no rollout without a works agreement.
-- **Anti-discrimination.** The General Equal Treatment Act ([AGG](https://www.gesetze-im-internet.de/agg/)) applies to recruitment, which makes bias testing (AI Act Art. 10) a practical necessity, not only a provider formality.
+- **Works council (Betriebsrat).** The employer must inform the works council when planning AI in work processes and consult it ([§ 90(1) no. 3 and (2) BetrVG](https://www.gesetze-im-internet.de/betrvg/__90.html)). The council has co-determination rights over technical systems able to monitor behaviour or performance ([§ 87(1) no. 6 BetrVG](https://www.gesetze-im-internet.de/betrvg/__87.html)), and over selection guidelines, explicitly including where AI is used to set them ([§ 95(2a) BetrVG](https://www.gesetze-im-internet.de/betrvg/__95.html)). It may bring in an expert to assess the AI ([§ 80(3) BetrVG](https://www.gesetze-im-internet.de/betrvg/__80.html)). For a system rolled out across several companies, the group or company works council may be competent instead (§§ 50, 58 BetrVG). In practice, no rollout without a works agreement.
+- **Anti-discrimination.** The General Equal Treatment Act ([AGG](https://www.gesetze-im-internet.de/agg/)) applies to recruitment, which makes bias testing (AI Act Art. 10) a practical necessity, not only a provider formality. The Omnibus added a legal basis for processing special categories of personal data where strictly necessary to detect and correct bias (AI Act Art. 4a).
 - **AI Act duties to people.** Inform workers' representatives and affected workers before use (Art. 26(7)), and inform applicants that a high-risk system is used in decisions about them (Art. 26(11)).
 
 ## Financial-services profile
@@ -142,9 +149,11 @@ For agents used on applicants or staff in Germany (Agent B):
 For agents in credit institutions and other financial entities (Agent C):
 
 - **Fundamental-rights impact assessment.** Deployers of Annex III 5(b) and 5(c) systems must carry one out before first use ([Art. 27](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)). This applies to private banks and insurers, not only to public bodies.
-- **Consumer Credit Directive.** [Directive (EU) 2023/2225](https://eur-lex.europa.eu/eli/dir/2023/2225/oj) applies from **20 November 2026**, and Germany's implementing law is in force from that date. Where a creditworthiness assessment involves automated processing of personal data, the consumer can request and obtain **human intervention**, an explanation, and to express their view (Art. 18).
-- **Banking supervision.** Model governance expectations for credit decisions (EBA Guidelines on loan origination and monitoring), ICT risk management under DORA, and BaFin's supervisory expectations apply alongside the AI Act. The control matrix maps them in Phase 4.
-- **Governance carve-outs.** Arts. 17(4), 26(5) and 26(6) let financial institutions meet some AI Act duties through existing financial-services governance. Use these deliberately and document the mapping; they do not remove the duties.
+- **Consumer Credit Directive.** [Directive (EU) 2023/2225](https://eur-lex.europa.eu/eli/dir/2023/2225/oj) applies from **20 November 2026**. Germany implemented it by the *Gesetz zur Umsetzung der Richtlinie (EU) 2023/2225 über Verbraucherkreditverträge*, promulgated on 18 May 2026, mainly through §§ 505a–505b of the Civil Code (BGB) and amendments to the Federal Data Protection Act (BDSG). Two rules matter directly for agents:
+    - **Human intervention.** Where the creditworthiness assessment involves automated processing of personal data, the consumer can obtain human intervention, comprising a clear explanation of the assessment, the right to express their view, and a **review** of the assessment and of the credit decision (Art. 18(8)).
+    - **Forbidden inputs.** Special categories of personal data (GDPR Art. 9) and data from social networks must not be used in the assessment (Art. 18(3); § 505b(2) BGB). Bank statements often reveal such data, for example union dues, church tax or health payments, so an agent reading them needs input filtering.
+- **Banking supervision.** Expectations for credit-decision models in the European Banking Authority's (EBA) Guidelines on loan origination and monitoring, ICT risk management under the Digital Operational Resilience Act (DORA), and the expectations of BaFin, Germany's financial supervisor, apply alongside the AI Act. The [control matrix](../README.md#roadmap) maps them in Phase 4.
+- **Governance carve-outs.** Financial institutions can meet some AI Act duties through existing financial-services governance: as providers, parts of the quality management system (Art. 17(4)) and keeping documentation and logs within their financial-services records (Arts. 18(3), 19(2)); as deployers, monitoring (Art. 26(5)) and log keeping (Art. 26(6)). These reliefs apply per legal entity: the provider relief only helps if the provider is itself the financial institution. Use them deliberately and document the mapping; they do not remove the duties.
 
 ## Worked examples
 
@@ -157,10 +166,10 @@ For agents in credit institutions and other financial entities (Agent C):
 | 3. Listed high-risk use? | No | Customer service is not in Annex III |
 | 4. Art. 6(3)? | Not needed | Not listed |
 | 5. Role | Provider and deployer | Built in-house, used internally |
-| 6. Transparency | Not triggered now | Customers do not interact with it directly; a human sends every reply |
+| 6. Transparency | Art. 50(1): not triggered. Art. 50(2): assess | Customers do not interact with it directly; a human sends every reply. But it generates whole replies, so as provider Musterfirma must mark them as AI-generated unless the standard-editing exception applies or the model platform's marking is verified |
 | 7. Other law | GDPR | Customer personal data; DPIA screening |
 
-**Result: not high-risk.** Main duties: AI literacy measures for staff (Art. 4), GDPR, and good-practice controls (identity, tool limits, logging). Art. 50 would apply if the agent ever answered customers directly.
+**Result: not high-risk.** Main duties: AI literacy measures for staff (Art. 4), marking generated text (Art. 50(2)) unless an exception applies, GDPR, and good-practice controls (identity, tool limits, logging). Art. 50(1) would also apply if the agent ever answered customers directly.
 
 ### Agent B: CV pre-screening
 
@@ -169,7 +178,7 @@ For agents in credit institutions and other financial entities (Agent C):
 | 1. AI system? | Yes | |
 | 2. Prohibited? | No | Text only; no emotion recognition. Adding video-interview emotion analysis would make it prohibited |
 | 3. Listed high-risk use? | Yes | Annex III 4(a): analysing and filtering applications, evaluating candidates |
-| 4. Art. 6(3)? | Likely not available | Summarising candidates against a role profile and flagging gaps evaluates personal aspects: likely profiling (GDPR Art. 4(4)). Reasoning documented |
+| 4. Art. 6(3)? | Likely not available | Evaluating candidates *is* the Annex III 4(a) use, so it is hard to call it preparatory to that use. Summarising candidates against a role profile and flagging gaps also evaluates personal aspects: likely profiling (GDPR Art. 4(4)). Reasoning documented |
 | 5. Role | Provider and deployer | Built in-house and used by HR |
 | 6. Transparency | Covered by Art. 26(11) duty to inform applicants | |
 | 7. Other law | GDPR Arts. 22 and 35; BetrVG; AGG | See German employment notes |
@@ -188,11 +197,11 @@ For agents in credit institutions and other financial entities (Agent C):
 | 6. Transparency | Covered by Art. 26(11) and Consumer Credit Directive information duties | |
 | 7. Other law | GDPR Art. 22 and SCHUFA; Consumer Credit Directive Art. 18; EBA guidelines; DORA; BaFin | See financial-services profile |
 
-**Result: high-risk, as provider and deployer, with the financial-services overlay.** Everything for Agent B, plus a fundamental-rights impact assessment (Art. 27), the consumer's right to human intervention (Consumer Credit Directive Art. 18), and banking model-governance and ICT-risk rules. Some AI Act duties can be met through existing financial-services governance (Arts. 17(4), 26(5), 26(6)).
+**Result: high-risk, as provider and deployer, with the financial-services overlay.** Everything for Agent B, plus a fundamental-rights impact assessment (Art. 27), the consumer's right to human intervention and review (Consumer Credit Directive Art. 18(8)), filtering of forbidden input data (Art. 18(3)), and banking model-governance and ICT-risk rules. Because Musterbank AG builds Agent C itself, it can use the financial-institution reliefs as provider and deployer (Arts. 17(4), 18(3), 19(2), 26(5), 26(6)). The AI Act's own right to an explanation (Art. 86) applies only where other Union law gives no such right, so here the Consumer Credit Directive's explanation right is likely to take its place.
 
 ## Classifying your own agent
 
-Record these answers for each agent. From Phase 6, they go into the agent's manifest and are checked automatically.
+Record these answers for each agent. Later in the [roadmap](../README.md#roadmap) (Phase 6), they go into the agent's **manifest**, a short YAML file describing the agent, and are checked automatically in CI.
 
 1. Intended purpose, in one sentence, as you would tell a regulator.
 2. Is it an AI system? Any prohibited practice?
@@ -212,6 +221,8 @@ Checked on 23 November 2026. Article numbers refer to the AI Act as amended unle
 - Regulation (EU) 2024/1689 (AI Act): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689/oj). A readable article-by-article version: [AI Act Explorer](https://artificialintelligenceact.eu/ai-act-explorer/).
 - Regulation (EU) 2026/1744 (Digital Omnibus on AI), published 24 July 2026, in force 27 July 2026: [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2026/1744/oj).
 - Regulation (EU) 2016/679 (GDPR): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj).
-- Directive (EU) 2023/2225 (Consumer Credit Directive): [EUR-Lex](https://eur-lex.europa.eu/eli/dir/2023/2225/oj).
+- Directive (EU) 2023/2225 (Consumer Credit Directive): [EUR-Lex](https://eur-lex.europa.eu/eli/dir/2023/2225/oj). German implementing act promulgated 18 May 2026; §§ 505a–505b BGB.
 - CJEU, Case C-634/21, *SCHUFA Holding (Scoring)*, judgment of 7 December 2023: [EUR-Lex, OJ C/2024/913](https://eur-lex.europa.eu/eli/C/2024/913/oj/eng).
-- Betriebsverfassungsgesetz §§ [87](https://www.gesetze-im-internet.de/betrvg/__87.html), [90](https://www.gesetze-im-internet.de/betrvg/__90.html), [95](https://www.gesetze-im-internet.de/betrvg/__95.html); Allgemeines Gleichbehandlungsgesetz: [gesetze-im-internet.de](https://www.gesetze-im-internet.de/agg/).
+- CJEU, Case C-203/22, *Dun & Bradstreet Austria*, judgment of 27 February 2025: [CURIA](https://curia.europa.eu/juris/liste.jsf?num=C-203/22).
+- Article 29 Working Party, *Guidelines on Automated individual decision-making and Profiling*, WP251rev.01, endorsed by the EDPB.
+- Betriebsverfassungsgesetz §§ [80](https://www.gesetze-im-internet.de/betrvg/__80.html), [87](https://www.gesetze-im-internet.de/betrvg/__87.html), [90](https://www.gesetze-im-internet.de/betrvg/__90.html), [95](https://www.gesetze-im-internet.de/betrvg/__95.html); Allgemeines Gleichbehandlungsgesetz: [gesetze-im-internet.de](https://www.gesetze-im-internet.de/agg/).
