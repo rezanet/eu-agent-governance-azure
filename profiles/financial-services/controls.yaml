@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 # Financial-services profile: controls added on top of governance/controls.yaml
-# for credit institutions and other financial entities in scope of DORA.
-# Same field guide as the core file. Not legal advice.
+# for financial entities in scope of DORA. Same field guide as the core file.
+# Not legal advice.
 
 schema_version: 1
 profile: financial-services
@@ -31,33 +31,45 @@ controls:
   - id: C-FS-02
     title: AI within the ICT risk framework and incident regime
     statement: >-
-      AI agents are covered by the ICT risk management framework, protection measures and the
-      ICT-related incident process. AI incidents are classified and, if major, reported under
-      DORA. For financial entities this replaces the NIS2 measures and reporting.
+      The management body is responsible for ICT risk including AI agents. Agents are covered by
+      the ICT risk management framework, protection measures and the ICT-related incident process;
+      AI incidents are classified and, if major, reported under DORA. For financial entities these
+      provisions apply instead of the NIS2 risk-management and reporting measures.
     layer: evidence
     applies_to: {risk_class: any, role: any}
     legal_basis:
+      - {instrument: DORA, ref: "Art. 5", when: always, note: "Management body responsibility for ICT risk"}
       - {instrument: DORA, ref: "Art. 6", when: always, note: "ICT risk management framework"}
       - {instrument: DORA, ref: "Art. 9", when: always, note: "Protection and prevention"}
-      - {instrument: DORA, ref: "Arts. 17-19", when: always, note: "Incident management, classification and reporting of major ICT-related incidents"}
-    good_practice: ["BaFin AI guidance (18 Dec 2025)"]
+      - {instrument: DORA, ref: "Arts. 17–19", when: always, note: "Incident management, classification and reporting of major ICT-related incidents"}
+    good_practice: ["BaFin AI guidance (18 Dec 2025, non-binding)"]
     threats: [ASI08, ASI10]
-    evidence: ["ICT risk framework entry for AI", "Incident classification procedure"]
+    evidence: ["Management-body approval of the ICT risk framework covering AI", "Incident classification procedure"]
     implemented_by: ["profiles/financial-services/README.md"]
 
   - id: C-FS-03
     title: Credit-decision support governance
     statement: >-
-      Where an agent supports creditworthiness assessment, the institution understands and
-      documents the model's methodology, inputs, limits and use in decisions; excludes forbidden
-      inputs (special categories of personal data, social-network data); and gives consumers
-      human intervention, an explanation and a review on request.
+      Where an agent supports creditworthiness assessment of consumers, the institution
+      understands and documents the model's methodology, inputs, limits and use in decisions;
+      excludes forbidden inputs (special categories of personal data, social-network data); and
+      gives consumers human intervention, an explanation and a review on request. This applies
+      whatever the agent's AI Act risk class.
     layer: oversight
-    applies_to: {risk_class: high-risk, role: any, condition: "the agent supports creditworthiness assessment of consumers"}
+    applies_to: {risk_class: any, role: any, condition: "the agent supports creditworthiness assessment of consumers"}
     legal_basis:
-      - {instrument: Directive (EU) 2023/2225, ref: "Art. 18(3)", when: always, note: "Forbidden data in creditworthiness assessment; in Germany § 505b(2) BGB"}
-      - {instrument: Directive (EU) 2023/2225, ref: "Art. 18(8)", when: always, note: "Human intervention, explanation and review"}
-    good_practice: ["EBA/GL/2020/06 section 4.3.4, paras. 54-55: models for creditworthiness assessment and credit decision-making (supervisory guidelines)"]
+      - instrument: Directive (EU) 2023/2225
+        ref: "Art. 18(3)"
+        when: always
+        note: "Forbidden data in creditworthiness assessment; in Germany § 505b(2) BGB"
+      - instrument: Directive (EU) 2023/2225
+        ref: "Art. 18(8)"
+        when: always
+        note: "Human intervention, explanation and review where processing is automated"
+    good_practice:
+      - >-
+        EBA/GL/2020/06 section 4.3.4, paras. 54–55, on models for creditworthiness assessment:
+        supervisory guidelines on a comply-or-explain basis, applied by BaFin
     threats: [ASI09]
     evidence: ["Model documentation", "Input-filter configuration", "Human-intervention process record"]
     implemented_by: ["docs/02-risk-classification.md#financial-services-profile"]

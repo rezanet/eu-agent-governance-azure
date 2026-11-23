@@ -134,7 +134,7 @@ So the evidence must show more than "a person clicked approve". Good evidence in
 - **override rates** and time spent per review, monitored for signs of rubber-stamping;
 - a documented route for the affected person to obtain human review and an explanation.
 
-These are controls C-HO-01 and C-LIT-01 in the [control matrix](05-control-matrix.md).
+These are controls C-HO-01, C-LIT-01, C-ADM-01 (automated decisions) and C-DEP-01 (deployer duties) in the [control matrix](05-control-matrix.md).
 
 ## German employment law notes
 
