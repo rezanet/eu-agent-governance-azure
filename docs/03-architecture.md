@@ -4,6 +4,8 @@
 
 > **Service as-of date: 23 November 2026.** Azure AI services change quickly; features marked *preview* may change or be withdrawn. Each claim links to Microsoft Learn. Not affiliated with Microsoft.
 
+For diagrams of the whole solution from nine viewpoints (high-level design, application, infrastructure, traffic flow, data flow, identity, security, change control, governance), see [Architecture views](06-architecture-views.md).
+
 Seven control layers govern every agent. Six sit around the agent's request path; the seventh, **platform policy**, is the boundary that contains them all. Every layer writes to the **evidence** store, so each control can be proven after the fact.
 
 ## The seven layers
