@@ -30,7 +30,7 @@ Tool governance in Foundry has two independent controls: an Azure Policy checked
 - **Bicep:** a small module adapted from the pattern's internal project code (MIT licence, attributed in the file) creates the second and later projects, and applies `toolControls` to every project, including the first one, which the pattern creates.
 - **CI gets *Foundry User*, not *Foundry Project Manager*:** it can write agents but not the project, so the pipeline that ships agents cannot switch off the tool controls.
 - **Both tool controls, kept aligned:** the approved-tools policy (effect from the configuration, `Deny` in the examples) at the Foundry account, and `toolControls` with `defaultAction: Deny` on every project. The configuration check fails if a project allows a tool that the policy does not approve.
-- **Policy at two scopes:** a platform initiative assigned to the subscription (regions, private access, Entra-only access, deployment types, diagnostic logs), and data-plane policies (tools, models) assigned at the Foundry account, as Microsoft recommends for those.
+- **Policy at two scopes:** a platform initiative assigned to the subscription (regions, private access, no key access to Foundry, deployment types, Foundry diagnostic logs), and data-plane policies (tools, models) assigned at the Foundry account, as Microsoft recommends for those.
 
 ## Consequences
 

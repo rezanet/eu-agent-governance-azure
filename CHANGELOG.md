@@ -8,6 +8,10 @@ Each release also states a **regulatory as-of date**: the date on which its regu
 
 ## [Unreleased]
 
+### Added
+
+- High-level design (`docs/00-hld.md`) in a generic architecture-board format: decision requested, requirements, assumptions, design decisions, pilot conditions, risks and open decisions. As-of date: 2026-11-26.
+
 ## [0.1.0] – 2026-11-24
 
 First release. Regulatory as-of date: **2026-11-23** (AI Act as amended by Regulation (EU) 2026/1744, GDPR, DORA, NIS2, Consumer Credit Directive). Service as-of date: **2026-11-24**. Nothing has been deployed by the author; the infrastructure code is built and validated in CI only.
