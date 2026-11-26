@@ -41,6 +41,7 @@ Then open `reports/agent-c-credit.md`: it lists the 23 controls that apply to a 
 
 | If you want to… | Read |
 | --- | --- |
+| Get the design on one page, or present it to an architecture board | [High-level design](docs/00-hld.md) |
 | Understand the example | [Scenario](docs/01-scenario.md) |
 | Classify an agent under the AI Act | [Risk classification guide](docs/02-risk-classification.md) |
 | See the design | [Architecture](docs/03-architecture.md), [architecture views](docs/06-architecture-views.md), [decision records](docs/adr/README.md) |
