@@ -4,7 +4,7 @@
 
 module "foundry" {
   source  = "Azure/avm-ptn-aiml-ai-foundry/azurerm"
-  version = "0.14.0"
+  version = "0.15.1"
 
   base_name                           = local.config.name
   location                            = local.location
