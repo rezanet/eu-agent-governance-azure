@@ -2,8 +2,9 @@
 
 # EU Agent Governance for Azure
 
-> # *You can build an AI agent in an afternoon.*
-> # *But can you prove it is under control?*
+> ## *You can build an AI agent in an afternoon.*
+>
+> ## *But can you prove it is under control?*
 
 **Governance-as-code for AI agents on Microsoft Azure, mapped to the EU AI Act, GDPR and, for financial services, DORA.**
 
