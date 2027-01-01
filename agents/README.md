@@ -83,11 +83,13 @@ The example manifests mark most controls as `partial` or `planned`, because the 
 
 ## Adding an agent
 
-1. Add the project to your [platform configuration](../infra/README.md#the-configuration-contract), with its risk class and runtime tool list, and deploy the platform.
-2. Classify the agent with the [classification guide](../docs/02-risk-classification.md).
-3. Copy an example folder to `agents/<agent-name>/`, and edit the manifest and instructions.
-4. Run `agentgov check`. It tells you which controls are missing from `controls`; add each with its status and evidence.
-5. Open a pull request. After review and merge, the agent pipeline deploys a new version; for `version_policy: pinned`, an approver then points the endpoint at it ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/agents/how-to/configure-agent#select-the-active-agent-version)).
+The [onboarding guide](../docs/09-onboarding-an-agent.md) walks through a fourth agent, with who does what and what the check reports. In short:
+
+1. Classify the agent with the [classification guide](../docs/02-risk-classification.md).
+2. Copy an example folder to `agents/<agent-name>/`, and edit the manifest and instructions. Add the project to your [platform configuration](../infra/README.md#the-configuration-contract), with its risk class and runtime tool list.
+3. Run `agentgov check`. It tells you which controls are missing from `controls`; add each with its status and evidence.
+4. Open a pull request, and have a second person review it.
+5. After the merge, deploy the platform change, then the agent. For `version_policy: pinned`, an approver then points the endpoint at the new version ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/agents/how-to/configure-agent#select-the-active-agent-version)) before users get access.
 
 ## Sources
 

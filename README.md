@@ -52,6 +52,7 @@ Then open `reports/agent-c-credit.md`: it lists the 23 controls that apply to a 
 | See the threats and controls | [Threat model](docs/04-threat-model.md), [control matrix](docs/05-control-matrix.md) |
 | Deploy the platform | [Infrastructure](infra/README.md) |
 | Govern your own agents | [Agents and `agentgov`](agents/README.md), [adoption guide](docs/07-adoption-guide.md) |
+| Add one more agent | [Onboarding a new agent](docs/09-onboarding-an-agent.md) |
 | Know how this fits with Microsoft's tools | [Comparison](docs/08-comparison.md) |
 
 ## Who it is for
