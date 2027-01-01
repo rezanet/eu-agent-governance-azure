@@ -2,6 +2,8 @@
 
 # EU Agent Governance for Azure
 
+> **You can build an AI agent in an afternoon. Can you prove it is under control?**
+
 **Governance-as-code for AI agents on Microsoft Azure, mapped to the EU AI Act, GDPR and, for financial services, DORA.**
 
 > **Status: v0.1.0, the first release.** All planned content is in place and checked in CI. The infrastructure code is statically validated but has **not** been deployed by the author. Treat a first deployment as a test in a sandbox subscription.

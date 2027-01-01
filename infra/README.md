@@ -2,6 +2,8 @@
 
 # Infrastructure: governed agent platform
 
+> **One platform, two languages, one configuration file. And the pipeline that ships agents cannot switch off their tool controls.**
+>
 > **Service as-of date: 2026-11-23.** Nothing in this repository has been deployed by its authors. Deploying creates billable Azure resources. Review the cost note before you start.
 
 This folder turns the [reference architecture](../docs/03-architecture.md) into code for one legal entity: a private Microsoft Foundry account with the standard agent setup, one project per high-risk agent, runtime tool allow-lists, platform policy and logs. It comes in **Bicep** and **Terraform**. Both read the same configuration file and deploy the same design.

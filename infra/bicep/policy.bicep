@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
+// ========================================================================================
+// KEY IDEA: A policy, not a promise. In Deny mode, the wrong region or a public endpoint is refused.
+// ========================================================================================
 // Platform policy for the agent landing-zone subscription (C-POL-01): approved EU regions,
 // no public network access, no key-based access, approved model deployment types, and audit of
 // diagnostic logs. Deploy before main.bicep:

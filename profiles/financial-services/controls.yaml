@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
+# ========================================================================================
+# KEY IDEA: A bank gets the same core, plus four stricter controls.
+# ========================================================================================
 #
 # Financial-services profile: controls added on top of governance/controls.yaml
 # for financial entities in scope of DORA. Same field guide as the core file.

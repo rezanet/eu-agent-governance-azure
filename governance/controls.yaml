@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
+# ========================================================================================
+# KEY IDEA: Law and good practice are kept apart. Every control says which article binds, whom, and from when.
+# ========================================================================================
 #
 # Core control matrix: applies to any EU organisation running AI agents on Azure.
 # Sector profiles add controls in profiles/<profile>/controls.yaml.

@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
+# ========================================================================================
+# KEY IDEA: A typo must never switch off a control. Duplicate keys and unknown values stop the run.
+# ========================================================================================
 """Load the repository's governance data: controls, organisation, platform configs, manifests."""
 
 from __future__ import annotations

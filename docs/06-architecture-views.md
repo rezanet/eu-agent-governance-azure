@@ -2,6 +2,8 @@
 
 # 6. Architecture views
 
+> **Solid is built, dashed is planned or owned elsewhere. The gaps are drawn, not hidden.**
+>
 > **As-of date: 2026-11-23.** These diagrams show the reference design for the fictional [Musterfirma Gruppe](01-scenario.md). They match the [architecture](03-architecture.md), the [control matrix](05-control-matrix.md) and the [infrastructure code](../infra/README.md).
 
 Each view answers one question for one audience. Read the high-level view first; the others zoom in.

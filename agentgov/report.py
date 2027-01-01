@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
+# ========================================================================================
+# KEY IDEA: "Planned" means planned. A pack that claims everything is done is the least trustworthy one.
+# ========================================================================================
 """agentgov report: an evidence pack per agent, built from the repository's governance data.
 
 The pack states what the design requires and what the repository records. It does not query

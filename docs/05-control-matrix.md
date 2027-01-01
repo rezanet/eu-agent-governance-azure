@@ -3,6 +3,8 @@
 
 # 5. Control matrix
 
+> **The number is not the point. Each control answers a real obligation or threat, and the list grows when we find a gap.**
+>
 > **Regulatory as-of date: 2026-11-23.** Not legal advice. Generated from the control files; edit those, not this page.
 
 23 controls (19 core, 4 in sector profiles) link obligations to evidence. Each control separates its **legal basis**, cited only where the article binds that case, from **good practice**, which motivates the control without binding it. Conditional bases apply only when [the organisation file](../governance/organisation.yaml) says so: NIS2 where its risk-management and reporting measures apply to the entity, and a profile where the entity uses it. A bank is in NIS2 scope, but for financial entities DORA replaces those NIS2 measures (NIS2 Art. 4, DORA Art. 1(2)). A date such as *from 2027-12-02* marks an article that binds only from then: for Annex III high-risk systems, the AI Act obligations apply from 2 December 2027 (Reg. (EU) 2026/1744).

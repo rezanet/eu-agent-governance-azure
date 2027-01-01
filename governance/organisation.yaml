@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
+# ========================================================================================
+# KEY IDEA: Duties attach to legal entities, not to groups.
+# ========================================================================================
 #
 # Organisation file: facts about each legal entity that decide which legal bases apply.
 # This example describes the fictional Musterfirma Gruppe (docs/01-scenario.md).

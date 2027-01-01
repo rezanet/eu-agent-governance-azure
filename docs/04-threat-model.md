@@ -2,6 +2,8 @@
 
 # 4. Threat model
 
+> **An agent can be misled by anything it reads. So limit what it can do, not only what it is told.**
+>
 > **As-of date: 23 November 2026.** Uses the [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) (risk IDs ASI01–ASI10), published by the OWASP GenAI Security Project in December 2025.
 
 Regulation says *what* must be protected; a threat model says *how agents actually fail*. This page maps each OWASP agentic risk to the scenario, to the [architecture layers](03-architecture.md) that address it, and to the controls defined in the [control matrix](05-control-matrix.md). It also states what remains after the controls.

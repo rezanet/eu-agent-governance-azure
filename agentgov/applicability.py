@@ -1,4 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
+# ========================================================================================
+# KEY IDEA: Controls are not picked by hand. They follow from what the agent is.
+#           The conditions live in the YAML control files; this file only does the matching.
+# ========================================================================================
 """Decide which controls, and which of their legal bases, apply to one agent."""
 
 from __future__ import annotations

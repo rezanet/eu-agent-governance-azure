@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
+# ========================================================================================
+# KEY IDEA: Catch the mistake in the file, before it becomes a deployment.
+# ========================================================================================
 """Check the platform configuration files in infra/config/.
 
 Setup:

@@ -2,6 +2,8 @@
 
 # 3. Reference architecture
 
+> **Keep safety controls where the platform enforces them natively, and put the gateway where it adds the most: in front of the tools.**
+>
 > **Service as-of date: 23 November 2026.** Azure AI services change quickly; features marked *preview* may change or be withdrawn. Each claim links to Microsoft Learn. Not affiliated with Microsoft.
 
 For diagrams of the whole solution from twelve viewpoints (high-level design, application, infrastructure, traffic flow, data flow, identity, security, change control, governance, resilience, environments, incident response), see [Architecture views](06-architecture-views.md).

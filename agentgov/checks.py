@@ -1,4 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
+# ========================================================================================
+# KEY IDEA: Tooling enforces consistency. Honesty is enforced by review and accountability.
+#           This check cannot tell that a manifest is untrue, only that it contradicts itself,
+#           the platform or the controls.
+# ========================================================================================
 """agentgov check: is each agent manifest complete and consistent with the platform and controls?"""
 
 from __future__ import annotations

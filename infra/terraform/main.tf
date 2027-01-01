@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
+# ========================================================================================
+# KEY IDEA: One platform per legal entity, because the duties attach to the entity.
+# ========================================================================================
 # Governed agent platform for one legal entity. Equivalent to infra/bicep/main.bicep and
 # policy.bicep, and driven by the same configuration file.
 

@@ -11,6 +11,7 @@ Each release also states a **regulatory as-of date**: the date on which its regu
 ### Added
 
 - High-level design (`docs/00-hld.md`) in a generic architecture-board format: decision requested, requirements, assumptions, design decisions, pilot conditions, risks and open decisions. As-of date: 2026-11-26.
+- A one-sentence key idea at the top of each document and key source file, and a section in `agents/README.md` on what `agentgov check` cannot catch.
 
 ## [0.1.0] – 2026-11-24
 

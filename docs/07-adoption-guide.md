@@ -2,6 +2,8 @@
 
 # Adoption guide
 
+> **Trust comes from proof, not from slides.**
+>
 > **As-of date: 2026-11-24.** Not legal advice. Nothing in this repository has been deployed by its authors.
 
 This guide takes you from a copy of this repository to your own governed agents. It follows the order in which the decisions depend on each other: first the facts about your organisation, then each agent's classification, then the platform, then the agents, and finally the evidence.

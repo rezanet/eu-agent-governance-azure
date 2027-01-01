@@ -1,4 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
+# ========================================================================================
+# KEY IDEA: The agent's passport: who owns it, how risky it is, what it may touch.
+#           Agent B summarises job applications for a recruiter. High-risk: 18 controls.
+# ========================================================================================
 # Agent manifest: see agents/README.md. Checked by `agentgov check` in CI.
 apiVersion: agentgov/v1
 name: agent-b-cv

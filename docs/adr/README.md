@@ -2,6 +2,8 @@
 
 # Architecture decision records
 
+> **Every decision has a price. These records say what it was.**
+
 Each record explains one significant decision: the context, the options considered, what was decided, and the consequences, including the downsides. Adopters should re-make these decisions for their own context; the records show what to weigh.
 
 | ADR | Decision | Status |

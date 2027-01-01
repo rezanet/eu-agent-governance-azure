@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
+# ========================================================================================
+# KEY IDEA: One source of truth: people read the page, machines read the YAML, and CI keeps them equal.
+# ========================================================================================
 """Validate the control matrix and render it to docs/05-control-matrix.md.
 
 Setup:
@@ -244,6 +247,8 @@ def render(files: list[dict]) -> str:
         "",
         "# 5. Control matrix",
         "",
+        "> **The number is not the point. Each control answers a real obligation or threat, and the list grows when we find a gap.**",
+        ">",
         f"> **Regulatory as-of date: {as_of}.** Not legal advice. Generated from the control files; edit those, not this page.",
         "",
         f"{total} controls ({core} core, {total - core} in sector profiles) link obligations to evidence. Each control separates "

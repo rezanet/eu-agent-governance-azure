@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
+# ========================================================================================
+# KEY IDEA: A new version is live at once unless the endpoint is pinned. Pin it before users get access.
+# ========================================================================================
 """agentgov deploy: create a new agent version in Foundry from a manifest.
 
 Run only from the CI agent pipeline, whose identity has the Foundry User role on the project

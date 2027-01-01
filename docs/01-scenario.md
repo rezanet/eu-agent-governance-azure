@@ -2,6 +2,8 @@
 
 # 1. Reference scenario
 
+> **One story, three agents, three levels of control: the controls grow with the risk.**
+>
 > **Regulatory as-of date: 23 November 2026.** Not legal advice. The organisations below are fictional.
 
 The rest of this repository uses one fictional organisation and three AI agents. They were chosen so that each agent lands in a **different place** under the EU AI Act, which shows how controls scale with risk instead of being one-size-fits-all.

@@ -2,6 +2,8 @@
 
 # 2. Risk classification for AI agents
 
+> **"A person decides" does not, on its own, remove the high-risk label. And if you build the agent, you are its provider, not just its user.**
+>
 > **Regulatory as-of date: 23 November 2026.** Reflects Regulation (EU) 2024/1689 (the AI Act) as amended by Regulation (EU) 2026/1744 (the "Digital Omnibus on AI"). **Not legal advice.** Use this guide to structure your analysis and your conversation with counsel, not to replace it.
 
 Before you design controls for an agent, you need to know three things: **which obligations apply**, **to whom** they apply, and **from when**. This guide answers those in seven steps and records the result, which later feeds the agent's manifest.

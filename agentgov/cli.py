@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
+# ========================================================================================
+# KEY IDEA: Four verbs: check it, prove it (report), render it, ship it (deploy).
+# ========================================================================================
 """Command line: agentgov check | report | render | deploy."""
 
 from __future__ import annotations

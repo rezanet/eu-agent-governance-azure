@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
+// ========================================================================================
+// KEY IDEA: One platform per legal entity, because the duties attach to the entity.
+// ========================================================================================
 // Governed agent platform for one legal entity: private Foundry account with standard agent
 // setup, one project per high-risk agent with a runtime tool allow-list, logs, and the
 // data-plane policies that check agents and model deployments.

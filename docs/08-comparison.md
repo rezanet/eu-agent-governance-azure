@@ -2,6 +2,8 @@
 
 # How this compares with Microsoft's own tools
 
+> **Microsoft's products enforce, detect and record. This repository works out what applies to each agent, and keeps the proof.**
+>
 > **As-of date: 2026-11-24.** Microsoft's agent governance offerings change often, and several features named here are in preview. Check the linked pages before relying on them.
 
 This repository does not replace any Microsoft product. It sits between Microsoft's general guidance and its products: it decides, per agent and per legal entity, **which** EU obligations apply, **which** Azure settings meet them, and **where the evidence is**. The products below then enforce, detect or record.

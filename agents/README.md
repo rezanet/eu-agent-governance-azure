@@ -2,6 +2,8 @@
 
 # Agents and `agentgov`
 
+> **Tooling enforces consistency. Honesty is enforced by review and accountability. No tool can stop someone misdescribing an agent, but this makes the claim visible and owned.**
+>
 > **As-of date: 2026-11-23.** Not legal advice. The agents are fictional examples; nothing here has been deployed.
 
 Every agent has a **manifest**: one YAML file that says who owns the agent, how it is classified under the AI Act, what data and tools it uses, and the status of every control that applies to it. `agentgov` is a small Python tool that checks manifests in CI, builds an evidence pack per agent, and turns a manifest into the agent definition that Foundry needs.
@@ -41,6 +43,10 @@ agentgov --help
 **Project connections.** An MCP tool can name a project connection (`project_connection_id`) for authentication. If the connection's target differs from `server_url`, Foundry calls the connection's target, so `check` would have approved one URL while the agent calls another. Keep the two identical, and check the connection targets after each deployment; the infrastructure code does not create these connections.
 
 **Read-only means no side effects.** Agent C's `get_bureau_report` reads the bureau report already obtained for the application. A tool that starts a new bureau inquiry changes the applicant's credit record and must be marked `writes: true`, with approval.
+
+## What `check` cannot catch
+
+If someone describes a credit agent as a harmless one, and every field in the manifest agrees with that, the check passes. It compares the manifest with itself, the platform and the controls, not with reality. Three things close that gap: the classification reasoning that `classification.basis` points to, the agent's instructions and tools in the same folder for a reviewer to compare, and a named owner and sponsor who answer for the claim.
 
 ## What `check` verifies
 

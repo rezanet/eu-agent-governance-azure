@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
+# ========================================================================================
+# KEY IDEA: Foundry gets what the agent needs to run. The governance record stays in Git.
+# ========================================================================================
 """agentgov render: the Foundry prompt-agent definition that a manifest describes.
 
 The output is the body of an agent-version request: definition.kind, model, instructions and

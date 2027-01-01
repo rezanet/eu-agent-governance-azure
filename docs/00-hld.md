@@ -2,6 +2,8 @@
 
 # High-level design: governed AI agent platform on Azure
 
+> **The agent prepares, a person decides, and every step leaves evidence.**
+>
 > **As-of date: 2026-11-26.** Reference design for the fictional [Musterfirma Gruppe](01-scenario.md). Not legal advice. Nothing in this repository has been deployed by its authors.
 
 This is the document an architecture working group (AWG) reads first. It states the decision requested, then summarises the design and links to the detailed documents rather than repeating them. Adopters can copy it as a template: replace the example organisation, keep the structure.
